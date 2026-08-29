@@ -1,0 +1,322 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install numpy
+
+      # 1) DATASET INTEGRITY, before anything else. Phy-HX transcribes
+      #    printed tables instead of digitizing curves, so the failure
+      #    mode is not a mis-read pixel: it is an EDITED NUMBER. The
+      #    SHA-256 census is the whole defence. This step is also how a
+      #    checkout with the wrong line endings gets caught (see
+      #    .gitattributes).
+      - run: python validation/build_dataset.py --check
+
+      # 2) THE UNIT CONVERTER. It is part of the dataset, not a utility:
+      #    every anchor table is printed in US customary units. The test
+      #    that matters is the one separating an absolute degF from a
+      #    temperature difference in degF.
+      - run: python validation/units.py
+
+      # 2a) AND THE UNITS THE DATASET ACTUALLY USES. A converter that is
+      #     correct in isolation and rejects a third of the data is not
+      #     correct. The dry run must report nothing left to normalise:
+      #     if it finds work, the case files were edited without
+      #     rerunning it and the hashes below are about to disagree.
+      - run: python validation/normalize_units.py
+
+      # 2b) THE eps-NTU ORACLE (V-HX-0). The seven closed forms, their
+      #     inverses, and the eps<->UA identity checker that verifies the
+      #     transcribed operating points. In F1 the enthalpy-marching
+      #     core is asserted bit-exact against these in its
+      #     single-segment limit, so it is the judge being built before
+      #     the thing it judges.
+      - run: python validation/eps_ntu.py
+
+      # 2c) DERIVED FIN GEOMETRY. The anchor publishes fin dimensions but
+      #     no area, no sigma, no beta and no D_h, so these are derived -
+      #     with the Manglik-Bergles hydraulic diameter, because that is
+      #     the definition its correlation was fitted with.
+      - run: python validation/fin_geometry.py
+
+      # 3) THE SUITE. Includes the frozen-conventions audit: a rule that
+      #    can be deleted without a test failing is not frozen, it is a
+      #    suggestion. In particular it guards the structural migration
+      #    hard check (rupture-based Larson-Miller must not be inherited:
+      #    a recuperator fails by the cell CLOSING, not by breaking).
+      - run: python test_phyhx.py
+
+      # 2d) PROPERTIES. Pure NumPy, no CoolProp, no SciPy (U3). The
+      #     checks that matter are against PUBLISHED values, not against
+      #     internal consistency: a property module that is coherent and
+      #     9 % biased is exactly the failure this project avoids. It
+      #     also asserts that c_p(He-Xe 83.8) equals c_p(krypton) - the
+      #     design of the A7 experiment.
+      - run: python properties_hx.py
+
+      # 2e) CLOSURES. Manglik-Bergles (the anchor surface), Gnielinski
+      #     with a continuous transition, Zukauskas, Wang 1999 louvered
+      #     (NOT Chang, per C12) and the Kroeger axial-conduction form
+      #     at its two verified limits.
+      - run: python closures_hx.py
+
+      # 2f) AND THE SUITE OVER BOTH, including the invariants that apply
+      #     to every closure: out-of-range is labelled and not raised,
+      #     and no correlation hook is anything but exactly 1.0.
+      - run: python test_closures_hx.py
+
+      # 3b) THE L0 CORE. The assembly check is the one that matters: N
+      #     segments in series must reproduce one, which exercises the
+      #     coupled linear system, the boundary conditions and the
+      #     indexing. It also asserts that the solver is NOT a shooting
+      #     method, by requiring the answer to be independent of the
+      #     segment count at NTU 30 - where shooting would have eaten
+      #     double precision.
+      - run: python physics_hx.py
+
+      # 3a1) TWO-PHASE AND WET SURFACE. Three traps are guarded here
+      #      rather than remembered: Shah takes REDUCED PRESSURE and not
+      #      Prandtl (the type refuses a Prandtl number outright); the
+      #      single-phase base is LITERAL Dittus-Boelter, because every
+      #      two-phase constant was regressed against it; and the dry
+      #      fin efficiency must never be reused on a wet surface, a
+      #      transplant worth 11.6 points here.
+      - run: python refrigerants_hx.py
+      - run: python twophase_hx.py
+      - run: python wet_surface_hx.py
+
+      # 3b1) THREE-ZONE PHASE CHANGE. Convention P1 forbids the
+      #      single equivalent zone at a mean quality, because the
+      #      two-phase coefficient varies 3-5x along it. The check that
+      #      matters is the AVERAGING: area is consumed as dA = dQ/(U dT)
+      #      with dQ proportional to dx, so the conductance that
+      #      reproduces the area is the HARMONIC mean over quality. The
+      #      arithmetic mean is always larger, so using it overstates
+      #      the conductance and undersizes the coil - every time.
+      - run: python zones_hx.py
+
+      # 3b2) THE ANCHOR RUN: transcribed geometry -> derived surface ->
+      #      properties -> closure -> resistance network -> marching
+      #      core, against what the NASA BHXU measured. It is scored as
+      #      the SOURCE'S ratio UA_test/UA_predicted, because scoring a
+      #      percentage error against the measured UA would change the
+      #      denominator and would judge the anchor programme itself at
+      #      +16.3 % - failing the achievement that set the threshold.
+      - run: python validation/run_anchor.py
+
+      # 3b3) THE SECOND MECHANISM. NISTIR 3959's rectangular helium
+      #      channels: another family, fluid, regime and property
+      #      convention. Its friction sits below every smooth-duct
+      #      correlation and the report says so itself, naming braze
+      #      fillets as the cause - so the model reproducing the
+      #      accepted level, not the measurement, is the correct
+      #      outcome. Matching the measurement would mean matching the
+      #      defect.
+      - run: python validation/run_hx3.py
+
+      # 3b3b) THE AIR-CONDITIONING PAIR. Mechanisms three and four:
+      #       a condenser whose zone split is checked against the
+      #       published 5-15 / 70-85 / 5-15 %, and a dehumidifying
+      #       evaporator whose SHR is an OUTPUT. It also scores H7, the
+      #       drop-in comparison - which needs no oracle, because its
+      #       observables are RELATIVE and several signs at once cannot
+      #       be hit by compensation.
+      - run: python validation/run_ac_coils.py
+
+      # 3b4) H13 - the criterion that decides whether the project has a
+      #      premise. Two mechanisms on one core, and the evidence is
+      #      structural: a SHA-256 over every library constant, taken
+      #      before the first run and after the last. An identical
+      #      fingerprint is what "zero recalibration" actually means.
+      #      This step FAILS the build if a constant moved.
+      - run: python validation/run_h13.py
+
+      # 3d) LAYERS 2-4. The band table first, because a closure with no
+      #     declared band does not enter the joint front - and because
+      #     the boiling entry is carried at its FOREIGN-basis 34.9 % and
+      #     not at the 18.8 % its own paper reports, which is the
+      #     difference between coverage that survives production and
+      #     coverage that only survives calibration.
+      - run: python uncertainty_hx.py
+
+      # 3d1) THE DESIGN SPACE. The categorical family variable lives
+      #      here and nowhere else. The check that matters is the
+      #      identity D_h = 4 sigma / beta holding on every built
+      #      surface: if it does not, sigma and beta are describing two
+      #      different geometries and every band, feature and panel
+      #      downstream is built on the discrepancy.
+      - run: python design_space_hx.py
+
+      # 3d2) THE OPTIMIZER. Split conformal per Mondrian cell, isotonic
+      #      on top, NSGA-II with Deb's constrained dominance. Two
+      #      things are guarded that the ported version did not have:
+      #      the conformal is scored on the DECLARED band rather than
+      #      the ensemble spread, and the recalibrated reliability is
+      #      measured OUT OF SAMPLE.
+      - run: python optimizer_hx.py
+
+      # 3d3) THE GUARDRAILS. Panels ship as data, and the test greps the
+      #      objective, constraint and off-design name lists to prove
+      #      that none of j/f, N_s or the compactness map has leaked
+      #      into an optimisation target.
+      - run: python guardrails_hx.py
+
+      # 3d4) THE F3 GATE, run: per-cell quality gate and conformal
+      #      coverage, one end-to-end L0 run with both families posed
+      #      the SAME frozen spec, and the measured answer to report
+      #      04's open question [?]-4 - the band ratio at which the
+      #      pessimistic front stops shifting and starts REORDERING.
+      - run: python validation/run_f3_gate.py
+
+      # 3e) THE GEOMETRY CONTRACT. The validator has NO dependencies -
+      #     that is checked by the suite, by parsing its imports - so it
+      #     runs first and it also serves as the rule reference for the
+      #     C# side. Its self-test is 26 deliberately broken contracts,
+      #     each asserted to be caught BY THE RULE THAT OWNS IT.
+      - run: python contract_hx.py
+
+      # 3e1) LAYER 5a. Builds the contract, quantises theta to something
+      #      buildable, re-evaluates L0 on the snapped design, and locks
+      #      the pattern against the thermal model to 0.5 %. The lock is
+      #      the analogue of Phy-CT's A_th_effective_with_fillets and it
+      #      already earned its place: the first cell carried one
+      #      separating plate instead of two and the lock read -12.3 %.
+      - run: python geometry_hx.py
+
+      # 3e2) THE F4 GATE: contract valid per family, pattern-to-L0 lock
+      #      green, a cell STEP written AND measured against the closed
+      #      form, and the whole broken-contract battery rejected.
+      #      CadQuery is optional with announced degradation; set
+      #      PHYHX_REQUIRE_STEP=1 to make its absence fatal.
+      - run: pip install cadquery
+        continue-on-error: true
+      - run: python validation/run_f4_gate.py
+
+      # 3f) THE L1 CORE. One cell, three assemblers. Its self-test
+      #     IS the analytic oracle suite V0..V8 (there is no NASA
+      #     FORTRAN oracle with printed output for heat exchangers -
+      #     a declared negative finding), including block-Thomas vs
+      #     the dense solve and the hand-derived eps derivatives vs
+      #     finite differences.
+      - run: python l1_hx.py
+
+      # 3f1) THE L1 NETWORK: (p,h) two-phase march with inserted
+      #      boundaries, the circuit graph, headers, the wet gate and
+      #      the tube-to-tube fin effect under the NIST TXV protocol.
+      - run: python l1_network_hx.py
+
+      # 3f2) THE F5 GATE: V-suite green, HX-1/2/3 solved at L1 against
+      #      printed judges, the 5 s budget, >=80 % line coverage of
+      #      both L1 modules by their own verification (the tracer
+      #      reloads them so module-level lines are attributed), the
+      #      wet gate resolved both ways, mesh convergence declared
+      #      with its observed order, and the precooler at eps > 0.99
+      #      watched by power and outlet temperature.
+      - run: python validation/run_f5_gate.py
+
+      # 3g) LAYER 5c PROFILE GATES. Gates 1-2 of the F6 runner are
+      #     pure mathematics (the AM contract + --profile-json) and
+      #     run wherever dotnet exists; without dotnet the runner
+      #     DEGRADES WITH A WARNING and exits 0. The full voxel gate
+      #     (S1-S5, sabotage, area parity, dry print) needs the
+      #     PicoGK native runtime and is the timed local gate:
+      #         python validation/run_f6_gate.py
+      #     with PHYHX_REQUIRE_5C=1 on the windows job that has it.
+      - run: python validation/run_f6_gate.py --profile-only
+
+      # 3h) THE F8 GATE, TIMED. The product and the cycle coupling: a
+      #     quick run of every available mechanism against the roadmap's
+      #     own 5-minute budget, the report scanned byte by byte for an
+      #     external reference, the C30 loop with its five guards, H10
+      #     and H11, and the subprocess seam exercised for real. The
+      #     timing is the point of running it here: "under five minutes"
+      #     is a claim until a machine that is not the author's says so.
+      - name: F8 gate (product, cycle, H10, H11) - timed
+        run: |
+          start=$(date +%s)
+          python validation/run_f8_gate.py
+          echo "F8 gate wall clock: $(( $(date +%s) - start )) s"
+
+      # 3h1) The two new modules on their own, so a failure names itself
+      #      before the gate's forty-odd checks scroll past.
+      - run: python cycle_match.py
+      - run: python report_hx.py
+
+      # 3h2) The product answers --info and --help-numbers without a
+      #      mechanism and without a terminal. A CLI that needs a TTY to
+      #      print its own help is broken in exactly the place CI runs.
+      - run: python phyhx_cli.py --info --no-color
+      - run: python phyhx_cli.py --help-numbers --no-color
+
+      # 3i) THE F9 GATE, which IS the v0.1 release gate. It is expected
+      #     to BLOCK until the named conditions are met - a release gate
+      #     that passes the day it is written measures the author's
+      #     optimism - so it runs with continue-on-error and prints its
+      #     blockers. The pieces underneath it must pass unconditionally.
+      - run: python validation/scoring.py
+      - run: python validation/fuzz.py -n 500
+      - name: F9 release gate (expected to block, prints why)
+        continue-on-error: true
+        run: python validation/run_f9_gate.py
+
+      # 3c) THE ACCEPTANCE CAMPAIGN, as a report. Most criteria are
+      #     BLOCKED and printing that is the point: a campaign that
+      #     reports green on absent data is the failure this project
+      #     exists to avoid.
+      - run: python validation/campaign.py
+
+      # 4) THE CASE REGISTRY, run as a program. It prints which
+      #    acceptance criteria are BLOCKED for want of data. Today that
+      #    is most of them, and printing it is the point: a campaign that
+      #    reports green on absent data is the failure this project
+      #    exists to avoid.
+      - run: python validation/cases.py
+
+  # The manifest must be REPRODUCIBLE: regenerating it has to give
+  # exactly the same bytes. If it does not, the generator depends on its
+  # environment and the hashes are decoration.
+  dataset-reproducible:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python validation/build_dataset.py
+      - run: git diff --exit-code validation/data/
+
+  # The v0.1 release gate: ten A criteria and fourteen H criteria green
+  # or amber with a named cause, and A5, A9 and H13 with no amber
+  # allowed. It fails ON PURPOSE until the campaign exists - that is
+  # what a release gate is for.
+  release-gate:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: no acceptance criterion may be blocked
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "validation")
+          import cases
+          blocked = cases.blocked_criteria()
+          for crit, waiting in blocked.items():
+              print(f"BLOCKED {crit}: waits on {', '.join(waiting)}")
+          sys.exit(1 if blocked else 0)
+          PY

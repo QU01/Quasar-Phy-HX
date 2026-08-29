@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phyhx"
+version = "0.1.0.dev0"
+description = "QUASAR Phy-HX - autonomous inverse design of multi-mechanism heat exchangers (recuperator, radiator, condenser, evaporator)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+# Everything optional degrades WITH A WARNING, never silently
+# (CONVENTIONS M2). CoolProp is deliberately not a core dependency: it is
+# a compiled binary and would break the pure-NumPy invariant (U3). It is
+# used offline to generate frozen property tables.
+props = ["CoolProp>=6.4", "psychrolib>=2.5", "iapws>=1.5"]
+cad = ["cadquery>=2.4"]
+grad = ["jax>=0.4"]
+dev = ["ruff>=0.5", "pytest>=7"]
+
+[project.scripts]
+phyhx = "phyhx_cli:main"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.ruff]
+line-length = 79
+target-version = "py310"

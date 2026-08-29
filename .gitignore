@@ -1,0 +1,50 @@
+# QUASAR Phy-HX
+#
+# What is NOT committed, and why. Every line here is either a build
+# artefact, a run output, or something the repository can verify without
+# carrying it.
+
+# --- Python -----------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# --- .NET / layer 5c --------------------------------------------------
+bin/
+obj/
+*.user
+
+# --- run outputs ------------------------------------------------------
+# Everything a run produces is reproducible from the contract and the
+# seed. `runs/` alone reached 321 MB of STL during F8.
+runs/
+out/
+output/
+phyhx_out/
+geometry_out/
+validation/work/
+*.stl
+*.step
+*.stp
+PicoGK.log
+imgui.ini
+# Generated reports. `--report x.html` is an output, never a source.
+*.html
+
+# --- primary sources --------------------------------------------------
+# 151 MB of unmodified US Government PDFs, one of them 123 MB. Their
+# SHA-256 IS committed - in every case file's `source.pdf_sha256` and in
+# validation/sources/SHA256SUMS - so the transcription can be audited
+# against the exact bytes it was made from without carrying them.
+# See validation/sources/README.md.
+validation/sources/*.pdf
+
+# --- editors / OS -----------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,408 @@
+{
+  "schema": "phyhx-case-1",
+  "case": "HX-3c",
+  "name": "Compact pin-fin heat exchanger with the pin rows at 18 deg to the flow, helium at 3.5 MPa (Olson / NIST, NASP)",
+  "source": {
+    "id": "NISTIR 3965",
+    "title": "Heat Transfer and Pressure Drop in a Compact Pin-Fin Heat Exchanger With Pin Orientation at 18 deg to the Flow Direction",
+    "author": "Douglas A. Olson, NIST Boulder",
+    "year": 1991,
+    "month": "February",
+    "sponsor": "NASA Langley Research Center (NASP)",
+    "ntrs_id": "19910020213",
+    "url": "https://ntrs.nasa.gov/citations/19910020213",
+    "pdf_url": "https://ntrs.nasa.gov/api/citations/19910020213/downloads/19910020213.pdf",
+    "local_pdf": "validation/sources/nistir3965.pdf",
+    "pdf_sha256": "58beebf4989163562246f66ff4bc3cf37ad5ae3871ab5669a3b10f6307d732d6",
+    "pdf_pages": 86,
+    "public_domain": true
+  },
+  "conventions": {
+    "property_basis_for_Re": "bulk (local T_f)",
+    "property_basis_for_f": "bulk",
+    "D_h_definition": "4*V_o/A_w, with the open volume V_o and the wetted-wall area A_w computed pin by pin in Appendix A",
+    "A_f_definition": "V_o / L (open volume divided by heated length), NOT a minimum free-flow area",
+    "Nu_correction": "Nu_m = Nu*(T_w/T_f)^0.55, the exponent taken to be the same as for the tube and channel specimens. A SECOND Nusselt number is defined, Nu_w, based on the temperature of the wall-fluid interface rather than the measured insulated side, to compensate for non-isothermal pins.",
+    "units_as_published": "SI"
+  },
+  "geometry": {
+    "pin_angle_to_flow": {
+      "value": 18,
+      "unit": "deg",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "pin_height_t": {
+      "value": 0.508,
+      "unit": "mm",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "pin_spacing_S": {
+      "value": 2.032,
+      "unit": "mm",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "pin_diameter_at_braze_d": {
+      "value": 1.016,
+      "unit": "mm",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "hydraulic_diameter_D_h": {
+      "value": 0.7149,
+      "unit": "mm",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "heated_length_L": {
+      "value": 15.24,
+      "unit": "cm",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "specimen_width_W": {
+      "value": 7.85,
+      "unit": "cm",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "heated_normal_area_A_n": {
+      "value": 119.6,
+      "unit": "cm2",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "wetted_wall_area_A_w": {
+      "value": 215.8,
+      "unit": "cm2",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "flow_normal_area_A_f": {
+      "value": 0.253,
+      "unit": "cm2",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    }
+  },
+  "experiments": [
+    {
+      "expt": 1,
+      "date": "9/18/90",
+      "inlet_pressure_kPa": 3435,
+      "heater_voltage_pct": 0.0,
+      "normal_heat_flux_W_per_cm2": 0.0,
+      "helium_flow_kg_per_h": [
+        1.1,
+        31.1
+      ],
+      "Reynolds": [
+        450,
+        12300
+      ]
+    },
+    {
+      "expt": 2,
+      "date": "9/19/90",
+      "inlet_pressure_kPa": 3570,
+      "heater_voltage_pct": 24.8,
+      "normal_heat_flux_W_per_cm2": 20.2,
+      "helium_flow_kg_per_h": [
+        4.1,
+        15.4
+      ],
+      "Reynolds": [
+        900,
+        6100
+      ]
+    },
+    {
+      "expt": 3,
+      "date": "11/20/90",
+      "inlet_pressure_kPa": 3500,
+      "heater_voltage_pct": 25.5,
+      "normal_heat_flux_W_per_cm2": 20.4,
+      "helium_flow_kg_per_h": [
+        3.7,
+        28.3
+      ],
+      "Reynolds": [
+        800,
+        11400
+      ]
+    },
+    {
+      "expt": 4,
+      "date": "9/19/90",
+      "inlet_pressure_kPa": 3440,
+      "heater_voltage_pct": 50.2,
+      "normal_heat_flux_W_per_cm2": 44.2,
+      "helium_flow_kg_per_h": [
+        10.3,
+        27.0
+      ],
+      "Reynolds": [
+        2400,
+        10800
+      ]
+    },
+    {
+      "expt": 5,
+      "date": "11/21/90",
+      "inlet_pressure_kPa": 3505,
+      "heater_voltage_pct": 75.2,
+      "normal_heat_flux_W_per_cm2": 63.1,
+      "helium_flow_kg_per_h": [
+        11.4,
+        27.8
+      ],
+      "Reynolds": [
+        2400,
+        11300
+      ]
+    },
+    {
+      "expt": 6,
+      "date": "11/23/90",
+      "inlet_pressure_kPa": 3525,
+      "heater_voltage_pct": 93.8,
+      "normal_heat_flux_W_per_cm2": 73.8,
+      "helium_flow_kg_per_h": [
+        15.0,
+        25.6
+      ],
+      "Reynolds": [
+        3300,
+        10400
+      ]
+    }
+  ],
+  "runs": [],
+  "phenomena": {
+    "friction_factor": {
+      "correlation_Re_gt_2500": {
+        "value": "f = 0.8561*Re^-0.2160",
+        "unit": "-",
+        "mark": "V",
+        "src": "eq (21), p. 15"
+      },
+      "sigma_Re_gt_2500": {
+        "value": 0.92,
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 15"
+      },
+      "correlation_Re_gt_1500": {
+        "value": "f = 0.9193*Re^-0.2241",
+        "unit": "-",
+        "mark": "V",
+        "src": "eq (22), p. 16"
+      },
+      "sigma_Re_gt_1500": {
+        "value": 1.09,
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 16"
+      },
+      "uncertainty_in_f": {
+        "value": "22-23 % for Re > 450",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 16"
+      },
+      "stated_cause": {
+        "value": "the uncertainty in the height of the pins, estimated as 0.025 mm and not confirmable without sectioning the specimen. If the pin-height uncertainty were half as much (0.013 mm), the uncertainty in f would be 12-13 %.",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 16"
+      },
+      "literature_comparison": {
+        "value": "using the Metzger et al. (1982) staggered-circular-pin correlation with the assumptions it needs (30 deg equivalent pin angle giving 87 rows, minimum flow area along a row), the predicted pressure drop at Re = 8000 is 23 % LOWER than measured. Metzger's Re exponent changes to -0.318 for 1e4<Re<1e5, which puts the measured -0.216 midway.",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 16"
+      },
+      "laminar_switch": {
+        "value": "for Re > 2500 eq (21); for 666 < Re < 2500 eq (22); for Re < 666 f ~ 1/Re was assumed",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 17"
+      }
+    },
+    "heat_transfer": {
+      "Nu_m_correlation": {
+        "value": "Nu_m = 0.0198*Re^0.928",
+        "unit": "-",
+        "mark": "V",
+        "src": "eq (25), p. 16"
+      },
+      "Nu_correlation": {
+        "value": "Nu = 0.0198*Re^0.928*(T_w/T_f)^-0.55",
+        "unit": "-",
+        "mark": "V",
+        "src": "eq (26), p. 16"
+      },
+      "Nu_w_correlation": {
+        "value": "Nu_w = 0.0357*Re^0.837",
+        "unit": "-",
+        "mark": "V",
+        "src": "eq (27), p. 16"
+      },
+      "validity": {
+        "value": "Re > 5000",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 16"
+      },
+      "sigma": {
+        "value": 3.7,
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 16"
+      },
+      "uncertainty_in_Nu": {
+        "value": [
+          13.6,
+          43.8
+        ],
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 16 - highest near the outlet at low heat flux and high helium flow, i.e. the smallest T_w - T_f"
+      },
+      "literature": {
+        "value": "VanFossen (1982), staggered circular pins with length-to-diameter 1/2 and 2: Nu = 0.153*Re^0.685",
+        "unit": "-",
+        "mark": "V",
+        "src": "eq (24), p. 16"
+      },
+      "agreement": {
+        "value": "Nu_m agrees with VanFossen around Re = 5000 but is higher above; Nu_w (referred to the wall-fluid interface) agrees much better, and for Re > 5000 the two correlations agree within the experimental uncertainty",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 16"
+      },
+      "low_Re_anomaly": {
+        "value": "below Re = 5000 there is a heat-flux dependence: the data at 20 W/cm^2 sit systematically higher at Re = 3000. Speculated cause: less flow acceleration at low heat flux (Metzger et al. 1986 found pin-fin heat transfer reduced in a converging, i.e. accelerating, channel).",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 17"
+      }
+    },
+    "maldistribution": {
+      "measured": {
+        "value": "less than 2 percent non-uniformity in helium flow over most of the specimen",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 17"
+      },
+      "reason": {
+        "value": "the high pressure drop of the pin-fin specimen forces the inlet and outlet manifolds to produce more uniform flow",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "why_it_matters": "The same rig that measured +12 %/-19 % on the channel specimen measures <2 % here, and the report names the mechanism (core-to-manifold resistance ratio). This is the cleanest open evidence that maldistribution is a system property, not a fixed penalty."
+    },
+    "three_geometry_pressure_drop_comparison": {
+      "src": "p. 14",
+      "pin_fin": {
+        "value": "1296 kPa (188 psi) at m = 31.1 kg/h, P_0 = 3.4 MPa",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "tube_specimen": {
+        "value": "75 kPa at m = 31.0 kg/h, P_0 = 3.4 MPa",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "channel_specimen": {
+        "value": "51 kPa at m = 30.6 kg/h, P_0 = 3.5 MPa",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "why_it_matters": "Three geometries, one rig, one operator, essentially one flow rate and one pressure, with the pressure drop spanning a factor of 25. A single set of Phy-HX constants has to reproduce that spread with no per-family coefficient. This one paragraph is the sharpest single test of criterion A9 in the whole dataset."
+    },
+    "envelope": {
+      "helium_pressure": {
+        "value": 3.5,
+        "unit": "MPa",
+        "mark": "V",
+        "src": "abstract"
+      },
+      "max_heat_flux": {
+        "value": 74,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "p. 17"
+      },
+      "max_heat_flux_us": {
+        "value": 65,
+        "unit": "Btu/s-ft2",
+        "mark": "V",
+        "src": "p. 17"
+      },
+      "gas_temperature_range": {
+        "value": [
+          284,
+          742
+        ],
+        "unit": "K",
+        "mark": "V",
+        "src": "p. 17"
+      },
+      "peak_specimen_temperature": {
+        "value": 761,
+        "unit": "K",
+        "mark": "V",
+        "src": "p. 17"
+      },
+      "Reynolds_range": {
+        "value": [
+          450,
+          12000
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "abstract"
+      }
+    },
+    "known_defects": {
+      "unbonded_pins": {
+        "value": "figure 4 maps the unbonded pins and the pressure-tap locations",
+        "unit": "-",
+        "mark": "V",
+        "src": "fig. 4, p. 58"
+      },
+      "thermocouple_fault": {
+        "value": "for experiments 2 and 4 the wall temperature at x = 12.69 cm, y = 1.93 cm read lower than the fluid temperature and is believed erroneous (a short in the reference box)",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 16"
+      }
+    }
+  },
+  "transcription_qa": [
+    {
+      "check": "Conduction-affected window",
+      "expected": "the invalid fraction near the manifolds",
+      "residual": "3965 states 7 % of the heated length at each end; 3959 states 20 % at each end. The window is a property of the specimen, not of the rig, and must be carried per case.",
+      "status": "green"
+    },
+    {
+      "check": "Temperature-ratio exponent across the three specimens",
+      "expected": "one exponent",
+      "residual": "0.55 in all three reports; 3965 says explicitly that 'the power on the temperature ratio term was assumed to be the same as for the tube and channel specimen data, -0.55'",
+      "status": "green",
+      "note": "This is a convention that IS shared across the triple, unlike the property basis, which differs from HX-2."
+    }
+  ],
+  "notes": [
+    "Scope of this F0.2 pass: geometry, conditions, correlations, uncertainties and phenomena. The per-run Table 3 (printed pp. 23-53) is NOT transcribed yet and is a declared [?] of F0.2.",
+    "This specimen is the one that breaks the tie on A9: its friction leading coefficient is 0.8561 against 0.05058 for the channel and 0.07532 for the tube, i.e. a factor of 11-17 in f at fixed Re. Any model that reaches all three with a per-family coefficient has learned nothing."
+  ]
+}

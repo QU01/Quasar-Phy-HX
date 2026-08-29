@@ -1,0 +1,1736 @@
+{
+  "schema": "phyhx-case-1",
+  "case": "HX-5",
+  "name": "Brayton-cycle heat exchanger technology - finned tubular core and 1140 K recuperator submodule",
+  "source": {
+    "id": "NASA CR-135158",
+    "title": "Brayton-Cycle Heat Exchanger Technology Program",
+    "author": "J. J. Killackey, M. G. Coombs, R. F. Graves, C. J. Morse (AiResearch 75-12055)",
+    "year": 1976,
+    "ntrs_id": "19770014607",
+    "url": "https://ntrs.nasa.gov/citations/19770014607",
+    "pdf_url": "https://ntrs.nasa.gov/api/citations/19770014607/downloads/19770014607.pdf",
+    "local_path": "validation/sources/cr135158.pdf",
+    "pdf_sha256": "d9155d52f777661f9144188ad55117092263fa67b10aa22974865baf0801f40b",
+    "pdf_pages": 391,
+    "contract": "NAS3-15347"
+  },
+  "conventions": {
+    "effectiveness_basis": "Temperature effectiveness quoted SEPARATELY for hot and cold sides (Figure 4-7 gives E_C = 0.975 and E_H = 0.956 for the same core). The design point is specified on the COLD-side value. Equal mass flows on each side in the performance test.",
+    "property_basis_for_Re": "TWO bases are published side by side for the finned tubular core: (a) gas properties at BULK AVERAGE temperature, as recommended by Kays & London for interrupted-boundary-layer surfaces (Figure 2-5), and (b) a MODIFIED REYNOLDS NUMBER correlation used by the AiResearch tubular programs, which is the property correction of NACA TR-1020 (Humble, Lowdermilk & Desmon) for subsonic air at high surface and fluid temperatures (Figure 2-6). The report states the modified Reynolds correlation is the appropriate one for design use.",
+    "D_h_definition": {
+      "value": null,
+      "unit": "-",
+      "mark": "?",
+      "src": "not stated explicitly for the finned tubular core"
+    },
+    "pressure_drop_basis": "Total-to-total pressure drop, calculated from the measured static-to-static drop plus 1.5 duct velocity heads on a 6.17 cm (2.43 in.) ID duct. Blocks: core, end sections, inlet and outlet ducts, and flow maldistribution induced by manifolds (Table 4-14).",
+    "units_as_published": "SI with US customary in parentheses; the US customary value is recorded where one exists"
+  },
+  "geometry": {
+    "finned_tubular_test_core": {
+      "note": "Section 2 test core: a section of the HXDA heat-source heat exchanger, helically wound copper/stainless laminate disc fins on tubes in an equilateral triangular pattern; 2 active tube rows plus 3 inactive rows (1 downstream, 2 upstream).",
+      "tube_outer_diameter": {
+        "value": 1.27,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "fin_diameter": {
+        "value": 1.9,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "fin_thickness_copper": {
+        "value": 0.00762,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "fin_thickness_stainless_active": {
+        "value": 0.00711,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "fin_thickness_stainless_inactive": {
+        "value": 0.01524,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "fin_pitch": {
+        "value": 11.5,
+        "unit": "1/cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "transverse_tube_spacing": {
+        "value": 2.03,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "tube_row_spacing": {
+        "value": 1.76,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "tubes_per_row": {
+        "value": 11,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "active_tube_rows": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "inactive_tube_rows": {
+        "value": 3,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "liquid_passes": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "tube_length": {
+        "value": 30.5,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "no_flow_length": {
+        "value": 23.3,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "gas_flow_length_active": {
+        "value": 3.67,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "gas_flow_length_total": {
+        "value": 8.96,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      }
+    },
+    "full_size_heat_source_heat_exchanger": {
+      "tube_outer_diameter": {
+        "value": 1.27,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "fin_diameter": {
+        "value": 1.9,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "fin_thickness_copper": {
+        "value": 0.00762,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "fin_thickness_stainless": {
+        "value": 0.00508,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "fin_pitch": {
+        "value": 11.8,
+        "unit": "1/cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "transverse_tube_spacing": {
+        "value": 2.03,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "tube_row_spacing": {
+        "value": 1.76,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "tubes_per_row": {
+        "value": 13.5,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "tube_rows": {
+        "value": 8,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "liquid_passes": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "tube_length": {
+        "value": 112.0,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "no_flow_length": {
+        "value": 28.3,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "gas_flow_length": {
+        "value": 14.3,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Table 2-1, p. 2-4 (PDF p. 27)"
+      },
+      "total_tubes": {
+        "value": 92,
+        "unit": "-",
+        "mark": "V",
+        "src": "Figure 2-1, p. 2-2 (PDF p. 25)"
+      },
+      "gas_pressure_drop": {
+        "value": 0.45,
+        "unit": "percent",
+        "mark": "V",
+        "src": "Figure 2-1, p. 2-2 (PDF p. 25)"
+      },
+      "wet_mass": {
+        "value": 73.0,
+        "unit": "kg",
+        "mark": "V",
+        "src": "Figure 2-1, p. 2-2 (PDF p. 25)"
+      },
+      "liquid_pressure_drop": {
+        "value": 5.1,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Figure 2-1, p. 2-2 (PDF p. 25)"
+      }
+    },
+    "recuperator_full_size_counterflow_section": {
+      "flow_length": {
+        "value": 57.4,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Figure 4-7, p. 4-11 (PDF p. 58)"
+      },
+      "flow_length_us": {
+        "value": 22.6,
+        "unit": "in",
+        "mark": "V",
+        "src": "Figure 4-7, p. 4-11 (PDF p. 58)"
+      },
+      "width": {
+        "value": 27.7,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Figure 4-7, p. 4-11 (PDF p. 58)"
+      },
+      "width_us": {
+        "value": 10.9,
+        "unit": "in",
+        "mark": "V",
+        "src": "Figure 4-7, p. 4-11 (PDF p. 58)"
+      },
+      "stack_height": {
+        "value": 14.7,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Figure 4-7, p. 4-11 (PDF p. 58)"
+      },
+      "stack_height_us": {
+        "value": 5.8,
+        "unit": "in",
+        "mark": "V",
+        "src": "Figure 4-7, p. 4-11 (PDF p. 58)"
+      },
+      "end_section_height": {
+        "value": 5.08,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+      },
+      "end_section_height_us": {
+        "value": 2.0,
+        "unit": "in",
+        "mark": "V",
+        "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+      },
+      "effectiveness_cold": {
+        "value": 0.975,
+        "unit": "-",
+        "mark": "V",
+        "src": "Figure 4-7, p. 4-11 (PDF p. 58)"
+      },
+      "effectiveness_hot": {
+        "value": 0.956,
+        "unit": "-",
+        "mark": "V",
+        "src": "Figure 4-7, p. 4-11 (PDF p. 58)"
+      },
+      "mass": {
+        "value": 40.0,
+        "unit": "kg",
+        "mark": "V",
+        "src": "Figure 4-7, p. 4-11 (PDF p. 58)"
+      },
+      "mass_us": {
+        "value": 88.4,
+        "unit": "lbm",
+        "mark": "V",
+        "src": "Figure 4-7, p. 4-11 (PDF p. 58)"
+      },
+      "total_dp_over_p": {
+        "value": 0.461,
+        "unit": "percent",
+        "mark": "V",
+        "src": "Figure 4-7, p. 4-11 (PDF p. 58)"
+      },
+      "material": "Hastelloy X",
+      "tube_plate_thickness_interior": {
+        "value": 0.015,
+        "unit": "cm",
+        "mark": "V",
+        "src": "p. 4-1 (PDF p. 48)"
+      },
+      "tube_plate_thickness_interior_us": {
+        "value": 0.006,
+        "unit": "in",
+        "mark": "V",
+        "src": "p. 4-1 (PDF p. 48)"
+      },
+      "tube_plate_thickness_near_sides": {
+        "value": 0.02,
+        "unit": "cm",
+        "mark": "V",
+        "src": "p. 4-1 (PDF p. 48)"
+      },
+      "tube_plate_thickness_near_sides_us": {
+        "value": 0.008,
+        "unit": "in",
+        "mark": "V",
+        "src": "p. 4-1 (PDF p. 48)"
+      },
+      "selected_fin_set": {
+        "value": 1,
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 4-5 (PDF p. 51)"
+      },
+      "counterflow_section_dp_selected": {
+        "value": 0.58,
+        "unit": "percent",
+        "mark": "V",
+        "src": "p. 4-5 (PDF p. 51)"
+      },
+      "weight_including_end_sections_no_manifolds": {
+        "value": 63.0,
+        "unit": "kg",
+        "mark": "V",
+        "src": "p. 4-5 (PDF p. 51)"
+      },
+      "weight_including_end_sections_no_manifolds_us": {
+        "value": 138.0,
+        "unit": "lbm",
+        "mark": "V",
+        "src": "p. 4-5 (PDF p. 51)"
+      }
+    },
+    "fin_sets_studied": [
+      {
+        "fin_set": {
+          "value": 1,
+          "unit": "-",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "hp_fin_height": {
+          "value": 0.1,
+          "unit": "in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "hp_fins_per_inch": {
+          "value": 20,
+          "unit": "1/in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "lp_fin_height": {
+          "value": 0.1,
+          "unit": "in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "lp_fins_per_inch": {
+          "value": 20,
+          "unit": "1/in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "hp_fin_code": "20R-.100-1/8(O)-.004",
+        "lp_fin_code": "20R-.100-1/8(O)-.004",
+        "fin_thickness": {
+          "value": 0.004,
+          "unit": "in",
+          "mark": "V",
+          "src": "Figure 4-1, p. 4-3 (PDF p. 50)"
+        },
+        "material": "Hastelloy X",
+        "selected": true
+      },
+      {
+        "fin_set": {
+          "value": 2,
+          "unit": "-",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "hp_fin_height": {
+          "value": 0.1,
+          "unit": "in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "hp_fins_per_inch": {
+          "value": 20,
+          "unit": "1/in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "lp_fin_height": {
+          "value": 0.125,
+          "unit": "in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "lp_fins_per_inch": {
+          "value": 16,
+          "unit": "1/in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "hp_fin_code": "20R-.100-1/8(O)-.004",
+        "lp_fin_code": "16R-.125-1/8(O)-.004",
+        "fin_thickness": {
+          "value": 0.004,
+          "unit": "in",
+          "mark": "V",
+          "src": "Figure 4-1, p. 4-3 (PDF p. 50)"
+        },
+        "material": "Hastelloy X",
+        "selected": false
+      },
+      {
+        "fin_set": {
+          "value": 3,
+          "unit": "-",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "hp_fin_height": {
+          "value": 0.1,
+          "unit": "in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "hp_fins_per_inch": {
+          "value": 20,
+          "unit": "1/in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "lp_fin_height": {
+          "value": 0.153,
+          "unit": "in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "lp_fins_per_inch": {
+          "value": 16,
+          "unit": "1/in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "hp_fin_code": "20R-.100-1/8(O)-.004",
+        "lp_fin_code": "16R-.153-1/7(O)-.004",
+        "fin_thickness": {
+          "value": 0.004,
+          "unit": "in",
+          "mark": "V",
+          "src": "Figure 4-1, p. 4-3 (PDF p. 50)"
+        },
+        "material": "Hastelloy X",
+        "selected": false
+      },
+      {
+        "fin_set": {
+          "value": 4,
+          "unit": "-",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "hp_fin_height": {
+          "value": 0.153,
+          "unit": "in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "hp_fins_per_inch": {
+          "value": 24,
+          "unit": "1/in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "lp_fin_height": {
+          "value": 0.153,
+          "unit": "in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "lp_fins_per_inch": {
+          "value": 24,
+          "unit": "1/in",
+          "mark": "V",
+          "src": "Table 4-2, p. 4-2 (PDF p. 49)"
+        },
+        "hp_fin_code": "24R-.153-1/10(O)-.004",
+        "lp_fin_code": "24R-.153-1/10(O)-.004",
+        "fin_thickness": {
+          "value": 0.004,
+          "unit": "in",
+          "mark": "V",
+          "src": "Figure 4-1, p. 4-3 (PDF p. 50)"
+        },
+        "material": "Hastelloy X",
+        "selected": false
+      }
+    ],
+    "quarter_size_submodule": {
+      "designation": "SK52160-1",
+      "definition": "one-half the flow length and one-half the stack height of the full-size submodule (p. 4-1, PDF p. 48)",
+      "flow_length": {
+        "value": 28.7,
+        "unit": "cm",
+        "mark": "V",
+        "src": "Figure 4-63 thermal model, p. 4-98 (PDF p. 153)"
+      },
+      "flow_length_us": {
+        "value": 11.3,
+        "unit": "in",
+        "mark": "V",
+        "src": "Figure 4-63 thermal model, p. 4-98 (PDF p. 153)"
+      },
+      "stack_height": {
+        "value": null,
+        "unit": "cm",
+        "mark": "?",
+        "src": "not stated as a single number"
+      },
+      "interpass_leakage_at_design_conditions": {
+        "value": 0.2,
+        "unit": "percent",
+        "mark": "V",
+        "src": "p. 4-120 (PDF p. 175)",
+        "unit_note": "published as 'percent (below)'"
+      },
+      "proof_pressure": {
+        "value": 1723.0,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "p. 4-120 (PDF p. 175)"
+      },
+      "proof_pressure_us": {
+        "value": 250.0,
+        "unit": "psid",
+        "mark": "V",
+        "src": "p. 4-120 (PDF p. 175)",
+        "unit_note": "published as psig; a proof pressure is the difference across the wall, so it is stored as psid"
+      }
+    }
+  },
+  "operating_points": [
+    {
+      "id": "OP-INITIAL-DESIGN",
+      "description": "Recuperator submodule initial problem statement",
+      "working_fluid": "xenon-helium",
+      "molecular_weight": {
+        "value": 83.8,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "mass_flow_rate": {
+        "value": 0.175,
+        "unit": "kg/s",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "mass_flow_rate_us": {
+        "value": 0.386,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "effectiveness": {
+        "value": 0.975,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "total_pressure_loss_ratio": {
+        "value": 0.00707,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "hot_inlet_temperature": {
+        "value": 1010.0,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "hot_inlet_temperature_us": {
+        "value": 1818.0,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "hot_inlet_pressure": {
+        "value": 533.0,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "hot_inlet_pressure_us": {
+        "value": 77.3,
+        "unit": "psia",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "cold_inlet_temperature": {
+        "value": 378.0,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "cold_inlet_temperature_us": {
+        "value": 679.0,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "cold_inlet_pressure": {
+        "value": 785.0,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "cold_inlet_pressure_us": {
+        "value": 114.4,
+        "unit": "psia",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "operating_life": {
+        "value": 10.0,
+        "unit": "yr",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "cyclic_life": {
+        "value": 1000,
+        "unit": "cycles",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      }
+    },
+    {
+      "id": "OP-FINAL-DESIGN",
+      "description": "Revised design point established by NASA after the preliminary study",
+      "working_fluid": "xenon-helium",
+      "molecular_weight": {
+        "value": 83.8,
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "effectiveness": {
+        "value": 0.975,
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "hot_flow_rate": {
+        "value": 0.162,
+        "unit": "kg/s",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "hot_flow_rate_us": {
+        "value": 0.357,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "hot_inlet_temperature": {
+        "value": 996.0,
+        "unit": "K",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "hot_inlet_temperature_us": {
+        "value": 1792.0,
+        "unit": "degR",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "hot_inlet_pressure": {
+        "value": 494.0,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "hot_inlet_pressure_us": {
+        "value": 71.7,
+        "unit": "psia",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "cold_flow_rate": {
+        "value": 0.159,
+        "unit": "kg/s",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "cold_flow_rate_us": {
+        "value": 0.35,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "cold_inlet_temperature": {
+        "value": 380.0,
+        "unit": "K",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "cold_inlet_temperature_us": {
+        "value": 685.0,
+        "unit": "degR",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "cold_inlet_pressure": {
+        "value": 732.0,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "cold_inlet_pressure_us": {
+        "value": 106.2,
+        "unit": "psia",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      },
+      "total_dp_over_p_both_sides": {
+        "value": 0.007,
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 4-4 (PDF p. 51)"
+      }
+    },
+    {
+      "id": "OP-QS-10LBMIN",
+      "description": "Quarter-size submodule SN-1 performance test, air both sides, equal weight flows, the point at which Table 4-14 is evaluated",
+      "working_fluid": "air",
+      "flow_each_side": {
+        "value": 0.0756,
+        "unit": "kg/s",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "flow_each_side_us": {
+        "value": 10.0,
+        "unit": "lbm/min",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "hot_inlet_temperature": {
+        "value": 867.0,
+        "unit": "K",
+        "mark": "V",
+        "src": "Figure 4-86, p. 4-124 (PDF p. 179)"
+      },
+      "hot_inlet_temperature_us": {
+        "value": 1100.0,
+        "unit": "degF",
+        "mark": "V",
+        "src": "Figure 4-86, p. 4-124 (PDF p. 179)"
+      },
+      "cold_inlet_temperature": {
+        "value": "298 to 304",
+        "unit": "K",
+        "mark": "V",
+        "src": "Figure 4-86, p. 4-124 (PDF p. 179)"
+      },
+      "cold_inlet_temperature_us": {
+        "value": "77 to 87",
+        "unit": "degF",
+        "mark": "V",
+        "src": "Figure 4-86, p. 4-124 (PDF p. 179)"
+      },
+      "hot_inlet_pressure": {
+        "value": "104.8 to 122.0",
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Figure 4-86, p. 4-124 (PDF p. 179)",
+        "unit_note": "published as 'kN/m2 abs'"
+      },
+      "hot_inlet_pressure_us": {
+        "value": "15.2 to 17.7",
+        "unit": "psia",
+        "mark": "V",
+        "src": "Figure 4-86, p. 4-124 (PDF p. 179)"
+      },
+      "cold_inlet_pressure": {
+        "value": "102 to 115.1",
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Figure 4-86, p. 4-124 (PDF p. 179)",
+        "unit_note": "published as 'kN/m2 abs'"
+      },
+      "cold_inlet_pressure_us": {
+        "value": "14.8 to 16.7",
+        "unit": "psia",
+        "mark": "V",
+        "src": "Figure 4-86, p. 4-124 (PDF p. 179)"
+      },
+      "cold_side_effectiveness_predicted": {
+        "value": 0.8957,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "cold_side_effectiveness_test": {
+        "value": 0.863,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "equivalent_UA_predicted": {
+        "value": 659.0,
+        "unit": "W/K",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "equivalent_UA_predicted_us": {
+        "value": 20.83,
+        "unit": "Btu/min-F",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "equivalent_UA_test": {
+        "value": 481.0,
+        "unit": "W/K",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "equivalent_UA_test_us": {
+        "value": 15.2,
+        "unit": "Btu/min-F",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "UA_decrease_predicted_minus_test": {
+        "value": 27.0,
+        "unit": "percent",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "hot_side_dP_predicted_heat_transfer": {
+        "value": 3.68,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "hot_side_dP_predicted_heat_transfer_us": {
+        "value": 14.8,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "hot_side_dP_test_heat_transfer": {
+        "value": 3.66,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "hot_side_dP_test_heat_transfer_us": {
+        "value": 14.7,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "cold_side_dP_predicted_heat_transfer": {
+        "value": 4.33,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "cold_side_dP_predicted_heat_transfer_us": {
+        "value": 17.4,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "cold_side_dP_test_heat_transfer": {
+        "value": 4.23,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "cold_side_dP_test_heat_transfer_us": {
+        "value": 17.0,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "hot_side_dP_predicted_isothermal": {
+        "value": 2.99,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "hot_side_dP_predicted_isothermal_us": {
+        "value": 12.02,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "hot_side_dP_test_isothermal": {
+        "value": 2.94,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "hot_side_dP_test_isothermal_us": {
+        "value": 11.8,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "cold_side_dP_predicted_isothermal": {
+        "value": 3.25,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "cold_side_dP_predicted_isothermal_us": {
+        "value": 13.05,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "cold_side_dP_test_isothermal": {
+        "value": 3.98,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+      },
+      "cold_side_dP_test_isothermal_us": {
+        "value": 16.0,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      }
+    }
+  ],
+  "phenomena": {
+    "axial_conduction": {
+      "published": {
+        "value": false,
+        "unit": "-",
+        "mark": "V",
+        "src": "no section of CR-135158 addresses longitudinal conduction"
+      },
+      "note": "CR-135158 does NOT treat axial (longitudinal) conduction anywhere, despite designing a 0.975-effectiveness recuperator where it must matter. It is not in the UA degradation budget of Table 4-14 either. Nothing here for A8(a); use CR-1150."
+    },
+    "maldistribution": {
+      "attributed_UA_degradation": {
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+        "note": "The single most valuable number in this report for A8(b): a published, itemised attribution of measured UA loss, of which flow maldistribution is one named line.",
+        "flow_maldistribution": {
+          "value": 10.0,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+          "unit_note": "published as 'percent UA'"
+        },
+        "manufacturing_tolerance": {
+          "value": 3.5,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+          "unit_note": "published as 'percent UA'"
+        },
+        "heat_leak_to_ambient": {
+          "value": 14.8,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+          "unit_note": "published as 'percent UA'"
+        },
+        "total_accounted": {
+          "value": 28.3,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+          "unit_note": "published as 'percent UA'"
+        },
+        "observed_decrease": {
+          "value": 27.0,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+          "unit_note": "published as 'percent UA'"
+        },
+        "printed_judge": "10.0 + 3.5 + 14.8 = 28.3, which the report compares with the observed 27.0",
+        "other_possible_factors": {
+          "thermocouple_inaccuracy": {
+            "value": 4.5,
+            "unit": "percent",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "published as 'percent UA'"
+          },
+          "flowmeter_inaccuracy": {
+            "value": 3.6,
+            "unit": "percent",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "published as 'percent UA'"
+          },
+          "metal_thermal_conductivity_uncertainty": {
+            "value": 2.0,
+            "unit": "percent",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "published as 'percent UA'"
+          },
+          "total": {
+            "value": 10.1,
+            "unit": "percent",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "published as 'percent UA'"
+          },
+          "verdict": "the report concludes the net effect of instrumentation error is nil because the observed degradation is already directly accounted for"
+        },
+        "manufacturing_tolerance_basis": "measured actual number of fins in the test unit",
+        "UA_correction_factor_applied": {
+          "value": 27.0,
+          "unit": "percent",
+          "mark": "V",
+          "src": "p. 4-120 (PDF p. 175)"
+        },
+        "correction_fit_basis": "the three highest airflow points, 3.6, 4.5 and 5.4 kg/min (8, 10 and 12 lbm/min); the three lowest were rejected because hot- and cold-side effectivenesses did not trend alike (heat loss). The fit was made on COLD-side effectiveness."
+      },
+      "dp_breakdown_by_block": {
+        "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+        "note": "PREDICTED pressure drop split by block; 'flow maldistribution induced by manifolds' is an explicit line item, non-zero on the cold side only. Columns sum to the predicted overall values, so this table judges itself.",
+        "cold_side_heat_transfer": {
+          "core": {
+            "value": 2.45,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "core_us": {
+            "value": 9.85,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "end_sections": {
+            "value": 0.79,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "end_sections_us": {
+            "value": 3.16,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "inlet_and_outlet_ducts": {
+            "value": 0.4,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "inlet_and_outlet_ducts_us": {
+            "value": 1.6,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "flow_maldistribution_induced_by_manifolds": {
+            "value": 0.7,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "flow_maldistribution_induced_by_manifolds_us": {
+            "value": 2.8,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "sum_check": {
+            "value": 4.34,
+            "unit": "kPa",
+            "mark": "M",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "published as 'kN/m2 vs 4.33 predicted overall'"
+          },
+          "maldistribution_share_of_total": {
+            "value": 16.1,
+            "unit": "percent",
+            "mark": "M",
+            "src": "derived from Table 4-14",
+            "unit_note": "published as 'percent of the predicted cold-side dP'"
+          }
+        },
+        "cold_side_isothermal": {
+          "core": {
+            "value": 1.93,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "core_us": {
+            "value": 7.76,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "end_sections": {
+            "value": 0.88,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "end_sections_us": {
+            "value": 3.55,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "inlet_and_outlet_ducts": {
+            "value": 0.43,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "inlet_and_outlet_ducts_us": {
+            "value": 1.74,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "flow_maldistribution_induced_by_manifolds": {
+            "value": null,
+            "unit": "kPa",
+            "mark": "?",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "sum_check": {
+            "value": 3.24,
+            "unit": "kPa",
+            "mark": "M",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "published as 'kN/m2 vs 3.25 predicted overall'"
+          }
+        },
+        "hot_side_heat_transfer": {
+          "core": {
+            "value": 2.33,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "core_us": {
+            "value": 9.38,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "end_sections": {
+            "value": 0.85,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "end_sections_us": {
+            "value": 3.43,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "inlet_and_outlet_ducts": {
+            "value": 0.49,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "inlet_and_outlet_ducts_us": {
+            "value": 1.97,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "flow_maldistribution_induced_by_manifolds": {
+            "value": 0.0,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "sum_check": {
+            "value": 3.67,
+            "unit": "kPa",
+            "mark": "M",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "published as 'kN/m2 vs 3.68 predicted overall'"
+          }
+        },
+        "hot_side_isothermal": {
+          "core": {
+            "value": 1.82,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "core_us": {
+            "value": 7.3,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "end_sections": {
+            "value": 0.73,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "end_sections_us": {
+            "value": 2.93,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "inlet_and_outlet_ducts": {
+            "value": 0.45,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "inlet_and_outlet_ducts_us": {
+            "value": 1.79,
+            "unit": "inH2O_60F",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+          },
+          "flow_maldistribution_induced_by_manifolds": {
+            "value": 0.0,
+            "unit": "kPa",
+            "mark": "V",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)"
+          },
+          "sum_check": {
+            "value": 3.0,
+            "unit": "kPa",
+            "mark": "M",
+            "src": "Table 4-14, p. 4-125 (PDF p. 180)",
+            "unit_note": "published as 'kN/m2 vs 2.99 predicted overall'"
+          }
+        },
+        "duct_correction": "1.5 duct velocity heads on a 6.17 cm (2.43 in.) ID duct"
+      },
+      "end_section_dp_imbalance": {
+        "src": "Figure 4-8, p. 4-12 (PDF p. 59)",
+        "note": "The full-size recuperator quantifies the hot/cold END SECTION pressure drop IMBALANCE - the same design knob that CR-1150 calls 'degree of pressure drop unbalance'. This is the driver of core-level maldistribution in this geometry.",
+        "low_pressure_hot_side": {
+          "value": 4.05,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+        },
+        "high_pressure_cold_side": {
+          "value": 4.33,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+        },
+        "lp_inlet_end_section_dp": {
+          "value": 0.0181,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+        },
+        "lp_outlet_end_section_dp": {
+          "value": 0.0041,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+        },
+        "lp_core_dp": {
+          "value": 0.323,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+        },
+        "lp_total_dp": {
+          "value": 0.364,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+        },
+        "hp_inlet_end_section_dp": {
+          "value": 0.0017,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+        },
+        "hp_outlet_end_section_dp": {
+          "value": 0.0081,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+        },
+        "hp_core_dp": {
+          "value": 0.138,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+        },
+        "hp_total_dp": {
+          "value": 0.157,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+        },
+        "grand_total_dp": {
+          "value": 0.521,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Figure 4-8, p. 4-12 (PDF p. 59)"
+        },
+        "footnote": "frictional loss only (applies to the END SECTIONS column)",
+        "column_arithmetic": "The COLUMN totals close exactly: end sections 0.0181 + 0.0041 + 0.0017 + 0.0081 = 0.0320; core 0.323 + 0.138 = 0.461; total 0.364 + 0.157 = 0.521. The ROW totals do NOT: 0.0181 + 0.0041 + 0.323 = 0.3452 against a printed 0.364, and 0.0017 + 0.0081 + 0.138 = 0.1478 against a printed 0.157. The gap is the figure's own footnote: the end-section column is FRICTIONAL LOSS ONLY, so the shock, turning and momentum terms of the end sections (0.0188 hot, 0.0092 cold, 0.028 in all) live in the TOTAL column and nowhere else. A block-by-block comparator must not treat the end-section column as the end-section pressure drop.",
+        "end_section_non_frictional_residual_lp": {
+          "value": 0.0188,
+          "unit": "percent",
+          "mark": "M",
+          "src": "derived: 0.364 - 0.3452"
+        },
+        "end_section_non_frictional_residual_hp": {
+          "value": 0.0092,
+          "unit": "percent",
+          "mark": "M",
+          "src": "derived: 0.157 - 0.1478"
+        }
+      },
+      "manifold_design_criterion": {
+        "src": "Table 4-3, p. 4-14 (PDF p. 61)",
+        "note": "An explicit, quotable DESIGN RULE for uniform flow distribution through a plate-fin core - directly usable as the header model closure in F5.",
+        "criterion": "q_i / q_o = 2.0, therefore A_o / A_i = sqrt(2 * rho_i / rho_o)",
+        "high_pressure_cold_area_ratio": {
+          "value": 2.27,
+          "unit": "-",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "high_pressure_inlet_flow_area": {
+          "value": 19.2,
+          "unit": "cm2",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "high_pressure_inlet_flow_area_us": {
+          "value": 2.98,
+          "unit": "in2",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "high_pressure_outlet_flow_area": {
+          "value": 43.6,
+          "unit": "cm2",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "high_pressure_outlet_flow_area_us": {
+          "value": 6.76,
+          "unit": "in2",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "high_pressure_manifold_dp": {
+          "value": 0.096,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "high_pressure_core_plus_end_section_dp": {
+          "value": 0.157,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "high_pressure_total_dp": {
+          "value": 0.253,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "low_pressure_hot_area_ratio": {
+          "value": 1.0,
+          "unit": "-",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "low_pressure_inlet_flow_area": {
+          "value": 43.6,
+          "unit": "cm2",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "low_pressure_inlet_flow_area_us": {
+          "value": 6.76,
+          "unit": "in2",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "low_pressure_outlet_flow_area": {
+          "value": 43.6,
+          "unit": "cm2",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "low_pressure_outlet_flow_area_us": {
+          "value": 6.76,
+          "unit": "in2",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "low_pressure_manifold_dp": {
+          "value": 0.081,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "low_pressure_core_plus_end_section_dp": {
+          "value": 0.364,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "low_pressure_total_dp": {
+          "value": 0.445,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "grand_total_dp": {
+          "value": 0.698,
+          "unit": "percent",
+          "mark": "V",
+          "src": "Table 4-3, p. 4-14 (PDF p. 61)"
+        },
+        "printed_judge": "0.096 + 0.157 = 0.253; 0.081 + 0.364 = 0.445; 0.253 + 0.445 = 0.698"
+      },
+      "measured_per_channel_profile": {
+        "value": null,
+        "unit": "-",
+        "mark": "?",
+        "src": "no per-channel flow distribution is published in CR-135158"
+      }
+    },
+    "finned_tube_heat_transfer": {
+      "section": "Section 2, pp. 2-1 to 2-11 (PDF pp. 24-34)",
+      "published_form": "PLOTS ONLY. j and f versus Reynolds number in Figures 2-5 (bulk average properties) and 2-6 (modified Reynolds number correlation). NO TABLE of test points, no tabulated j or f values, and no printed number that the curves could be judged against.",
+      "test_fluid_gas_side": "hot air",
+      "test_fluid_liquid_side": "water",
+      "water_flow_rate": {
+        "value": 167.0,
+        "unit": "lbm/min",
+        "mark": "V",
+        "src": "p. 2-6 (PDF p. 29)"
+      },
+      "water_reynolds_number": {
+        "value": "8700 to 10000",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 2-6 (PDF p. 29)"
+      },
+      "air_inlet_temperature_series_1": {
+        "value": 477.0,
+        "unit": "K",
+        "mark": "V",
+        "src": "p. 2-6 (PDF p. 29)"
+      },
+      "air_inlet_temperature_series_1_us": {
+        "value": 400.0,
+        "unit": "degF",
+        "mark": "V",
+        "src": "p. 2-6 (PDF p. 29)"
+      },
+      "air_inlet_temperature_series_2": {
+        "value": 590.0,
+        "unit": "K",
+        "mark": "V",
+        "src": "p. 2-6 (PDF p. 29)"
+      },
+      "air_inlet_temperature_series_2_us": {
+        "value": 610.0,
+        "unit": "degF",
+        "mark": "V",
+        "src": "p. 2-6 (PDF p. 29)"
+      },
+      "friction_factor_basis": "isothermal runs only",
+      "key_negative_result": "The 477 K and 590 K data form TWO DISTINCT j CURVES under BOTH property bases, and the modified Reynolds number correlation reduces the spread 'by only a minor amount'. A third basis (Kays temperature-ratio method) shows a similar spread. No property basis collapses the two temperature levels onto one curve.",
+      "measured_below_predicted_causes": [
+        "cup-shaped rather than flat fins from spiral winding, raising f/j",
+        "fin pullback on three tubes leaving bare tube next to bunched fins, found by borescope after test"
+      ],
+      "usability": "The report itself says the measured performance 'can be used conservatively in future heat exchanger design analysis' - i.e. it is a defect-degraded surface, not a clean j/f dataset."
+    },
+    "thermal_cycling": {
+      "section": "Section 4, 'Thermal Cycle Test, SN1', pp. 4-126 onwards (PDF pp. 181 onwards)",
+      "target": "fatigue cracks at approximately 80 cycles under an accelerated startup transient",
+      "leak_rate_after_10_cycles": {
+        "value": 1.04,
+        "unit": "g/s",
+        "mark": "V",
+        "src": "p. 4-126 (PDF p. 181)",
+        "unit_note": "published as 'g/s at 241 kN/m2 gauge'"
+      },
+      "leak_rate_after_10_cycles_us": {
+        "value": 0.138,
+        "unit": "lbm/min",
+        "mark": "V",
+        "src": "p. 4-126 (PDF p. 181)",
+        "unit_note": "published as 'lbm/min at 35 psig'"
+      },
+      "leak_rate_after_pan_repair": {
+        "value": 0.238,
+        "unit": "g/s",
+        "mark": "V",
+        "src": "p. 4-126 (PDF p. 181)",
+        "unit_note": "published as 'g/s at 241 kN/m2 gauge'"
+      },
+      "leak_rate_after_20_cycles": {
+        "value": 2.57,
+        "unit": "g/s",
+        "mark": "V",
+        "src": "p. 4-129 (PDF p. 184)",
+        "unit_note": "published as 'g/s at 241 kN/m2 gauge'"
+      },
+      "leak_rate_after_40_cycles": {
+        "value": 9.83,
+        "unit": "g/s",
+        "mark": "V",
+        "src": "p. 4-129 (PDF p. 184)",
+        "unit_note": "published as 'g/s at 241 kN/m2 gauge'"
+      },
+      "leak_rate_after_60_cycles": {
+        "value": 12.78,
+        "unit": "g/s",
+        "mark": "V",
+        "src": "p. 4-129 (PDF p. 184)",
+        "unit_note": "published as 'g/s at 241 kN/m2 gauge'"
+      },
+      "leak_rate_after_80_cycles": {
+        "value": 12.78,
+        "unit": "g/s",
+        "mark": "V",
+        "src": "p. 4-131 (PDF p. 186)",
+        "unit_note": "published as 'g/s at 241 kN/m2 gauge'"
+      },
+      "external_leak_final": {
+        "value": 9.5e-07,
+        "unit": "std-cc/s",
+        "mark": "V",
+        "src": "p. 4-131 (PDF p. 186)",
+        "unit_note": "published as 'std cc He/s at 1 atm dP'"
+      },
+      "external_leak_initial": {
+        "value": 2.2e-07,
+        "unit": "std-cc/s",
+        "mark": "V",
+        "src": "p. 4-131 (PDF p. 186)",
+        "unit_note": "published as 'std cc He/s at 1 atm dP'"
+      },
+      "external_leak_specification_limit": {
+        "value": 1e-06,
+        "unit": "std-cc/s",
+        "mark": "V",
+        "src": "p. 4-131 (PDF p. 186)"
+      },
+      "failure_location": "NOT the predicted tube plate area. All cracking was at the manifold SPLITTER-TO-CORE braze joint, with cracks running through the plate/header-bar joints into the gas passages. Joint gap up to 0.064 cm (0.025 in.) and about 50 percent joint fill.",
+      "prior_art_datum": "On the NASA Engine 'B' recuperator, cracks developed in the header bar-to-tube plate joints after 15 to 30 cycles (p. 4-15, PDF p. 62).",
+      "requirement": {
+        "value": 1000,
+        "unit": "cycles",
+        "mark": "V",
+        "src": "Table 4-1, p. 4-2 (PDF p. 49)"
+      },
+      "bypass_flow_at_worst": {
+        "value": 20.0,
+        "unit": "percent",
+        "mark": "V",
+        "src": "p. 4-129 (PDF p. 184)",
+        "unit_note": "published as 'percent of total high pressure flow'"
+      }
+    }
+  },
+  "transcription_qa": [
+    {
+      "check": "eps<->UA identity on the quarter-size submodule: effectiveness and UA are printed as two independent entries of the same table, so with equal weight flows on both sides (C* ~ 1, counterflow, eps = NTU/(1+NTU)) the pair fixes the capacity rate, and the capacity rate must come out as a physical cp for air at 0.0756 kg/s",
+      "source_a": "Table 4-14 effectiveness entries, p. 4-125 (PDF p. 180): 0.8957 and 0.863",
+      "source_b": "Table 4-14 equivalent UA entries, same table: 659 and 481 J/s-K",
+      "residual": "implied cp = 1015.0 J/kg-K (predicted row) and 1010.0 J/kg-K (test row), 0.49 % apart and both within 0.5 % of the handbook cp of dry air at 300-400 K",
+      "status": "green",
+      "note": "The strongest single check available on this case: two printed numbers, neither derived from the other, that agree only if both were transcribed correctly AND the arrangement really is balanced counterflow."
+    },
+    {
+      "check": "SI / US customary cross-read of the two Table 4-14 UA entries",
+      "source_a": "Table 4-14 SI column: 659 and 481 J/s-K",
+      "source_b": "Table 4-14 US customary column: 20.83 and 15.20 Btu/min-degF",
+      "residual": "-0.05 % and -0.02 %",
+      "status": "green"
+    },
+    {
+      "check": "Table 4-14 UA ratio against the percentage decrease printed in the same table",
+      "source_a": "Table 4-14 UA entries: 481 / 659 = 0.7299",
+      "source_b": "Table 4-14 statement 'Decrease in equivalent UA (Predicted-Test) = 27 %' -> 0.7300",
+      "residual": "0.01 %",
+      "status": "green"
+    },
+    {
+      "check": "Table 4-14 UA degradation attribution against its own printed total, and the printed total against the separately printed observed decrease",
+      "source_a": "line items: 10.0 (maldistribution) + 3.5 (tolerance) + 14.8 (heat leak)",
+      "source_b": "printed total 28.3 % UA, and the separately printed observed 27.0 % UA",
+      "residual": "0.00 % against the printed total; +1.3 points against the observed decrease",
+      "status": "green",
+      "note": "The 1.3-point gap between accounted and observed is the source's own residual and is discussed by the report, which concludes the net instrumentation effect is nil."
+    },
+    {
+      "check": "Table 4-14 per-block pressure drop columns summed against the overall predicted pressure drops printed higher up the same table, four independent sums",
+      "source_a": "block rows: core, end sections, ducts, manifold maldistribution",
+      "source_b": "overall predicted rows: 4.33 / 3.68 kN/m2 heat transfer, 3.25 / 2.99 isothermal",
+      "residual": "cold HT +0.23 %, hot HT -0.27 %, cold isothermal -0.31 %, hot isothermal +0.33 %",
+      "status": "green"
+    },
+    {
+      "check": "SI / US customary cross-read of all 21 pressure drop pairs in Table 4-14",
+      "source_a": "Table 4-14 kN/m2 values",
+      "source_b": "Table 4-14 in. H2O values in the same cells",
+      "residual": "worst 1.03 % at 248.84 Pa per in. H2O (60 degF water)",
+      "status": "green",
+      "note": "The worst case is on the smallest number in the table (0.40 kN/m2 / 1.60 in. H2O), where the three-significant-figure printing alone is worth ~1 %."
+    },
+    {
+      "check": "Table 4-3 manifold design table against its own three printed totals, and its core+end-section column against the totals of Figure 4-8",
+      "source_a": "Table 4-3, p. 4-14 (PDF p. 61): 0.157 HP and 0.364 LP core+end section",
+      "source_b": "Figure 4-8, p. 4-12 (PDF p. 59): HP total 0.157, LP total 0.364",
+      "residual": "0.00 % on both, and 0.00 % on all three internal sums of Table 4-3",
+      "status": "green",
+      "note": "Two figures on facing pages that agree exactly - the cleanest check in this file."
+    },
+    {
+      "check": "Figure 4-8 row sums (end sections + core) against the printed row totals",
+      "source_a": "row totals 0.364 (LP) and 0.157 (HP)",
+      "source_b": "row entries 0.0181 + 0.0041 + 0.323 = 0.3452 and 0.0017 + 0.0081 + 0.138 = 0.1478",
+      "residual": "+5.4 % (LP) and +6.2 % (HP)",
+      "status": "amber",
+      "note": "Resolved, not a transcription error: the figure's footnote marks the END SECTIONS column 'frictional loss only', so the shock, turning and momentum terms of the ends (0.0188 LP, 0.0092 HP) appear only inside the total. The COLUMN sums close exactly (0.0320, 0.461, 0.521), which is what proves the digits were read correctly. Recorded so that no block-by-block comparator mistakes that column for the end-section pressure drop."
+    },
+    {
+      "check": "Table 2-1 test core geometry against the summary block printed on Figure 2-1 for the full-size heat-source heat exchanger",
+      "source_a": "Table 2-1 HSHX column, p. 2-4 (PDF p. 27)",
+      "source_b": "Figure 2-1 core matrix block, p. 2-2 (PDF p. 25)",
+      "residual": "0.00 % on tube OD, fin diameter, both fin thicknesses, fin pitch, transverse spacing and tube row spacing (7 of 7 quantities)",
+      "status": "green"
+    },
+    {
+      "check": "cross-document: the per-block pressure drop architecture of CR-135158 Table 4-14 against CR-1150 Table 10, two AiResearch Brayton recuperators eight years apart",
+      "source_a": "CR-1150 Table 10: counterflow core / triangular end sections / manifolds",
+      "source_b": "CR-135158 Table 4-14: core / end sections / inlet and outlet ducts / flow maldistribution induced by manifolds",
+      "residual": "qualitative: the same four blocks, with maldistribution promoted from an implicit multiplier on the core (CR-1150) to an explicit line item (CR-135158)",
+      "status": "green",
+      "note": "Not a numeric identity - the two machines differ - but it is the check that confirms the A5 block decomposition is a house convention and not an artefact of one report."
+    }
+  ],
+  "notes": [
+    "CR-135158 is NOT a source for A8(a). It does not treat axial conduction anywhere, and longitudinal conduction does not appear in the UA degradation budget of Table 4-14 either.",
+    "CR-135158 IS a first-class source for A8(b). Table 4-14 publishes an ITEMISED attribution of measured UA loss in which flow maldistribution is a named line worth 10.0 percent UA, alongside manufacturing tolerance (3.5) and heat leak to ambient (14.8), totalling 28.3 against an observed 27.0. That is a directly usable maldistribution witness with a printed judge.",
+    "Table 4-14 also publishes a per-block pressure drop breakdown (core / end sections / inlet and outlet ducts / flow maldistribution induced by manifolds) for both sides and for both isothermal and heat transfer conditions, and each column sums to the predicted overall. This is an A5 witness independent of CR-120816.",
+    "Note the asymmetry: 'flow maldistribution induced by manifolds' is 0.70 kN/m2 on the COLD side and exactly 0.0 on the HOT side. Any model that penalises both sides equally is wrong here.",
+    "Figure 4-8 quantifies the end section pressure drop IMBALANCE (4.05 percent low pressure, 4.33 percent high pressure) - the same design variable that CR-1150 Table 9 calls 'degree of pressure drop unbalance'. Two independent AiResearch reports therefore treat end-section imbalance as the governing maldistribution driver in plate-fin counterflow recuperators.",
+    "Table 4-3 gives a quotable header design rule: q_i/q_o = 2.0, hence A_o/A_i = sqrt(2 rho_i/rho_o). That is a closure for the F5 manifold network model, published with its own pressure drop split.",
+    "Section 2 (finned tubular heat transfer) publishes GEOMETRY as a table (Table 2-1, test core vs full-size side by side) but its j and f RESULTS ONLY AS PLOTS (Figures 2-5 and 2-6), with no printed number to judge a digitisation against. Digitising them would be unjudged work on a surface the report itself calls defect-degraded (cup-shaped fins, fin pullback on three tubes).",
+    "The 'modified Reynolds number correlation' of Figure 2-6 is identified: it is the property correction of NACA TR-1020 (Humble, Lowdermilk & Desmon, 1950) for subsonic air at high surface and fluid temperatures. This answers the [?] left open in report 06 section 10.2 item 3.",
+    "Section 2 carries a negative result that is worth more than the curves themselves: NO property basis tried (bulk average, modified Reynolds, Kays temperature ratio) collapses the 477 K and 590 K data onto a single j curve. This is direct evidence for the Phy-HX convention that the property basis must be declared PER CASE and cannot be assumed transferable.",
+    "The thermal cycle test is a structural, not thermal, result: cracking appeared at the manifold splitter-to-core braze joint, NOT at the predicted tube plate location, and was traced to a joint gap up to 0.025 in. with about 50 percent fill. Useful for F2 as a reminder that the recuperator life limit in practice was a JOINT defect, not a parent-metal creep or fatigue limit.",
+    "READING TRAP IN FIGURE 4-8 (found by the transcription QA): the END SECTIONS column is 'frictional loss only' per the figure's own footnote, so end sections + core does NOT equal the printed row total (0.3452 vs 0.364 on the low pressure side, 0.1478 vs 0.157 on the high pressure side). The missing 0.028 percent is the end sections' shock, turning and momentum terms. The COLUMN sums do close exactly, which is what proves the digits. A block-by-block comparator that reads that column as 'the end-section pressure drop' will under-count the ends by a factor of about 20.",
+    "The eps<->UA identity on Table 4-14 is the cleanest single check found in either document: the printed effectiveness and the printed UA, treated as independent readings at C* ~ 1 counterflow, imply cp_air = 1015 J/kg-K (predicted row) and 1010 J/kg-K (test row). They agree with each other to 0.49 percent and with the handbook value to 0.5 percent. Both rows are correct.",
+    "NOT PUBLISHED [?]: the quarter-size submodule stack height as a single number; the D_h definition for the finned tubular core; any per-channel flow distribution profile."
+  ]
+}

@@ -1,0 +1,5533 @@
+{
+  "schema": "phyhx-case-1",
+  "case": "HX-2",
+  "name": "Sodium-to-air compact finned-tube heat exchanger, gas-side performance (Gedeon 1959)",
+  "source": {
+    "id": "NASA MEMO 4-30-59E",
+    "title": "Experimental Investigation of Gas-Side Performance of a Compact Finned-Tube Heat Exchanger",
+    "author": "Louis Gedeon, NASA Lewis Research Center",
+    "year": 1959,
+    "note": "Declassified 13 July 1961. Report dated February 23, 1959; issued May 1959.",
+    "ntrs_id": "19980228288",
+    "url": "https://ntrs.nasa.gov/citations/19980228288",
+    "pdf_url": "https://ntrs.nasa.gov/api/citations/19980228288/downloads/19980228288.pdf",
+    "local_pdf": "validation/sources/memo43059e.pdf",
+    "pdf_sha256": "66ab19a16cebc1e13f378e48fb3baf0ef8ad42b6c5d1a3612ecfe9bb77dd67a7",
+    "pdf_pages": 26,
+    "public_domain": true
+  },
+  "conventions": {
+    "property_basis_for_Re": "film. Table II correlates the friction factor and the heat transfer against a FILM Reynolds number rho_f*V*D/mu_f, i.e. density AND viscosity at the average film temperature T_f. Table I (isothermal, no sodium flow) uses the bulk Reynolds number G*D/mu_b, which is the same thing when T_f = T_b.",
+    "property_basis_for_f": "bulk density. The density inside the friction factor is evaluated at the average BULK temperature T_b and the average pressure, and is NOT re-evaluated at the film temperature used for Re. The author states this explicitly and calls it unsatisfactory.",
+    "D_h_definition": "4*A*L/S",
+    "D_h_expansion": "A = minimum free-flow area (0.557 ft^2), L = flow length = 8 in = 0.6667 ft (leading edge of the front fin to trailing edge of the back fin), S = total heat-transfer area (204 ft^2). Not 4*A_c/P local.",
+    "friction_factor_definition": "f = dp_fr / [ (G^2 / (2*g*rho_av)) * (S/A) ] ; i.e. L/D is replaced by S/A = 366.25 (published axis label of figs. 4 and 5). dp_fr = dp_1-2 minus the momentum pressure drop; inlet and exit losses are INCLUDED in dp_fr.",
+    "T_f_definition": "T_f = T_s - 0.5*dT_m, with dT_m the log-mean temperature difference [(T1-T4)-(T2-T3)] / ln[(T1-T4)/(T2-T3)]",
+    "T_b_definition": "T_b = (T_1 + T_2)/2, air stations up- and downstream of the exchanger",
+    "T_s_definition": "T_s = arithmetic average of the sodium temperatures entering and leaving; the sodium-side film drop and the tube-wall drop are assumed negligible",
+    "Nu_correction": "none. The heat-transfer group published is Nu_f / Pr_f^0.4 with c_p, mu and k of air at T_f. There is no wall-to-fluid temperature-ratio correction.",
+    "h_definition": "h = w*c_p*(T_2 - T_1) / (S * dT_m * eta_0)",
+    "eta_0_definition": "eta_0 = 1 - (F/S)*(1 - eta_fin), F = 198 ft^2 fin area, S = 204 ft^2 total area; eta_fin from the Gardner disc-fin curve for an equivalent disc fin of diameter 4x the tube diameter (fig. 3, ref. 2).",
+    "units_as_published": "US customary (degR, lb/ft^2, lb/sec, in. water, ft, Btu/(hr ft^2 F))",
+    "incompatible_with": "HX-3 (NISTIR 3959) uses bulk properties for Nu, Pr and Re and applies Nu_m = Nu*(T_w/T_f)^0.55. The two conventions are mutually incompatible and both are correct in their own source; the comparator must carry the convention as case data, never as a global constant."
+  },
+  "geometry": {
+    "overall_size": {
+      "value": "16 by 8 by 8",
+      "unit": "in",
+      "mark": "V",
+      "src": "p. 5"
+    },
+    "tube_outer_diameter": {
+      "value": 0.185,
+      "unit": "in",
+      "mark": "V",
+      "src": "p. 5"
+    },
+    "tube_wall_thickness": {
+      "value": 0.025,
+      "unit": "in",
+      "mark": "V",
+      "src": "p. 5"
+    },
+    "number_of_tubes": {
+      "value": 144,
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 5"
+    },
+    "tubes_per_bank": {
+      "value": 12,
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 5"
+    },
+    "banks_deep": {
+      "value": 3,
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 2"
+    },
+    "tube_material": {
+      "value": "Inconel",
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 6"
+    },
+    "tube_arrangement": {
+      "value": "inline",
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 6"
+    },
+    "tube_spacing_transverse": {
+      "value": 0.667,
+      "unit": "in",
+      "mark": "V",
+      "src": "p. 6"
+    },
+    "tube_spacing_longitudinal": {
+      "value": 0.667,
+      "unit": "in",
+      "mark": "V",
+      "src": "p. 6"
+    },
+    "fin_thickness": {
+      "value": 0.01,
+      "unit": "in",
+      "mark": "V",
+      "src": "p. 6"
+    },
+    "fin_material": {
+      "value": "0.005-in. copper clad with 0.0025-in. type 310 stainless steel on each face",
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 6"
+    },
+    "fins_per_inch": {
+      "value": 15.3,
+      "unit": "1/in",
+      "mark": "V",
+      "src": "p. 6"
+    },
+    "fin_heat_transfer_area_F": {
+      "value": 198.0,
+      "unit": "ft2",
+      "mark": "V",
+      "src": "p. 6"
+    },
+    "total_heat_transfer_area_S": {
+      "value": 204.0,
+      "unit": "ft2",
+      "mark": "V",
+      "src": "p. 6"
+    },
+    "minimum_flow_area_A": {
+      "value": 0.557,
+      "unit": "ft2",
+      "mark": "V",
+      "src": "p. 6"
+    },
+    "air_side_equivalent_diameter_D": {
+      "value": 0.0073,
+      "unit": "ft",
+      "mark": "V",
+      "src": "p. 6"
+    },
+    "flow_length_L": {
+      "value": 8.0,
+      "unit": "in",
+      "mark": "V",
+      "src": "p. 8"
+    },
+    "flow_arrangement": {
+      "value": "two-pass cross-flow, fins continuous across each bank of twelve tubes, furnace-brazed",
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 5"
+    },
+    "S_over_A": {
+      "value": 366.25,
+      "unit": "-",
+      "mark": "M",
+      "src": "derived 204/0.557"
+    },
+    "D_h_recomputed_4AL_over_S": {
+      "value": 0.007281,
+      "unit": "ft",
+      "mark": "M",
+      "src": "derived 4*0.557*0.6667/204"
+    }
+  },
+  "operating_envelope": {
+    "heating_medium": {
+      "value": "liquid sodium",
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 1"
+    },
+    "sodium_inlet_temperature_nominal": {
+      "value": 1400,
+      "unit": "degR",
+      "mark": "V",
+      "src": "p. 1"
+    },
+    "sodium_inlet_temperature_check_points": {
+      "value": [
+        1700,
+        1960
+      ],
+      "unit": "degR",
+      "mark": "V",
+      "src": "p. 1"
+    },
+    "air_inlet_temperature_range": {
+      "value": [
+        510,
+        1260
+      ],
+      "unit": "degR",
+      "mark": "V",
+      "src": "p. 1"
+    },
+    "airflow_range": {
+      "value": [
+        0.4,
+        10.5
+      ],
+      "unit": "lbm/s",
+      "mark": "V",
+      "src": "p. 1"
+    },
+    "Reynolds_range_isothermal": {
+      "value": [
+        300,
+        9000
+      ],
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 10"
+    },
+    "Reynolds_range_heat_transfer": {
+      "value": [
+        300,
+        6000
+      ],
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 10"
+    },
+    "max_T_s_over_T_b": {
+      "value": 1.45,
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 1"
+    },
+    "heat_balance_closure": {
+      "value": "within 10 percent, major part of the data within 5 percent",
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 10"
+    },
+    "inlet_Mach_number": {
+      "value": "< 0.1",
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 8"
+    }
+  },
+  "runs": [
+    {
+      "id": "R-I-001",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 531,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2109,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 0.42,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 0.3,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0355,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 455,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-002",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 525,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2113,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 0.6,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 0.46,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0272,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 651,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-003",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 522,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2109,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 0.92,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 0.87,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0222,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 1001,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-004",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 514,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2140,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 1.5,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 1.86,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0184,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 1649,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-005",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 521,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2147,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 2.02,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 3.26,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0176,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 2192,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-006",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 535,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2212,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 3.03,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 7.15,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0171,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 3225,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-007",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 528,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2275,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 4.27,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 12.8,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0159,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 4593,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-008",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 528,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 6346,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 7.09,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 11.4,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0145,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 7626,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-009",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 528,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 7630,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 8.87,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 14.35,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0141,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 9541,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-010",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 860,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2131,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 0.56,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 0.85,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0366,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 420,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-011",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 885,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2123,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 0.88,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 1.64,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.027,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 655,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-012",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 850,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2139,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 1.25,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 2.56,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0222,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 950,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-013",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 845,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2136,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 1.39,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 2.9,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0204,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 1060,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-014",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 870,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2166,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 1.99,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 5.7,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.019,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 1497,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-015",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 855,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 3114,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 3.41,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 10.55,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0176,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 2586,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-016",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 860,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 3913,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 4.65,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 15.0,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0168,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 3514,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-017",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 850,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 6307,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 6.42,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 15.85,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0152,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 4893,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-018",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 865,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 8337,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 8.5,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 20.65,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0146,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 6407,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-019",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1049,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2126,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 0.61,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 1.27,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0374,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 402,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-020",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1050,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2117,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 0.7,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 1.52,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0338,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 461,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-021",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1060,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2127,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 1.04,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 2.59,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0258,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 682,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-022",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1070,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2150,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 1.23,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 3.33,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0237,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 802,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-023",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1069,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2159,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 1.69,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 5.38,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0203,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 1102,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-024",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1075,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2180,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 1.82,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 6.0,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0197,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 1180,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-025",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1063,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2187,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 2.05,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 7.29,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0189,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 1345,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-026",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1060,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2233,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 2.59,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 10.85,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0179,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 1701,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-027",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1055,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 4161,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 4.2,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 12.6,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.016,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 2769,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-028",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1070,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 6636,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 6.35,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 18.55,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0152,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 4141,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-029",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1055,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 9546,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 9.56,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 27.05,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0144,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 6298,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-030",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1260,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2128,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 0.5,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 1.36,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0492,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 294,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-031",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1268,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2121,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 0.51,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 1.33,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0464,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 298,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-032",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1255,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2132,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 0.85,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 2.54,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0322,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 500,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-033",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1258,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2161,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 1.36,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 4.77,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0238,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 798,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-I-034",
+      "mode": "isothermal_pressure_drop",
+      "T_b": {
+        "value": 1241,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "p_1": {
+        "value": 2173,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "w": {
+        "value": 1.65,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "dp_1_2": {
+        "value": 6.2,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table I, p. 14",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "f": {
+        "value": 0.0212,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re": {
+        "value": 980,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table I, p. 14"
+      },
+      "Re_basis": "bulk (G*D/mu_b)",
+      "j_or_Nu": null,
+      "eta_0": null,
+      "T_s_over_T_b": null
+    },
+    {
+      "id": "R-II-001",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.4,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 986,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 825,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1377,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 126,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2124,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 1.43,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 0.47,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0707,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 219,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 2.18,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.93,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-002",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.44,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 978,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 855,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1410,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 99,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2122,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 1.5,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 0.52,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0605,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 236,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 2.14,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.93,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-003",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.43,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 963,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 855,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1380,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 140,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2136,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 2.45,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 0.8,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0425,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 368,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 3.41,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.9,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-004",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.43,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 942,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 823,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1344,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 160,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2139,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 2.95,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 0.96,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.036,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 453,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 4.0,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.89,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-005",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.42,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 913,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 776,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1299,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 188,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2143,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 3.47,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.15,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0297,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 567,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 4.58,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.88,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-006",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.42,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 923,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 746,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1307,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 203,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2159,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 4.3,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.34,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0271,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 665,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 4.89,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.87,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-007",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.45,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 888,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 725,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1289,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 239,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2164,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 5.25,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.61,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0232,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 813,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 5.21,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.87,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-008",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.22,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1547,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 694,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1891,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 150,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2152,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 3.9,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 0.75,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0493,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 316,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 2.37,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.9,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-009",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.23,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1132,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 577,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1397,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 113,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2135,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 2.32,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 0.71,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0452,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 349,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 3.26,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.9,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-010",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.23,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1144,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 557,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1406,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 161,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2147,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 3.6,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 0.99,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0349,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 499,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 3.82,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.89,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-011",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1522,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 639,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1833,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 228,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2205,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 7.55,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.35,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0301,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 591,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 4.11,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.86,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-012",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.21,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1492,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 594,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1798,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 252,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2244,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 9.7,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.67,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0262,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 744,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 4.61,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.85,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-013",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.24,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1107,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 503,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1368,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 151,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 10483,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 1.35,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.59,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0243,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 823,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 5.49,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.85,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-014",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.24,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1085,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 472,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1341,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 248,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2210,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 8.5,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.95,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0225,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 10379,
+        "unit": "-",
+        "mark": "?",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 5.84,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.85,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": [
+        "Re_printed_has_five_digits"
+      ]
+    },
+    {
+      "id": "R-II-015",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.24,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1094,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 468,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1361,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 198,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 13262,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 1.67,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 2.18,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0313,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 11410,
+        "unit": "-",
+        "mark": "?",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 6.39,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.84,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": [
+        "Re_printed_has_five_digits"
+      ]
+    },
+    {
+      "id": "R-II-016",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.14,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1249,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 349,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1425,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 50,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2134,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 2.2,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 0.64,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.048,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 327,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 2.49,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.91,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-017",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.14,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1446,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 429,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1652,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 95,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 3993,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 1.85,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 0.81,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0411,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 378,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 2.91,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.89,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-018",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.16,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1405,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 486,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1636,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 108,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2146,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 3.54,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 0.82,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0418,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 383,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 3.02,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.89,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-019",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.14,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1242,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 391,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1418,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 94,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2141,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 3.08,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 0.83,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0397,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 427,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 3.73,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.88,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-020",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.14,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1238,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 354,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1415,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 82,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 7884,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 1.1,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.02,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0352,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 527,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 3.68,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.87,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-021",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.14,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1235,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 378,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1411,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 122,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2157,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 4.35,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.13,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0308,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 586,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 4.31,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.87,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-022",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.16,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1400,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 468,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1624,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 142,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2189,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 5.9,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.25,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0303,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 592,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 4.31,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.86,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-023",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.18,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1373,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 470,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1613,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 180,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2215,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 8.15,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.62,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0254,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 774,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 4.87,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.85,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-024",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.14,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1225,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 347,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1395,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 149,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 2180,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 6.5,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.52,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.0257,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 802,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 5.05,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.86,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-025",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.15,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_b": {
+        "value": 1212,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_air": {
+        "value": 331,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "T_s": {
+        "value": 1392,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "dT_Na": {
+        "value": 114,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "p_1": {
+        "value": 1040,
+        "unit": "psf",
+        "mark": "?",
+        "src": "Table II, p. 15"
+      },
+      "dp_1_2": {
+        "value": 1.47,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 15",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.61,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "f": {
+        "value": 0.025,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re": {
+        "value": 852,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 4.95,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.86,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 15"
+      },
+      "printed_anomaly": [
+        "p1_printed_missing_digit"
+      ]
+    },
+    {
+      "id": "R-II-026",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.17,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1363,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 415,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1592,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 204,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 2283,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 11.45,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 2.07,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0225,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 1008,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 5.55,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.84,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-027",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.13,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1215,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 291,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1368,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 157,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 2215,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 8.72,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.91,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0223,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 1031,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 5.75,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.85,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-028",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.14,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1212,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 300,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1385,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 142,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 13537,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 1.78,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 2.21,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0209,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 1180,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 6.1,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.84,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-029",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.13,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1184,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 255,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1338,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 144,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 2279,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 13.2,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 2.6,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0189,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 1429,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 6.87,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.83,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-030",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.13,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1200,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 273,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1357,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 170,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 14227,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 2.38,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 2.7,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.02,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 1469,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 7.46,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.82,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-031",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.17,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1112,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 305,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1304,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 233,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 14459,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 3.4,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 3.43,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0191,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 1905,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 8.95,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.8,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-032",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.14,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1175,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 215,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1342,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 205,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 4009,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 17.08,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 4.25,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0164,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 2335,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 8.64,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.8,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-033",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.19,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1098,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 292,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1304,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 211,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 6081,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 11.4,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 4.32,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0171,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 2389,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 10.28,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.78,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-034",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.13,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1151,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 209,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1304,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 197,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 4132,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 17.9,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 4.24,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0167,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 2480,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 9.91,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.78,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-035",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.14,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1128,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 170,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1284,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 241,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 5610,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 25.3,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 6.42,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0155,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 3625,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 12.32,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.75,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-036",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.13,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1150,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 167,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1303,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 241,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 10424,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 15.85,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 6.85,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0158,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 3834,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 13.25,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.74,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-037",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.15,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1059,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 173,
+        "unit": "degR",
+        "mark": "?",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1215,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 193,
+        "unit": "degR",
+        "mark": "?",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 10339,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 15.05,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 6.92,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0158,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 4039,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 13.93,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.74,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": [
+        "row_partially_cut_in_scan"
+      ]
+    },
+    {
+      "id": "R-II-038",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.15,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1107,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 132,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1274,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 262,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 8532,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 41.25,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 10.54,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0146,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 5938,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 16.26,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.7,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-039",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.08,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1349,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 210,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1456,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 47,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 2152,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 3.9,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 0.98,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0337,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 512,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 3.39,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.89,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-040",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.06,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1354,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 168,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1441,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 47,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 2167,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 5.43,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.29,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0273,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 682,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 4.21,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.87,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-041",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.07,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1345,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 173,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1439,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 58,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 10222,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 1.5,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 1.51,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0263,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 800,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 4.54,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.86,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-042",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.07,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1335,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 167,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1429,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 72,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 2240,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 10.35,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 2.03,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0218,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 1082,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 5.67,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.84,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-043",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.08,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1238,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 129,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1342,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 152,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 5608,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 19.55,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 5.31,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0163,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 2950,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 10.68,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.77,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-044",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.07,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1234,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 76,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1317,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 135,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 9009,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 25.3,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 8.08,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0148,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 4549,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 13.49,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.73,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": null
+    },
+    {
+      "id": "R-II-045",
+      "mode": "heat_transfer",
+      "T_s_over_T_b": {
+        "value": 1.05,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_b": {
+        "value": 1315,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dT_air": {
+        "value": 50,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "T_s": {
+        "value": 1318,
+        "unit": "degR",
+        "mark": "?",
+        "src": "Table II, p. 16"
+      },
+      "dT_Na": {
+        "value": 105,
+        "unit": "degR",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "p_1": {
+        "value": 8924,
+        "unit": "psf",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "dp_1_2": {
+        "value": 46.0,
+        "unit": "inH2O_60F",
+        "mark": "V",
+        "src": "Table II, p. 16",
+        "unit_note": "source does not state the water temperature of the inch of water; set to the 60 degF definition (US engineering practice of the period). The 4 degC definition would give a value 0.10 % larger."
+      },
+      "w": {
+        "value": 10.54,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "f": {
+        "value": 0.0147,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re": {
+        "value": 5773,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "Re_basis": "film (rho_f*V*D/mu_f)",
+      "j_or_Nu": {
+        "value": 14.74,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "j_or_Nu_definition": "Nu_f / Pr_f^0.4, all air properties at T_f",
+      "eta_0": {
+        "value": 0.7,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table II, p. 16"
+      },
+      "printed_anomaly": [
+        "T_s_inconsistent_with_printed_T_s_over_T_b"
+      ],
+      "T_s_reconstructed": {
+        "value": 1381,
+        "unit": "degR",
+        "mark": "M",
+        "src": "recovered from the printed T_s/T_b = 1.05 and confirmed independently by the printed Nu_f/Pr_f^0.4"
+      }
+    }
+  ],
+  "author_statements": [
+    {
+      "quote": "The data of this report did not coincide with known heat-transfer and friction-factor correlations, nor with data of other extended-surface heat exchangers of similar design.",
+      "page": 2,
+      "pdf_page": 4,
+      "section": "INTRODUCTION",
+      "why_it_matters": "This is the sentence that makes HX-2 a hard case rather than a catalogue replay: the author declares up front that generic surface correlations fail against his own measured data. A Phy-HX that reproduces HX-2 'well' with a generic plate-fin/tube-bank closure and no declared band is overfitting."
+    },
+    {
+      "quote": "Heat-transfer and pressure-drop data of many different compact heat exchangers may be found in reference 7. Because the geometry of the heat exchangers in reference 7 did not coincide with that used herein, the fact that the present data did not agree with the results of reference 7 is not entirely surprising.",
+      "page": 12,
+      "pdf_page": 14,
+      "section": "Correlation of Extended-Surface Heat Exchangers",
+      "reference_7": "Kays, W. M., and London, A. L.: Compact Heat Exchangers. National Press, 1955.",
+      "why_it_matters": "Reference 7 IS Kays & London (1st ed., 1955). The disagreement with Kays & London is stated in the report itself, with the raw table on the facing pages to prove it. This is the named, printed judge for criterion A1 against HX-2."
+    },
+    {
+      "quote": "The data of this investigation were lower than the results given in references 5 and 6.",
+      "page": 12,
+      "pdf_page": 14,
+      "section": "Correlation of Extended-Surface Heat Exchangers",
+      "reference_5": "Jameson, B. L.: Tube Spacing in Finned-Tube Banks. Trans. ASME 67(8), Nov. 1945, pp. 633-642.",
+      "reference_6": "Gunther, A. Y., and Shaw, W. A.: A General Correlation of Friction Factors for Various Types of Surface in Crossflow. Trans. ASME 67(8), Nov. 1945, pp. 643-660.",
+      "why_it_matters": "The sign of the disagreement is published: the measured data sit BELOW the accepted correlations. A model that lands above them is wrong in sign, not merely in magnitude."
+    },
+    {
+      "quote": "Although it is not very satisfying to have different correlations for heat-transfer and friction-factor data (the density of Reynolds number was based on different temperatures), a common correlation could not be achieved.",
+      "page": 12,
+      "pdf_page": 14,
+      "section": "Heat-Transfer Coefficient",
+      "why_it_matters": "The mixed film/bulk convention is not an oversight; the author tried to remove it and could not. Phy-HX must reproduce BOTH bases exactly when comparing, or the comparison is meaningless."
+    },
+    {
+      "quote": "No data are available to determine the fin efficiency of this heat exchanger directly.",
+      "page": 9,
+      "pdf_page": 11,
+      "section": "Heat-Transfer Coefficient",
+      "why_it_matters": "eta_0 is a declared parameter of the case, not a model output that may be hidden. It is published point by point in Table II and must be carried into the comparison."
+    },
+    {
+      "quote": "It should be pointed out that the majority of the data presented in this report was obtained in what may be classified as the transition region. These results may not apply to the higher Reynolds number region of turbulent flow.",
+      "page": 11,
+      "pdf_page": 13,
+      "section": "Heat-Transfer Coefficient",
+      "why_it_matters": "Declares the validity window of the dataset itself; the transition regime is exactly where a laminar/turbulent blending closure is most exposed."
+    },
+    {
+      "quote": "Enough warpage may occur in the heat exchanger with sodium flow, because of the sodium temperature drop, to misaline the fins and increase the pressure drop.",
+      "page": 11,
+      "pdf_page": 13,
+      "section": "Friction Factor",
+      "why_it_matters": "The author's own geometric-tolerance caveat, the HX-2 analogue of the post-braze channel height of HX-3. A4 requires the tolerance band to be published next to the dp verdict."
+    }
+  ],
+  "transcription_qa": [
+    {
+      "check": "Row counts against the printed tables",
+      "expected": "Table I 34 rows, Table II 25 rows (p. 15) + 20 rows (p. 16) = 45 rows; 79 experimental points total",
+      "residual": "34 + 45 = 79 transcribed",
+      "status": "green",
+      "note": "Report 06 quotes 'Table I: 40 points, Table II: ~45 points, ~85 raw points'. The printed Table I holds 34 rows, not 40; the true total is 79, not ~85. Corrected here against the page image."
+    },
+    {
+      "check": "D_h identity 4*A*L/S against the published value",
+      "expected": "0.00730 ft",
+      "residual": "4*0.557*0.6667/204 = 0.007281 ft, -0.26 %",
+      "status": "green"
+    },
+    {
+      "check": "Table I: Re recomputed from w, A, D and mu(T_b) (Sutherland air) against the printed Re",
+      "expected": "printed Re column",
+      "residual": "n=34, mean -0.25 %, rms 0.37 %, range -1.20..+0.45 %",
+      "status": "green"
+    },
+    {
+      "check": "Table I: f recomputed from dp_1-2, w, p_1, T_b with the report's own definition f = 2*g*rho_av*dp_fr/(G^2*S/A) against the printed f",
+      "expected": "printed f column",
+      "residual": "n=34, mean -1.49 %, rms 1.98 %, range -7.69..+1.09 %",
+      "status": "green",
+      "note": "Closure of this identity is what proves the friction factor uses S/A and not S/(4A), and that the density is at T_b."
+    },
+    {
+      "check": "Table II: film Reynolds number recomputed as G*D*(T_b/T_f)/mu(T_f), T_f = T_s - 0.5*dT_m, against the printed rho_f*V*D/mu_f column (flagged rows excluded)",
+      "expected": "printed Re column",
+      "residual": "n=40, mean -0.56 %, rms 0.91 %, range -4.59..+0.21 %",
+      "status": "green",
+      "note": "Closure of this identity is what proves T_f (not T_b, not T_s) is the property basis of Re, and that the velocity in rho_f*V*D is the BULK velocity w/(A*rho_b)."
+    },
+    {
+      "check": "Table II: f recomputed with bulk density and the momentum term subtracted, against the printed f (flagged rows excluded)",
+      "expected": "printed f column",
+      "residual": "n=40, mean -3.00 %, rms 3.66 %, range -7.20..+5.80 %",
+      "status": "green",
+      "note": "The mixed convention is confirmed numerically: Re on film properties, f on bulk density, in the same printed row."
+    },
+    {
+      "check": "Table II: Nu_f/Pr_f^0.4 recomputed from w, dT_air, dT_m, eta_0, S and air properties at T_f, against the printed column (flagged rows excluded)",
+      "expected": "printed Nu_f/Pr_f^0.4 column",
+      "residual": "n=40, mean +0.84 %, rms 1.37 %, range -3.07..+3.01 %",
+      "status": "green",
+      "note": "The residual is dominated by the air-property fit used here (Sutherland mu, k; tabulated c_p) versus NBS Circ. 564 used in 1959, not by transcription error."
+    },
+    {
+      "check": "Table II rows 14 and 15 (p. 15): printed Reynolds number has five digits (10379, 11410) where four are expected",
+      "expected": "Re from the film identity: 1036 and 1138",
+      "residual": "printed 10379 vs identity 1036; printed 11410 vs identity 1141. The leading four digits agree to within 0.3 %; the trailing character is a printing artifact.",
+      "status": "amber",
+      "action": "value kept AS PRINTED with mark '?' and printed_anomaly; the comparator must not consume these two Re values without the correction."
+    },
+    {
+      "check": "Table II last row of p. 15: printed p_1 = 1040 lb/ft^2",
+      "expected": "solving the printed f = 0.0250 for p_1 at the printed w = 1.61 lb/s and dp = 1.47 in H2O",
+      "residual": "identity gives p_1 ~ 1.05e4 lb/ft^2. Every other run with dp < 2 in H2O at w > 1.5 lb/s sits at 7.9e3-1.4e4 lb/ft^2. The printed value is missing one digit (10400).",
+      "status": "amber",
+      "action": "value kept AS PRINTED with mark '?' and printed_anomaly."
+    },
+    {
+      "check": "Table II p. 16, row 12: the printed line is cut at half-height in the scan",
+      "expected": "T_s/T_b = T_s/T_b identity",
+      "residual": "1215/1059 = 1.147 -> 1.15 as printed; T_b and T_s are confirmed. dT_air = 173 and dT_Na = 193 are read from the upper half of the glyphs only (175 / 195 cannot be excluded).",
+      "status": "amber",
+      "action": "dT_air and dT_Na carry mark '?'."
+    },
+    {
+      "check": "Table II: T_s/T_b recomputed from the printed T_s and T_b against the printed ratio column, all 45 rows",
+      "expected": "agreement to the 3-significant-figure rounding of the printed ratio, i.e. within about +/-0.5 %",
+      "residual": "44 of 45 rows within -0.44..+0.40 %; row 45 (p. 16, last) is off by -4.54 %",
+      "status": "amber",
+      "note": "The failing row prints T_s/T_b = 1.05 with T_b = 1315 and T_s = 1318 (ratio 1.0023). Both the printed ratio and the printed Nu_f/Pr_f^0.4 are reproduced if T_s = 1381: the ratio then gives 1.0502, and the heat-transfer identity closes to +1.1 % instead of +2010 %. Re-read of the page at 10x confirms the printed glyphs are '1318', so this is a digit transposition IN THE SOURCE (1381 -> 1318), not a transcription slip.",
+      "action": "T_s kept AS PRINTED with mark '?' and printed_anomaly; the reconstruction 1381 is recorded but not substituted."
+    },
+    {
+      "check": "eta_0 monotonic with Reynolds number",
+      "expected": "eta_0 falls as Re rises (higher h -> lower fin efficiency)",
+      "residual": "0.93 at Re_f = 219 down to 0.70 at Re_f = 5773, monotone within +/-0.01 over 45 rows",
+      "status": "green"
+    }
+  ],
+  "notes": [
+    "This case has NO curve to digitise. Both tables are printed numerics; every value here comes from the page image, not from the PDF text layer (the NTRS OCR of the two rotated Table II pages is unusable).",
+    "Table I is isothermal (no sodium flow) and was taken AFTER the heat-transfer series, so any permanent fin misalignment caused by the heat-transfer tests is present in both sets (p. 11).",
+    "Reference 7 of this memo is Kays & London, Compact Heat Exchangers, National Press, 1955 - the 1st edition, i.e. the direct ancestor of the surface catalogue Phy-HX cannot redistribute. The disagreement is therefore against the canon itself.",
+    "The report gives no tube-side (sodium) data: the sodium film and the wall are assumed to contribute negligible resistance, so this case constrains the AIR-SIDE surface only. It is a j/f case (A1, A3), not a UA case (A2).",
+    "Fin conductivity used by the author: k_Cu = 256.2 - 0.02*T and k_ss310 = 5.587 + 0.00389*T in Btu/(hr ft^2 F)/ft with T in degR, averaged 50/50 and evaluated at T_s. A Phy-HX fin-efficiency model that wants to reproduce eta_0 must use the same k(T).",
+    "Precursor: Gedeon, Conant & Kaufman, NACA RM E55L05, 1956 - same rig, pressure drop only, weld failures."
+  ]
+}

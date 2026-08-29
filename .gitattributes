@@ -1,0 +1,18 @@
+# Convention U5: a dataset hash that depends on the operating system is
+# not a hash. Everything textual checks out with LF so that the SHA-256
+# in validation/data/MANIFEST.json is reproducible on any machine.
+* text=auto eol=lf
+
+*.py   text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.toml text eol=lf
+*.cs   text eol=lf
+
+# Source documents travel as bytes.
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.stl  binary
+*.step binary

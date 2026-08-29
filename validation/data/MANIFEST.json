@@ -1,0 +1,172 @@
+{
+  "schema": "phyhx-manifest-1",
+  "generated_by": "validation/build_dataset.py",
+  "note": "Hashes are over the BYTES of each file. Writing is deterministic (indent=2, ensure_ascii=True, newline=LF) and .gitattributes forces eol=lf, so the hash does not depend on the operating system. Phy-HX transcribes printed tables rather than digitizing curves, so these files carry TRANSCRIPTION QA (a second printed place, not copied from the first) instead of a digitization error budget.",
+  "files": {
+    "hx1_bhxu.json": {
+      "sha256": "ee7c031858dcc2f4e23ed21382b7b51d8b4fb942a0c6722d7711062d09d22c37",
+      "bytes": 89243,
+      "case": "HX-1",
+      "name": "NASA Brayton Heat Exchanger Unit (BHXU) recuperator + heat sink",
+      "source_id": "NASA CR-120816 + TM X-52844",
+      "marks": {
+        "V": 217,
+        "S": 3,
+        "M": 16,
+        "?": 10
+      },
+      "quantities": 246,
+      "verified_frac": 0.8821,
+      "transcription_qa_checks": 18
+    },
+    "hx2_memo43059e.json": {
+      "sha256": "d29de94b3b7911db605fd741b83c67878e79a6e99ce980df2971c6f476b7a27d",
+      "bytes": 144835,
+      "case": "HX-2",
+      "name": "Sodium-to-air compact finned-tube heat exchanger, gas-side performance (Gedeon 1959)",
+      "source_id": "NASA MEMO 4-30-59E",
+      "marks": {
+        "V": 767,
+        "S": 0,
+        "M": 3,
+        "?": 6
+      },
+      "quantities": 776,
+      "verified_frac": 0.9884,
+      "transcription_qa_checks": 12
+    },
+    "hx3_nistir3959.json": {
+      "sha256": "b587a41e32b71209da9ca39af36488238f085c628998420457f3d8038f8c4c68",
+      "bytes": 168433,
+      "case": "HX-3",
+      "name": "Compact heat exchanger of 12 parallel rectangular channels in pure nickel, radiantly heated, cooled by helium at 3.5-7.0 MPa (Olson / NIST, NASP)",
+      "source_id": "NISTIR 3959",
+      "marks": {
+        "V": 967,
+        "S": 0,
+        "M": 1,
+        "?": 16
+      },
+      "quantities": 984,
+      "verified_frac": 0.9827,
+      "transcription_qa_checks": 12
+    },
+    "hx3b_nistir3941.json": {
+      "sha256": "25265ae1ab4765c9e11bab8b0418c9b27b901b0a279796cb9eb0e46cda971a8f",
+      "bytes": 9649,
+      "case": "HX-3b",
+      "name": "Compact tubular heat exchanger, 20 circular tubes brazed to a grooved base plate, helium at 3.5 MPa (Olson & Glover / NIST, NASP)",
+      "source_id": "NISTIR 3941",
+      "marks": {
+        "V": 29,
+        "S": 0,
+        "M": 0,
+        "?": 0
+      },
+      "quantities": 29,
+      "verified_frac": 1.0,
+      "transcription_qa_checks": 3
+    },
+    "hx3c_nistir3965.json": {
+      "sha256": "b02749bae458eb154ff460a8e3d3ca8959125d95394058817672d16e379d47bf",
+      "bytes": 12612,
+      "case": "HX-3c",
+      "name": "Compact pin-fin heat exchanger with the pin rows at 18 deg to the flow, helium at 3.5 MPa (Olson / NIST, NASP)",
+      "source_id": "NISTIR 3965",
+      "marks": {
+        "V": 40,
+        "S": 0,
+        "M": 0,
+        "?": 0
+      },
+      "quantities": 40,
+      "verified_frac": 1.0,
+      "transcription_qa_checks": 2
+    },
+    "hx4_cr1150.json": {
+      "sha256": "267035b88557b2f3b62b6c978c67ad8108211f06dae894f13a687868bfe647e8",
+      "bytes": 197267,
+      "case": "HX-4",
+      "name": "Solar Brayton cycle recuperator - axial conduction and flow distribution",
+      "source_id": "NASA CR-1150",
+      "marks": {
+        "V": 795,
+        "S": 0,
+        "M": 28,
+        "?": 4
+      },
+      "quantities": 827,
+      "verified_frac": 0.9613,
+      "transcription_qa_checks": 15
+    },
+    "hx5_cr135158.json": {
+      "sha256": "339be13da27be05e712bfe6714d9192fcf196acf9e1c9c6119f2387c3db21613",
+      "bytes": 65350,
+      "case": "HX-5",
+      "name": "Brayton-cycle heat exchanger technology - finned tubular core and 1140 K recuperator submodule",
+      "source_id": "NASA CR-135158",
+      "marks": {
+        "V": 231,
+        "S": 0,
+        "M": 7,
+        "?": 4
+      },
+      "quantities": 242,
+      "verified_frac": 0.9545,
+      "transcription_qa_checks": 10
+    }
+  },
+  "sources": {
+    "cr1150.pdf": {
+      "sha256": "6bf6abdba4fadec2a0ca73bd02d2bb8696561834d14f7b669a00ae4df82934fb",
+      "bytes": 9802227
+    },
+    "cr120816.pdf": {
+      "sha256": "9b157eb31a304a8417f25f001170aa5d1368fb3bb6edf2840021591fdfe024d0",
+      "bytes": 8873534
+    },
+    "cr135158.pdf": {
+      "sha256": "d9155d52f777661f9144188ad55117092263fa67b10aa22974865baf0801f40b",
+      "bytes": 123288691
+    },
+    "memo43059e.pdf": {
+      "sha256": "66ab19a16cebc1e13f378e48fb3baf0ef8ad42b6c5d1a3612ecfe9bb77dd67a7",
+      "bytes": 946234
+    },
+    "nistir3941.pdf": {
+      "sha256": "fa870200a9e7d6d082e24190509f821fe75390e1124c752abedcc250849ea7f9",
+      "bytes": 4478982
+    },
+    "nistir3959.pdf": {
+      "sha256": "8c85ce719ef19106758ad9780bfab6cb3614ab971ba46173d8bf44feb16d89ff",
+      "bytes": 3637186
+    },
+    "nistir3965.pdf": {
+      "sha256": "58beebf4989163562246f66ff4bc3cf37ad5ae3871ab5669a3b10f6307d732d6",
+      "bytes": 2541279
+    },
+    "README.md": {
+      "sha256": "cd34ca32ef862073b53ea6b776267c96ac9acb57f7b56ca6fd19c57ee86f612a",
+      "bytes": 2081
+    },
+    "SHA256SUMS": {
+      "sha256": "4f41989a2c4bc655c19c9fc0fc47a0bf8e067bea361e238fc1e8e6bd7ce40269",
+      "bytes": 646
+    },
+    "tmx52844.pdf": {
+      "sha256": "4253dc323f064e620fbfa10dfe9e4e38d65c892430c0b26009f6d0c7d5733cc1",
+      "bytes": 4118400
+    }
+  },
+  "totals": {
+    "cases": 7,
+    "quantities": 3144,
+    "marks": {
+      "V": 3046,
+      "S": 3,
+      "M": 55,
+      "?": 40
+    },
+    "verified_frac": 0.9688
+  }
+}

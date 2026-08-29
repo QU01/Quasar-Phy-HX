@@ -1,0 +1,1802 @@
+{
+  "schema": "phyhx-case-1",
+  "case": "HX-1",
+  "name": "NASA Brayton Heat Exchanger Unit (BHXU) recuperator + heat sink",
+  "source": {
+    "id": "NASA CR-120816 + TM X-52844",
+    "title": "CR-120816, 'Brayton heat exchange unit development program' (Morse, Richard and Duncan; AiResearch Manufacturing Company report 71-7450; contract NAS3-10607; 29 May 1971) and TM X-52844, 'Design description and performance test results from two identical Brayton heat exchanger units' (G. N. Kaykaty, NASA Lewis Research Center; Fifth Intersociety Energy Conversion Engineering Conference, Las Vegas, 21-24 September 1970)",
+    "year": 1971,
+    "ntrs_id": "19720010402 (CR-120816); 19700022685 (TM X-52844)",
+    "url": "https://ntrs.nasa.gov/citations/19720010402 ; https://ntrs.nasa.gov/citations/19700022685",
+    "pdf_sha256": "cr120816.pdf = 9b157eb31a304a8417f25f001170aa5d1368fb3bb6edf2840021591fdfe024d0 ; tmx52844.pdf = 4253dc323f064e620fbfa10dfe9e4e38d65c892430c0b26009f6d0c7d5733cc1",
+    "documents": [
+      {
+        "id": "NASA CR-120816",
+        "ntrs_id": "19720010402",
+        "url": "https://ntrs.nasa.gov/api/citations/19720010402/downloads/19720010402.pdf",
+        "local_path": "validation/sources/cr120816.pdf",
+        "sha256": "9b157eb31a304a8417f25f001170aa5d1368fb3bb6edf2840021591fdfe024d0",
+        "bytes": 8873534,
+        "pdf_pages": 184,
+        "has_text_layer": true,
+        "publication_date": "1971-05-29",
+        "rights": "Work of the US Government, public domain"
+      },
+      {
+        "id": "NASA TM X-52844",
+        "ntrs_id": "19700022685",
+        "url": "https://ntrs.nasa.gov/api/citations/19700022685/downloads/19700022685.pdf",
+        "local_path": "validation/sources/tmx52844.pdf",
+        "sha256": "4253dc323f064e620fbfa10dfe9e4e38d65c892430c0b26009f6d0c7d5733cc1",
+        "bytes": 4118400,
+        "pdf_pages": 13,
+        "has_text_layer": true,
+        "publication_date": "1970-09",
+        "rights": "Work of the US Government, public domain"
+      }
+    ],
+    "page_reference_convention": "Each 'src' gives the REPORT page first and the PDF page in parentheses where they differ. In the body of CR-120816 the PDF page is the report page plus 12."
+  },
+  "conventions": {
+    "effectiveness_basis": "Recuperator: 'Based on a cold-side flow rate equal to 99 percent of the hot-side flow' (CR-120816 Table 5 footnote *), i.e. nominal C* = 0.99. Heat sink: 'Based on a gas capacity rate equal to 87 percent of the liquid capacity rate' (Table 5 footnote **; Table 1 and TM X-52844 Table I state the same as capacity-rate ratio hot side / cold side = 0.87), i.e. nominal C* = 0.87 with the GAS as C_min. THESE ARE NOT THE TEST C*: the measured recuperator capacity-rate ratio ranged 0.944 (hot-side minimum) to 0.974 (cold-side minimum), and the measured heat-sink ratio ranged 0.90 to 0.99 (cold-side minimum in every case) in the combined-unit tests and was 0.83 in the single-unit test. Any comparison must be made at the SOURCE's C*, and the C* must be published beside the number. Comparing epsilon at a different C* is comparing a different quantity.",
+    "property_basis_for_Re": "AiResearch PLATE-FIN 5 (gas-to-liquid multipass crossflow) and PLATE-FIN 7B (pure counterflow), CR-120816 Appendix A: perfect gas on the gas side; ALL properties evaluated at the BULK AVERAGE temperature on each side; gas density for friction pressure drop taken as the reciprocal of the average specific volume; fin effectiveness by iteration; duct and core end losses as fixed multiples of the pertinent velocity head; return-pan pressure drops neglected; f and f/j supplied as separate Lagrangian interpolation tables versus Reynolds number for each fin. Warning: the tubular program H 0415 in the same appendix instead uses a FILM temperature (arithmetic mean of mean wall and mean bulk temperature) with core velocity at bulk average. The two conventions coexist in one appendix and must never be mixed.",
+    "D_h_definition": "NOT PUBLISHED. Neither document prints D_h, sigma, beta, minimum free-flow area or total heat-transfer area for any BHXU surface. Phy-HX must derive them from the printed fin geometry (fins per inch, plate spacing, fin thickness, offset length) and declare the derivation, asserting D_h = 4*sigma/beta as a test. Nothing about D_h in this case is [V].",
+    "pressure_drop_basis": "total, includes manifolds and ducts; sigma-corrected. CR-120816 Table 6 is the DESIGN-CALCULATION allocation, expressed as percent of inlet pressure and split into five blocks whose printed values sum exactly to the printed total. Test data are reduced and plotted as sigma*dP_T, where sigma = gas density (lb/ft3) / 0.0765 and dP_T is the TOTAL (not static) air pressure drop flange to flange, the static differentials having been corrected for the velocity-head difference between the inlet and outlet ducts.",
+    "units_as_published": "US customary. lb/sec, degR (Tables 1, 4, 30), degF (Table 31 and TM X-52844 text), psia, psi, in., in. H2O, lb, lb/min for the test abscissae, Btu/hr. Every value in this file is stored exactly as printed with its unit string; no conversion has been applied here. The unit converter is a tested part of the dataset, not of this transcription.",
+    "which_unit": "Three BHXUs were built. Unit 1 carried the full performance-test instrumentation and had one of its sixteen heat-sink liquid passages blocked off to stop a leak; units 2 and 3 were acceptance-tested only and have the intact heat sink. Recuperator performance was the same in all three within instrumentation accuracy. Every effectiveness and liquid pressure drop in this file is labelled with the unit it belongs to."
+  },
+  "geometry": {
+    "recuperator": {
+      "configuration": {
+        "value": "pure counterflow plate-fin core with crossflow triangular end sections",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 2 / text, p.4 (PDF p.16); TM X-52844 Table II, p.4 (PDF p.6)"
+      },
+      "counterflow_flow_length": {
+        "value": 19.7,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 2, p.6 (PDF p.18); TM X-52844 Table II"
+      },
+      "counterflow_flow_width": {
+        "value": 8.45,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 2, p.6 (PDF p.18); TM X-52844 Table II"
+      },
+      "stack_height": {
+        "value": 19.8,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 2, p.6 (PDF p.18); TM X-52844 Table II"
+      },
+      "hot_side_is": {
+        "value": "low-pressure side (turbine exhaust)",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 text, p.4 (PDF p.16)"
+      },
+      "cold_side_is": {
+        "value": "high-pressure side (compressor discharge)",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 text, p.4 (PDF p.16)"
+      },
+      "hot_side_fin_height": {
+        "value": 0.153,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "hot_side_fins_per_inch": {
+        "value": 16,
+        "unit": "1/in",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "hot_side_fin_thickness": {
+        "value": 0.004,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "hot_side_fin_type": {
+        "value": "offset rectangular",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "hot_side_offset_length": {
+        "value": 0.142857,
+        "unit": "in",
+        "mark": "S",
+        "src": "CR-120816 Table 7, p.19 (PDF p.31), fin set 4 (1/7 in)",
+        "note": "Offset length is NOT printed in Table 2 / Table II. Fin set 4 of Table 7 (16 fpi, 0.153 in plate spacing, 0.004 in thick, offset 1/7 in) is the unique match, so the recuperator hot side is fin set 4."
+      },
+      "cold_side_fin_height": {
+        "value": 0.125,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "cold_side_fins_per_inch": {
+        "value": 16,
+        "unit": "1/in",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "cold_side_fin_thickness": {
+        "value": 0.004,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "cold_side_fin_type": {
+        "value": "offset rectangular",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "cold_side_offset_length": {
+        "value": 0.125,
+        "unit": "in",
+        "mark": "S",
+        "src": "CR-120816 Table 7, p.19 (PDF p.31), fin set 3 (1/8 in)",
+        "note": "Unique match in Table 7 (16 fpi, 0.125 in plate spacing, 0.004 in thick, offset 1/8 in) => cold side is fin set 3. The built recuperator is therefore the 4-3 pair."
+      },
+      "nominal_plate_thickness": {
+        "value": 0.008,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "plate_thickness_1st_from_side_plate": {
+        "value": 0.02,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 text, p.4 (PDF p.16)"
+      },
+      "plate_thickness_2nd_from_side_plate": {
+        "value": 0.016,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 text, p.4 (PDF p.16)"
+      },
+      "plate_thickness_3rd_from_side_plate": {
+        "value": 0.012,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 text, p.4 (PDF p.16)"
+      },
+      "number_of_sandwiches_each_side": {
+        "value": 66,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "side_plate_thickness": {
+        "value": 0.06,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "side_strip_thickness": {
+        "value": 0.1,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 text, p.4 (PDF p.16); TM X-52844 text, p.1",
+        "note": "Distinct from the 0.06 in side PLATE. The side strips close the flow passages; the side plate is the outer stack closure."
+      },
+      "flow_divider_strips_per_sandwich": {
+        "value": 3,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 text, p.4 (PDF p.16)"
+      },
+      "counterflow_section_weight": {
+        "value": 178,
+        "unit": "lbm",
+        "mark": "V",
+        "src": "CR-120816 Table 2, p.6 (PDF p.18)",
+        "note": "Not printed in TM X-52844."
+      },
+      "end_section_height_hot": {
+        "value": 3.85,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "end_section_height_cold": {
+        "value": 1.3,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "end_section_ratio_hot": {
+        "value": 0.65,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II",
+        "note": "Ratio of projected width of hot-side passage to core width (see CR-120816 Figure 6)."
+      },
+      "end_section_ratio_cold": {
+        "value": 0.55,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "end_section_fin_height": {
+        "value": "same as counterflow section",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "end_section_fins_per_inch": {
+        "value": 10,
+        "unit": "1/in",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "end_section_fin_thickness": {
+        "value": 0.004,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "end_section_fin_type": {
+        "value": "plain rectangular",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 2; TM X-52844 Table II"
+      },
+      "end_sections_weight": {
+        "value": 23,
+        "unit": "lbm",
+        "mark": "V",
+        "src": "CR-120816 Table 2, p.6 (PDF p.18)"
+      },
+      "material": {
+        "value": "AISI 347 stainless steel throughout, entirely brazed",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 text, p.4 (PDF p.16); TM X-52844 text, p.1"
+      },
+      "UA_design_margin": {
+        "value": 20,
+        "unit": "percent",
+        "mark": "V",
+        "src": "CR-120816 text, p.17 (PDF p.29) and p.50 (PDF p.62)"
+      },
+      "axial_conduction_UA_penalty": {
+        "value": 8,
+        "unit": "percent",
+        "mark": "V",
+        "src": "CR-120816 text, p.55 (PDF p.67)",
+        "note": "'The effect of axial conduction ... is to reduce recuperator equivalent UA by about 8 percent.' Computed by the counterflow design program; method in Appendix B."
+      },
+      "minimum_fin_efficiency": {
+        "value": 87,
+        "unit": "percent",
+        "mark": "V",
+        "src": "CR-120816 text, p.19 (PDF p.31)",
+        "note": "Minimum over all fin sets studied; obtained by iteration inside the design program."
+      },
+      "sigma_free_flow_ratio": {
+        "value": null,
+        "unit": "-",
+        "mark": "?",
+        "src": "not published",
+        "note": "Neither document prints sigma, beta, D_h, free-flow area or total heat-transfer area for any BHXU surface."
+      },
+      "beta_area_density": {
+        "value": null,
+        "unit": "ft2/ft3",
+        "mark": "?",
+        "src": "not published",
+        "note": "See sigma_free_flow_ratio."
+      },
+      "D_h": {
+        "value": null,
+        "unit": "in",
+        "mark": "?",
+        "src": "not published",
+        "note": "See sigma_free_flow_ratio."
+      },
+      "total_heat_transfer_area": {
+        "value": null,
+        "unit": "ft2",
+        "mark": "?",
+        "src": "not published",
+        "note": "See sigma_free_flow_ratio."
+      }
+    },
+    "heat_sink": {
+      "configuration": {
+        "value": "eight-pass cross-counterflow plate-fin, gas in a single pass, two redundant liquid circuits",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 3 / text, p.4 (PDF p.16); TM X-52844 Table III / text, p.1"
+      },
+      "gas_flow_length": {
+        "value": 16.15,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 3, p.8 (PDF p.20); TM X-52844 Table III"
+      },
+      "liquid_flow_length_per_pass": {
+        "value": 20.0,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "number_of_liquid_passes": {
+        "value": 8,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "gas_side_fin_height": {
+        "value": 0.125,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "gas_side_fins_per_inch": {
+        "value": 16,
+        "unit": "1/in",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "gas_side_fin_thickness": {
+        "value": 0.004,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "gas_side_fin_type": {
+        "value": "offset rectangular",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "gas_side_offset_length": {
+        "value": 0.125,
+        "unit": "in",
+        "mark": "S",
+        "src": "CR-120816 Table 7, p.19 (PDF p.31), fin set 3 (1/8 in)",
+        "note": "Same fin as the recuperator cold side (16 fpi, 0.125 in, 0.004 in) => fin set 3."
+      },
+      "liquid_side_fin_height": {
+        "value": 0.05,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "liquid_side_fins_per_inch": {
+        "value": 20,
+        "unit": "1/in",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "liquid_side_fin_thickness": {
+        "value": 0.002,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "liquid_side_fin_type": {
+        "value": "offset rectangular",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "liquid_side_offset_length": {
+        "value": null,
+        "unit": "in",
+        "mark": "?",
+        "src": "not published",
+        "note": "The 20 fpi / 0.05 in / 0.002 in liquid fin is NOT in Table 7 (set 1 is 20 fpi but 0.075 in plate spacing, 1/10 in offset, 0.004 in thick). CR-120816 p.17 states its j and f were ESTIMATED from a different fin set (20 fins per in., 0.1 in. high). See notes."
+      },
+      "nominal_plate_thickness": {
+        "value": 0.01,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "number_of_gas_sandwiches": {
+        "value": 31,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "number_of_liquid_sandwiches": {
+        "value": 32,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "active_liquid_sandwiches": {
+        "value": 16,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 text, p.4 (PDF p.16)",
+        "note": "'of the 32 liquid sandwiches, 16 are inactive at any given time', so thermodynamically the gas passages are DOUBLE-sandwich passages."
+      },
+      "stack_height": {
+        "value": 6.4,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "side_plate_thickness": {
+        "value": 0.06,
+        "unit": "in",
+        "mark": "V",
+        "src": "CR-120816 Table 3; TM X-52844 Table III"
+      },
+      "side_strip_thickness": {
+        "value": 0.1,
+        "unit": "in",
+        "mark": "V",
+        "src": "TM X-52844 text, p.1 (PDF p.3)"
+      },
+      "weight_dry": {
+        "value": 160,
+        "unit": "lbm",
+        "mark": "V",
+        "src": "CR-120816 Table 3, p.8 (PDF p.20)",
+        "note": "Not printed in TM X-52844."
+      },
+      "weight_wet": {
+        "value": 174,
+        "unit": "lbm",
+        "mark": "V",
+        "src": "CR-120816 Table 3, p.8 (PDF p.20)"
+      },
+      "material": {
+        "value": "AISI 347 stainless steel throughout, entirely brazed",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 text, p.4 (PDF p.16); TM X-52844 text, p.1"
+      },
+      "liquid_pass_turning": {
+        "value": "mitered fin turning sections internal to the liquid sandwiches: triangular sections of the same fin geometry (20 fins per in.), sized to give the same flow area in the turn as in the pass; used instead of manifolds so as to keep the two liquid loops separate",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 text, pp.4-5 (PDF pp.16-17); TM X-52844 text, p.1 and Figure 5"
+      },
+      "design_capacity_rate_ratio": {
+        "value": 0.87,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 1, p.3 (PDF p.15) and Table 13, p.65 (PDF p.77); TM X-52844 Table I",
+        "note": "hot side / cold side = gas / liquid. The gas is C_min."
+      },
+      "UA_design_margin": {
+        "value": 10,
+        "unit": "percent",
+        "mark": "V",
+        "src": "CR-120816 text, p.17 (PDF p.29) and p.50 (PDF p.62)"
+      },
+      "axial_conduction_UA_penalty": {
+        "value": 8,
+        "unit": "percent",
+        "mark": "V",
+        "src": "CR-120816 text, p.55 (PDF p.67)",
+        "note": "Computed with the H2300 nodal-point program."
+      },
+      "sigma_free_flow_ratio": {
+        "value": null,
+        "unit": "-",
+        "mark": "?",
+        "src": "not published"
+      },
+      "beta_area_density": {
+        "value": null,
+        "unit": "ft2/ft3",
+        "mark": "?",
+        "src": "not published"
+      },
+      "D_h": {
+        "value": null,
+        "unit": "in",
+        "mark": "?",
+        "src": "not published"
+      },
+      "total_heat_transfer_area": {
+        "value": null,
+        "unit": "ft2",
+        "mark": "?",
+        "src": "not published"
+      }
+    }
+  },
+  "operating_points": [
+    {
+      "id": "OP-1",
+      "condition": {
+        "value": "Design",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "gas_flow_rate_hot": {
+        "value": 1.28,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_temperature": {
+        "value": 1701,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_pressure": {
+        "value": 24.1,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_temperature": {
+        "value": 738,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_pressure": {
+        "value": 43.1,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_effectiveness": {
+        "value": 0.941,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: cold-side flow = 99 percent of hot-side flow (nominal C* = 0.99). Identical in Tables 5, 33 and 34 - the recuperator performed the same in all three units."
+      },
+      "heat_sink_effectiveness_units_2_3": {
+        "value": 0.946,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: gas capacity rate = 87 percent of liquid capacity rate (nominal C* = 0.87)."
+      },
+      "heat_sink_effectiveness_unit_1": {
+        "value": 0.92,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)",
+        "note": "Same basis. Unit 1 had 1 of its 16 liquid-side flow passages blocked off to stop a leak."
+      },
+      "gas_pressure_drop": {
+        "value": 3.9,
+        "unit": "percent",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Total BHXU gas pressure drop as a percentage of inlet pressure, flange to flange, both streams' path."
+      },
+      "liquid_pressure_drop_units_2_3": {
+        "value": 4.5,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]"
+      },
+      "liquid_pressure_drop_unit_1": {
+        "value": 6.0,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)"
+      },
+      "air_test_hot_flow": {
+        "value": 0.68,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)",
+        "note": "Air simulation of this point: hot air inlet 730 degF, cold air inlet 70 degF (ambient), liquid inlet 30 degF."
+      },
+      "air_test_cold_flow": {
+        "value": 0.673,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "air_test_liquid_flow": {
+        "value": 0.365,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "derived_NTU_at_Cstar_0p99": {
+        "value": 14.798,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived from recuperator_effectiveness with the counterflow closed form at the declared basis C* = 0.99"
+      },
+      "derived_deps_dlnUA": {
+        "value": 0.0597,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived",
+        "note": "d(epsilon)/d(ln UA) at C* = 0.99. Criterion A6 requires this to be published beside every epsilon."
+      }
+    },
+    {
+      "id": "OP-2",
+      "condition": {
+        "value": "Off-design I",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "gas_flow_rate_hot": {
+        "value": 0.38,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_temperature": {
+        "value": 1709,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_pressure": {
+        "value": 6.86,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_temperature": {
+        "value": 740,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_pressure": {
+        "value": 12.8,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_effectiveness": {
+        "value": 0.955,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: cold-side flow = 99 percent of hot-side flow (nominal C* = 0.99). Identical in Tables 5, 33 and 34 - the recuperator performed the same in all three units."
+      },
+      "heat_sink_effectiveness_units_2_3": {
+        "value": 0.965,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: gas capacity rate = 87 percent of liquid capacity rate (nominal C* = 0.87)."
+      },
+      "heat_sink_effectiveness_unit_1": {
+        "value": 0.95,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)",
+        "note": "Same basis. Unit 1 had 1 of its 16 liquid-side flow passages blocked off to stop a leak."
+      },
+      "gas_pressure_drop": {
+        "value": 7.5,
+        "unit": "percent",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Total BHXU gas pressure drop as a percentage of inlet pressure, flange to flange, both streams' path."
+      },
+      "liquid_pressure_drop_units_2_3": {
+        "value": 1.0,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]"
+      },
+      "liquid_pressure_drop_unit_1": {
+        "value": 1.3,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)"
+      },
+      "air_test_hot_flow": {
+        "value": 0.202,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)",
+        "note": "Air simulation of this point: hot air inlet 730 degF, cold air inlet 70 degF (ambient), liquid inlet 30 degF."
+      },
+      "air_test_cold_flow": {
+        "value": 0.2,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "air_test_liquid_flow": {
+        "value": 0.108,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "derived_NTU_at_Cstar_0p99": {
+        "value": 19.246,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived from recuperator_effectiveness with the counterflow closed form at the declared basis C* = 0.99"
+      },
+      "derived_deps_dlnUA": {
+        "value": 0.0472,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived",
+        "note": "d(epsilon)/d(ln UA) at C* = 0.99. Criterion A6 requires this to be published beside every epsilon."
+      }
+    },
+    {
+      "id": "OP-3",
+      "condition": {
+        "value": "Off-design II",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "gas_flow_rate_hot": {
+        "value": 0.55,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_temperature": {
+        "value": 1705,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_pressure": {
+        "value": 9.95,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_temperature": {
+        "value": 739,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_pressure": {
+        "value": 18.5,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_effectiveness": {
+        "value": 0.955,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: cold-side flow = 99 percent of hot-side flow (nominal C* = 0.99). Identical in Tables 5, 33 and 34 - the recuperator performed the same in all three units."
+      },
+      "heat_sink_effectiveness_units_2_3": {
+        "value": 0.965,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: gas capacity rate = 87 percent of liquid capacity rate (nominal C* = 0.87)."
+      },
+      "heat_sink_effectiveness_unit_1": {
+        "value": 0.945,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)",
+        "note": "Same basis. Unit 1 had 1 of its 16 liquid-side flow passages blocked off to stop a leak."
+      },
+      "gas_pressure_drop": {
+        "value": 6.3,
+        "unit": "percent",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Total BHXU gas pressure drop as a percentage of inlet pressure, flange to flange, both streams' path."
+      },
+      "liquid_pressure_drop_units_2_3": {
+        "value": 1.5,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]"
+      },
+      "liquid_pressure_drop_unit_1": {
+        "value": 2.0,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)"
+      },
+      "air_test_hot_flow": {
+        "value": 0.292,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)",
+        "note": "Air simulation of this point: hot air inlet 730 degF, cold air inlet 70 degF (ambient), liquid inlet 30 degF."
+      },
+      "air_test_cold_flow": {
+        "value": 0.289,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "air_test_liquid_flow": {
+        "value": 0.157,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "derived_NTU_at_Cstar_0p99": {
+        "value": 19.246,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived from recuperator_effectiveness with the counterflow closed form at the declared basis C* = 0.99"
+      },
+      "derived_deps_dlnUA": {
+        "value": 0.0472,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived",
+        "note": "d(epsilon)/d(ln UA) at C* = 0.99. Criterion A6 requires this to be published beside every epsilon."
+      }
+    },
+    {
+      "id": "OP-4",
+      "condition": {
+        "value": "Off-design III",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "gas_flow_rate_hot": {
+        "value": 0.76,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_temperature": {
+        "value": 1701,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_pressure": {
+        "value": 13.9,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_temperature": {
+        "value": 738,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_pressure": {
+        "value": 25.6,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_effectiveness": {
+        "value": 0.95,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: cold-side flow = 99 percent of hot-side flow (nominal C* = 0.99). Identical in Tables 5, 33 and 34 - the recuperator performed the same in all three units."
+      },
+      "heat_sink_effectiveness_units_2_3": {
+        "value": 0.96,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: gas capacity rate = 87 percent of liquid capacity rate (nominal C* = 0.87)."
+      },
+      "heat_sink_effectiveness_unit_1": {
+        "value": 0.94,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)",
+        "note": "Same basis. Unit 1 had 1 of its 16 liquid-side flow passages blocked off to stop a leak."
+      },
+      "gas_pressure_drop": {
+        "value": 5.3,
+        "unit": "percent",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Total BHXU gas pressure drop as a percentage of inlet pressure, flange to flange, both streams' path."
+      },
+      "liquid_pressure_drop_units_2_3": {
+        "value": 2.3,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]"
+      },
+      "liquid_pressure_drop_unit_1": {
+        "value": 3.0,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)"
+      },
+      "air_test_hot_flow": {
+        "value": 0.404,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)",
+        "note": "Air simulation of this point: hot air inlet 730 degF, cold air inlet 70 degF (ambient), liquid inlet 30 degF."
+      },
+      "air_test_cold_flow": {
+        "value": 0.4,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "air_test_liquid_flow": {
+        "value": 0.217,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "derived_NTU_at_Cstar_0p99": {
+        "value": 17.395,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived from recuperator_effectiveness with the counterflow closed form at the declared basis C* = 0.99"
+      },
+      "derived_deps_dlnUA": {
+        "value": 0.0518,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived",
+        "note": "d(epsilon)/d(ln UA) at C* = 0.99. Criterion A6 requires this to be published beside every epsilon."
+      }
+    },
+    {
+      "id": "OP-5",
+      "condition": {
+        "value": "Off-design IV",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "gas_flow_rate_hot": {
+        "value": 1.0,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_temperature": {
+        "value": 1701,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_pressure": {
+        "value": 18.1,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_temperature": {
+        "value": 738,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_pressure": {
+        "value": 33.7,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_effectiveness": {
+        "value": 0.945,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: cold-side flow = 99 percent of hot-side flow (nominal C* = 0.99). Identical in Tables 5, 33 and 34 - the recuperator performed the same in all three units."
+      },
+      "heat_sink_effectiveness_units_2_3": {
+        "value": 0.955,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: gas capacity rate = 87 percent of liquid capacity rate (nominal C* = 0.87)."
+      },
+      "heat_sink_effectiveness_unit_1": {
+        "value": 0.93,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)",
+        "note": "Same basis. Unit 1 had 1 of its 16 liquid-side flow passages blocked off to stop a leak."
+      },
+      "gas_pressure_drop": {
+        "value": 4.8,
+        "unit": "percent",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Total BHXU gas pressure drop as a percentage of inlet pressure, flange to flange, both streams' path."
+      },
+      "liquid_pressure_drop_units_2_3": {
+        "value": 3.2,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]"
+      },
+      "liquid_pressure_drop_unit_1": {
+        "value": 4.3,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)"
+      },
+      "air_test_hot_flow": {
+        "value": 0.531,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)",
+        "note": "Air simulation of this point: hot air inlet 730 degF, cold air inlet 70 degF (ambient), liquid inlet 30 degF."
+      },
+      "air_test_cold_flow": {
+        "value": 0.526,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "air_test_liquid_flow": {
+        "value": 0.285,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "derived_NTU_at_Cstar_0p99": {
+        "value": 15.856,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived from recuperator_effectiveness with the counterflow closed form at the declared basis C* = 0.99"
+      },
+      "derived_deps_dlnUA": {
+        "value": 0.0562,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived",
+        "note": "d(epsilon)/d(ln UA) at C* = 0.99. Criterion A6 requires this to be published beside every epsilon."
+      }
+    },
+    {
+      "id": "OP-6",
+      "condition": {
+        "value": "Off-design V",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "gas_flow_rate_hot": {
+        "value": 1.5,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_temperature": {
+        "value": 1701,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_pressure": {
+        "value": 27.2,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_temperature": {
+        "value": 738,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_pressure": {
+        "value": 50.5,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_effectiveness": {
+        "value": 0.935,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: cold-side flow = 99 percent of hot-side flow (nominal C* = 0.99). Identical in Tables 5, 33 and 34 - the recuperator performed the same in all three units."
+      },
+      "heat_sink_effectiveness_units_2_3": {
+        "value": 0.94,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: gas capacity rate = 87 percent of liquid capacity rate (nominal C* = 0.87)."
+      },
+      "heat_sink_effectiveness_unit_1": {
+        "value": 0.915,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)",
+        "note": "Same basis. Unit 1 had 1 of its 16 liquid-side flow passages blocked off to stop a leak."
+      },
+      "gas_pressure_drop": {
+        "value": 3.9,
+        "unit": "percent",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Total BHXU gas pressure drop as a percentage of inlet pressure, flange to flange, both streams' path."
+      },
+      "liquid_pressure_drop_units_2_3": {
+        "value": 5.3,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]"
+      },
+      "liquid_pressure_drop_unit_1": {
+        "value": 7.1,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)"
+      },
+      "air_test_hot_flow": {
+        "value": 0.796,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)",
+        "note": "Air simulation of this point: hot air inlet 730 degF, cold air inlet 70 degF (ambient), liquid inlet 30 degF."
+      },
+      "air_test_cold_flow": {
+        "value": 0.788,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "air_test_liquid_flow": {
+        "value": 0.427,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "derived_NTU_at_Cstar_0p99": {
+        "value": 13.44,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived from recuperator_effectiveness with the counterflow closed form at the declared basis C* = 0.99"
+      },
+      "derived_deps_dlnUA": {
+        "value": 0.065,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived",
+        "note": "d(epsilon)/d(ln UA) at C* = 0.99. Criterion A6 requires this to be published beside every epsilon."
+      }
+    },
+    {
+      "id": "OP-7",
+      "condition": {
+        "value": "Off-design VI",
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "gas_flow_rate_hot": {
+        "value": 2.5,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_temperature": {
+        "value": 1701,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_hot_inlet_pressure": {
+        "value": 45.3,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_temperature": {
+        "value": 738,
+        "unit": "degR",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_cold_inlet_pressure": {
+        "value": 84.25,
+        "unit": "psia",
+        "mark": "V",
+        "src": "CR-120816 Table 4, p.12 (PDF p.24) [reprinted verbatim as Table 30, p.128 (PDF p.140)]"
+      },
+      "recuperator_effectiveness": {
+        "value": 0.92,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: cold-side flow = 99 percent of hot-side flow (nominal C* = 0.99). Identical in Tables 5, 33 and 34 - the recuperator performed the same in all three units."
+      },
+      "heat_sink_effectiveness_units_2_3": {
+        "value": 0.92,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Basis: gas capacity rate = 87 percent of liquid capacity rate (nominal C* = 0.87)."
+      },
+      "heat_sink_effectiveness_unit_1": {
+        "value": 0.89,
+        "unit": "-",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)",
+        "note": "Same basis. Unit 1 had 1 of its 16 liquid-side flow passages blocked off to stop a leak."
+      },
+      "gas_pressure_drop": {
+        "value": 3.0,
+        "unit": "percent",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]",
+        "note": "Total BHXU gas pressure drop as a percentage of inlet pressure, flange to flange, both streams' path."
+      },
+      "liquid_pressure_drop_units_2_3": {
+        "value": 10.1,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 5, p.12 (PDF p.24) [identical to Table 34, p.154 (PDF p.166)]"
+      },
+      "liquid_pressure_drop_unit_1": {
+        "value": 13.4,
+        "unit": "psi",
+        "mark": "V",
+        "src": "CR-120816 Table 33, p.153 (PDF p.165)"
+      },
+      "air_test_hot_flow": {
+        "value": 1.33,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)",
+        "note": "Air simulation of this point: hot air inlet 730 degF, cold air inlet 70 degF (ambient), liquid inlet 30 degF."
+      },
+      "air_test_cold_flow": {
+        "value": 1.32,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "air_test_liquid_flow": {
+        "value": 0.714,
+        "unit": "lbm/s",
+        "mark": "V",
+        "src": "CR-120816 Table 31, p.129 (PDF p.141), test (3)"
+      },
+      "derived_NTU_at_Cstar_0p99": {
+        "value": 10.885,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived from recuperator_effectiveness with the counterflow closed form at the declared basis C* = 0.99"
+      },
+      "derived_deps_dlnUA": {
+        "value": 0.0777,
+        "unit": "-",
+        "mark": "M",
+        "src": "derived",
+        "note": "d(epsilon)/d(ln UA) at C* = 0.99. Criterion A6 requires this to be published beside every epsilon."
+      }
+    }
+  ],
+  "pressure_drop_breakdown": {
+    "core": {
+      "value": 1.86,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)",
+      "note": "Printed as 'Recuperator': the counterflow core only."
+    },
+    "end_sections": {
+      "value": 0.77,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)",
+      "note": "Recuperator triangular crossflow end sections, both ends, both sides."
+    },
+    "heat_sink": {
+      "value": 0.56,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)"
+    },
+    "manifolds": {
+      "value": 0.38,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)"
+    },
+    "ducts": {
+      "value": 0.54,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)"
+    },
+    "total": {
+      "value": 4.11,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)",
+      "note": "Printed 'Total BHXU'. Equals the exact sum of the five blocks."
+    },
+    "manifolds_cold_inlet": {
+      "value": 0.095,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)"
+    },
+    "manifolds_cold_outlet": {
+      "value": 0.068,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)"
+    },
+    "manifolds_hot_inlet": {
+      "value": 0.198,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)"
+    },
+    "manifolds_hot_outlet": {
+      "value": 0.019,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)"
+    },
+    "ducts_hot_inlet": {
+      "value": 0.16,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)"
+    },
+    "ducts_hot_outlet": {
+      "value": 0.16,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)"
+    },
+    "ducts_cold_inlet": {
+      "value": 0.13,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)"
+    },
+    "ducts_cold_outlet": {
+      "value": 0.09,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 6, p.13 (PDF p.25)"
+    },
+    "requirement_total": {
+      "value": 4.5,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 Table 1, p.3 (PDF p.15); TM X-52844 Table I",
+      "note": "The contractual requirement that the 4.11 percent allocation is designed against."
+    },
+    "non_core_fraction": {
+      "value": 0.4112,
+      "unit": "-",
+      "mark": "M",
+      "src": "derived from Table 6",
+      "note": "(0.77+0.38+0.54)/4.11. 41.1 percent of the BHXU gas pressure drop is outside the recuperator core; the core alone is 45.3 percent and the heat sink 13.6 percent. Criterion A5 exists for exactly this."
+    },
+    "basis": {
+      "value": "Design calculations, expressed as percent of inlet pressure. Test data were reduced as sigma*dP_T with sigma = gas density (lb/ft3) / 0.0765 and dP_T = TOTAL (not static) pressure drop flange to flange, static differentials being corrected for the velocity-head difference between inlet and outlet ducts.",
+      "unit": "-",
+      "mark": "V",
+      "src": "CR-120816 text p.11 (PDF p.23), p.139 (PDF p.151), and the axis legends of Figures 65/69/72/75"
+    }
+  },
+  "prediction_agreement": {
+    "UA_test_over_UA_predicted_design": {
+      "value": 86,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.131 (PDF p.143)",
+      "note": "Recuperator, BHXU 1, at the simulated design airflow of 41 lb/min. Verbatim: 'At the simulated design flow of 41 lb/min, test UA is 86 percent of predicted.'"
+    },
+    "UA_ratio_sweep_min": {
+      "value": 83,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.131 (PDF p.143)",
+      "note": "Recuperator, at 12.5 lb/min airflow (low end of the 6.40x air sweep)."
+    },
+    "UA_ratio_sweep_max": {
+      "value": 90,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.131 (PDF p.143)",
+      "note": "Recuperator, at 80 lb/min airflow (high end). Monotone and single-signed: test UA is below predicted at every point."
+    },
+    "heat_sink_UA_ratio": {
+      "value": 93,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.145 (PDF p.157)",
+      "note": "BHXU 2 heat sink at the simulated design point of 49 lb/min. Verbatim: 'the ratio of test UA to predicted UA varies from 92 percent at 12.5 lb/min airflow to 94 percent at 80 lb/min. At the simulated design point of 49 lb/min, the test UA is 93 percent of predicted.'"
+    },
+    "heat_sink_UA_ratio_sweep_min": {
+      "value": 92,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.145 (PDF p.157)",
+      "note": "BHXU 2, 12.5 lb/min."
+    },
+    "heat_sink_UA_ratio_sweep_max": {
+      "value": 94,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.145 (PDF p.157)",
+      "note": "BHXU 2, 80 lb/min."
+    },
+    "heat_sink_UA_ratio_unit1_design": {
+      "value": 70,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.139 (PDF p.151)",
+      "note": "BHXU 1 heat sink at 49 lb/min, WITH one of sixteen liquid passages blocked off. Not quoted by report 06; this is the number that produces Table 33's 0.920."
+    },
+    "heat_sink_UA_ratio_unit1_sweep_min": {
+      "value": 65,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.139 (PDF p.151)",
+      "note": "BHXU 1, 12.5 lb/min."
+    },
+    "heat_sink_UA_ratio_unit1_sweep_max": {
+      "value": 74,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.139 (PDF p.151)",
+      "note": "BHXU 1, 80 lb/min."
+    },
+    "gas_dP_test_over_predicted_high_pressure_side": {
+      "value": 111,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.139 (PDF p.151)",
+      "note": "BHXU 1 at the simulated design point."
+    },
+    "gas_dP_test_over_predicted_low_pressure_side": {
+      "value": 86,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.139 (PDF p.151)",
+      "note": "BHXU 1 at the simulated design point."
+    },
+    "liquid_dP_test_over_predicted_unit1": {
+      "value": 198,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.139 (PDF p.151)",
+      "note": "12.3 psi measured against 6.2 psi predicted at the heat sink single-unit simulated design point => 1.984x, which the report rounds to 'a factor of 2'."
+    },
+    "liquid_dP_revision_unit1": {
+      "value": 2.0,
+      "unit": "-",
+      "mark": "V",
+      "src": "CR-120816 text, p.149 and p.153 (PDF pp.161, 165)",
+      "note": "Original design predictions multiplied by 2 for unit 1."
+    },
+    "liquid_dP_revision_units_2_3": {
+      "value": 1.5,
+      "unit": "-",
+      "mark": "V",
+      "src": "CR-120816 text, p.149 and p.153 (PDF pp.161, 165)",
+      "note": "Original design predictions increased 50 percent for units 2 and 3."
+    },
+    "liquid_dP_revision_unit3_measured": {
+      "value": 1.3,
+      "unit": "-",
+      "mark": "V",
+      "src": "CR-120816 text, p.149 and p.153 (PDF pp.161, 165)",
+      "note": "Unit 3 acceptance test showed about a 30 percent increase over the original prediction."
+    },
+    "liquid_dP_original_design_prediction_at_design_point": {
+      "value": 3.0,
+      "unit": "psi",
+      "mark": "M",
+      "src": "back-solved from Table 34 (= 1.5x) and Table 33 (= 2.0x)",
+      "note": "Never printed. Recovered exactly and confirmed at all seven points by the constant 1.333 ratio between Tables 33 and 34."
+    },
+    "liquid_dP_measured_vs_expected_TMX": {
+      "value": -4.4,
+      "unit": "percent",
+      "mark": "V",
+      "src": "TM X-52844 text, p.3 (PDF p.5) and Figure 12",
+      "note": "4.3 psi measured at the design liquid flow of about 0.19 lb/sec against 4.5 psi expected - consistent with the units 2/3 revised prediction of Table 34, not with unit 1's 6.0 psi."
+    },
+    "recuperator_test_capacity_rate_ratio_min": {
+      "value": 0.944,
+      "unit": "-",
+      "mark": "V",
+      "src": "CR-120816 text, p.131 (PDF p.143)",
+      "note": "Hot-side minimum. The declared epsilon basis is 0.99 - not the same C*."
+    },
+    "recuperator_test_capacity_rate_ratio_max": {
+      "value": 0.974,
+      "unit": "-",
+      "mark": "V",
+      "src": "CR-120816 text, p.131 (PDF p.143)",
+      "note": "Cold-side minimum."
+    },
+    "heat_sink_test_capacity_rate_ratio_min": {
+      "value": 0.9,
+      "unit": "-",
+      "mark": "V",
+      "src": "CR-120816 text, p.139 (PDF p.151)",
+      "note": "BHXU combined-unit tests, cold-side minimum in all cases. The declared epsilon basis is 0.87."
+    },
+    "heat_sink_test_capacity_rate_ratio_max": {
+      "value": 0.99,
+      "unit": "-",
+      "mark": "V",
+      "src": "CR-120816 text, p.139 (PDF p.151)"
+    },
+    "heat_sink_single_unit_test_capacity_rate_ratio": {
+      "value": 0.83,
+      "unit": "-",
+      "mark": "V",
+      "src": "CR-120816 text, p.139 (PDF p.151)",
+      "note": "Cold-side capacity rate was 83 percent of the hot-side in the single-unit heat sink test - the test point the report calls the most reliable (301 degF between inlet fluids)."
+    },
+    "test_medium": {
+      "value": "air",
+      "unit": "-",
+      "mark": "V",
+      "src": "CR-120816 text, pp.127-130 (PDF pp.139-142)",
+      "note": "All performance and acceptance testing used air at reduced temperature; the hot air inlet was held to 730 degF to avoid oxidation. The 86 / 93 percent ratios are air-test against the SAME analysis used for design, then applied as factors to the Xe-He prediction."
+    },
+    "energy_balance_worst_point": {
+      "value": 4.4,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.149 (PDF p.161)",
+      "note": "The 55 lb/min point of the BHXU 3 acceptance tests showed a 4.4 percent discrepancy between hot and cold stream heat rates - the worst heat balance reported, and named as the least accurate point."
+    }
+  },
+  "working_fluid_sensitivity": {
+    "delta_eps_25psia": {
+      "value": 0.035,
+      "unit": "-",
+      "mark": "V",
+      "src": "TM X-52844 text, p.3 (PDF p.5); Figure 9, p.9 (PDF p.11)",
+      "note": "epsilon(He-Xe 83.8) minus epsilon(krypton), recuperator, at 25 psia compressor discharge, turbine inlet 1400 degF, same hardware. Verbatim: 'The difference in effectiveness due to the change in fluids is 0.035 at a compressor discharge pressure of 25 psia and increases to a difference of 0.05 at a compressor discharge pressure of 45 psia.'"
+    },
+    "delta_eps_45psia": {
+      "value": 0.05,
+      "unit": "-",
+      "mark": "V",
+      "src": "TM X-52844 text, p.3 (PDF p.5); Figure 9, p.9 (PDF p.11)",
+      "note": "Same sentence. SIGN: He-Xe is above krypton at every pressure level - 'The resulting effectiveness with helium-xenon is higher than with krypton at all pressure levels.'"
+    },
+    "heat_sink_delta_eps_35psia": {
+      "value": 0.04,
+      "unit": "-",
+      "mark": "V",
+      "src": "TM X-52844 text, p.3 (PDF p.5); Figure 10, p.10 (PDF p.12)",
+      "note": "Heat sink, at 35 psia where equal flow-rate ratios were obtained: 'the difference in effectiveness between krypton and helium-xenon is about 0.04. This value is within the range experienced in the recuperator.' An independent corroboration of the size and sign."
+    },
+    "delta_eps_concluding_remarks": {
+      "value": 0.05,
+      "unit": "-",
+      "mark": "V",
+      "src": "TM X-52844 Concluding Remarks, p.3 (PDF p.5)",
+      "note": "'Use of the gas mixture helium-xenon as compared to krypton increased the recuperator effectiveness by as much as 0.05.'"
+    },
+    "cause_stated": {
+      "value": "the improved thermal conductivity of helium-xenon over krypton",
+      "unit": "-",
+      "mark": "V",
+      "src": "TM X-52844 text, p.3 (PDF p.5)"
+    },
+    "he_xe_molecular_weight": {
+      "value": 83.8,
+      "unit": "-",
+      "mark": "V",
+      "src": "CR-120816 Table 1; TM X-52844 Table I",
+      "note": "Deliberately equal to the molecular weight of krypton, so the two fluids differ in k, cp and Pr but NOT in molecular weight. This is what makes the pair a clean test that a model uses real Pr and k."
+    },
+    "krypton_molecular_weight": {
+      "value": 83.8,
+      "unit": "-",
+      "mark": "V",
+      "src": "CR-120816 Table 1; TM X-52844 Table I"
+    },
+    "gas_property_values": {
+      "value": null,
+      "unit": "-",
+      "mark": "?",
+      "src": "not published",
+      "note": "Neither document prints numeric k, cp, mu or Pr for either gas. CR-120816 p.17 (PDF p.29) states only that final-design He-Xe viscosity and thermal conductivity came from University of Iowa data predicted with Chapman-Enskog theory, and that this raised the operating-temperature Prandtl number about 7 percent versus the preliminary study, reducing estimated gas film coefficients about 7 percent and increasing exchanger size."
+    },
+    "prandtl_number_shift_final_vs_preliminary": {
+      "value": 7,
+      "unit": "percent",
+      "mark": "V",
+      "src": "CR-120816 text, p.17 (PDF p.29)"
+    },
+    "epsilon_vs_pressure_trend": {
+      "value": "decreasing with increasing compressor discharge pressure, for both fluids and for both exchangers",
+      "unit": "-",
+      "mark": "V",
+      "src": "TM X-52844 text, pp.2-3 (PDF pp.4-5); Figures 7, 9, 10",
+      "note": "Krypton recuperator epsilon falls from 0.93 to 0.89 as discharge pressure goes 15 -> 50 psia (Figure 7). Stated cause: the offsetting effects of an increasing heat load and an increasing heat transfer coefficient."
+    },
+    "turbine_inlet_temperature_effect": {
+      "value": "very slight to insignificant between 1300 and 1600 degF",
+      "unit": "-",
+      "mark": "V",
+      "src": "TM X-52844 text, p.2 (PDF p.4); Figure 8",
+      "note": "About 300 degF change in low-pressure-side inlet gas temperature; at a given discharge pressure the flow rate is the same, so this is a pure viscosity effect on the heat transfer coefficient and it is small."
+    },
+    "he_xe_measured_vs_predicted_point": {
+      "value": 0.9,
+      "unit": "-",
+      "mark": "V",
+      "src": "TM X-52844 text, p.2 (PDF p.4)",
+      "note": "Measured recuperator effectiveness 0.90 at 45 psia and turbine inlet 1600 degF; the predicted effectiveness at that condition is 0.89. The only measured-against-predicted epsilon pair printed in TM X-52844."
+    }
+  },
+  "transcription_qa": [
+    {
+      "check": "Recuperator geometry: every field of CR-120816 Table 2 against TM X-52844 Table II - two separate publications, different years, different issuing organisations.",
+      "source_a": "CR-120816 Table 2, p.6 (PDF p.18)",
+      "source_b": "TM X-52844 Table II, p.4 (PDF p.6)",
+      "residual": "0 of 21 shared fields differ. Flow length 19.7, width 8.45, hot fin 0.153/16/0.004 offset rect., cold fin 0.125/16/0.004 offset rect., plate 0.008, 66 sandwiches per side, stack 19.8, side plate 0.06, end heights 3.85/1.3, ratios 0.65/0.55, end fins 10 fpi / 0.004 plain rect. - all identical. CR adds two weights (178 lb counterflow section, 23 lb end sections) that TM does not print.",
+      "status": "green"
+    },
+    {
+      "check": "Heat sink geometry: every field of CR-120816 Table 3 against TM X-52844 Table III.",
+      "source_a": "CR-120816 Table 3, p.8 (PDF p.20)",
+      "source_b": "TM X-52844 Table III, p.4 (PDF p.6)",
+      "residual": "0 of 15 shared fields differ. CR adds dry and wet weights (160 lb / 174 lb).",
+      "status": "green"
+    },
+    {
+      "check": "Fin identification: the recuperator and heat-sink fin heights and pitches matched against the five parametric fin sets of Table 7, to recover the offset lengths that Tables 2 and 3 do not print.",
+      "source_a": "CR-120816 Tables 2 and 3, pp.6, 8 (PDF pp.18, 20)",
+      "source_b": "CR-120816 Table 7, p.19 (PDF p.31)",
+      "residual": "Unique match on three of the four surfaces: recuperator hot = set 4 (16 fpi, 0.153 in, 1/7 in offset, 0.004 in), recuperator cold and heat-sink gas = set 3 (16 fpi, 0.125 in, 1/8 in offset, 0.004 in). No other set shares both fins/in and plate spacing. Confirms report 06's inference that the built core is the 4-3 pair. The heat-sink LIQUID fin (20 fpi, 0.05 in, 0.002 in) matches NO set in Table 7 and its offset length stays [?]. Offset lengths carried as [S], not [V].",
+      "status": "green"
+    },
+    {
+      "check": "Design conditions: CR-120816 Table 1 against TM X-52844 Table I.",
+      "source_a": "CR-120816 Table 1, p.3 (PDF p.15)",
+      "source_b": "TM X-52844 Table I, p.3 (PDF p.5)",
+      "residual": "0 of 13 fields differ (Xe-He MW 83.8, Dow Corning 200 2 cSt at 25 degC, hot 1.28 lb/sec / 1701 degR / 24.1 psia, cold 1.267 lb/sec / 738 degR / 43.1 psia, recuperator eps 0.95, heat sink gas exit 540 degR, eps 0.95, capacity-rate ratio 0.87, max liquid dP 25 psi, overall gas dP 4.5 percent). CR adds a structural footnote (hot side designed to 30.5 psia, cold side 56.0 psia) that TM omits.",
+      "status": "green"
+    },
+    {
+      "check": "Pressure-drop breakdown: sum of the five printed blocks against the printed 'Total BHXU', and each sub-tally against its own printed subtotal.",
+      "source_a": "CR-120816 Table 6, p.13 (PDF p.25), individual block rows",
+      "source_b": "CR-120816 Table 6, printed subtotals and printed total",
+      "residual": "Manifolds 0.095+0.068+0.198+0.019 = 0.380 against printed 0.38 (residual 0.000). Ducts 0.16+0.16+0.13+0.09 = 0.540 against printed 0.54 (residual 0.000). Total 1.86+0.77+0.56+0.38+0.54 = 4.110 against printed 4.11 (residual 0.000). Exact to the last printed digit on all three.",
+      "status": "green"
+    },
+    {
+      "check": "End-section pressure drop: the value carried into the BHXU breakdown against the value of the chosen case in the end-section design study.",
+      "source_a": "CR-120816 Table 6, p.13 (PDF p.25): 0.77 percent",
+      "source_b": "CR-120816 Table 12 case 1, p.56 (PDF p.68): 0.774 percent, with the text on p.56 naming case 1 as the final design",
+      "residual": "-0.004 pts, -0.52 percent relative - pure rounding. Case 1's RATIO pair (0.65 hot / 0.55 cold) also matches Table 2 exactly. Its HEIGHTS (3.75 / 1.185 in) differ from Table 2 (3.85 / 1.3 in) by +2.7 percent and +9.7 percent, i.e. the built end sections are slightly taller than the balanced-pressure-drop optimum. Both sets of heights are transcribed.",
+      "status": "green"
+    },
+    {
+      "check": "Design allocation against the contractual requirement.",
+      "source_a": "CR-120816 Table 6 total: 4.11 percent",
+      "source_b": "CR-120816 Table 1 and TM X-52844 Table I requirement: 4.5 percent",
+      "residual": "-0.39 pts: the design allocation sits 8.7 percent under the requirement. Correct direction and plausible magnitude for a design margin.",
+      "status": "green"
+    },
+    {
+      "check": "Effectiveness <-> UA identity, recuperator: take the printed design objective epsilon = 0.95, apply the printed measured UA ratio of 86 percent, and compare against the printed post-test epsilon.",
+      "source_a": "CR-120816 Table 1 (eps objective 0.95) and text p.149 (PDF p.161): 'the actual UA will be 86 percent of the analytically predicted design UA'",
+      "source_b": "CR-120816 Tables 5, 33 and 34: 0.941",
+      "residual": "At the declared basis C* = 0.99: NTU(0.95) = 17.395, 0.86*NTU = 14.960, epsilon = 0.9416 against printed 0.941 -> +0.0006, i.e. +0.06 points. At C* = 1.00 the residual is +0.13 points. This is the strongest arithmetic judge in the case: three independently printed numbers close on each other to within a tenth of a point of effectiveness.",
+      "status": "green"
+    },
+    {
+      "check": "Effectiveness <-> UA identity, heat sink, both unit populations.",
+      "source_a": "CR-120816 text p.149 (PDF p.161) 'the heat sink exchanger UA is reduced to 70 percent' (unit 1) and p.153 (PDF p.165) 'a UA equal to 93 percent of the original design prediction' (units 2/3), from the design objective eps = 0.95",
+      "source_b": "CR-120816 Table 33 (0.920) and Tables 5/34 (0.946)",
+      "residual": "At C* = 0.87, pure counterflow: 0.70 -> 0.9144 against printed 0.920 (-0.56 pts); 0.93 -> 0.9437 against printed 0.946 (-0.23 pts). Both small and of the same sign. The residual is expected and its sign is informative: the exchanger is 8-pass cross-counterflow with mixing between passes, computed by PLATE-FIN 5, not the pure-counterflow closed form used here. Testing the alternative reading - that 'predicted UA' carries the declared 10 percent design margin - overshoots in both cases (+0.51 and +0.59 pts), so 'predicted UA' means the analytical prediction for the as-built core, not the UA required by the specification. That disambiguation matters for how criterion A2 is scored.",
+      "status": "green"
+    },
+    {
+      "check": "Liquid pressure drop: arithmetic closure of five separate printed statements about revision factors against the two printed performance tables.",
+      "source_a": "CR-120816 text p.153 (PDF p.165): unit 1 = 2x the original prediction, units 2/3 = 1.5x, unit 3 measured about 1.3x; text p.139 (PDF p.151): 12.3 psi measured against 6.2 psi predicted; text p.145/p.149: unit 2 about 75 percent and unit 3 about 65 percent of unit 1's measured drop",
+      "source_b": "CR-120816 Table 33 (unit 1) against Table 34 (units 2/3), all seven points",
+      "residual": "Table33/Table34 = 1.333, 1.300, 1.333, 1.304, 1.344, 1.340, 1.327 against the expected 2.0/1.5 = 1.3333; maximum residual 0.033 (2.5 percent), entirely attributable to two-significant-figure printing. Back-solving gives an ORIGINAL design prediction of 3.0 psi at the design point, a number neither table prints. Independently: 12.3/6.2 = 1.984 confirms 'a factor of 2' (residual -0.016); 0.75 x 1.984 = 1.488 against the stated 1.50; 0.65 x 1.984 = 1.290 against the stated 1.30. Five independent statements closing within 2.5 percent.",
+      "status": "green"
+    },
+    {
+      "check": "Off-design conditions printed twice within CR-120816.",
+      "source_a": "CR-120816 Table 4, p.12 (PDF p.24)",
+      "source_b": "CR-120816 Table 30, p.128 (PDF p.140)",
+      "residual": "0 of 30 numbers differ (Table 30 omits the design column). Two artefacts in the PDF text layer of Table 30 ('7.40' for 740 degR, 'J2.8' for 12.8 psia) were resolved against the rendered page images and are transcription-layer noise, not source disagreement.",
+      "status": "green"
+    },
+    {
+      "check": "Internal consistency of the flow sweep: cold-side inlet pressure divided by hot-side gas flow rate, across all seven points, as a typo detector on fourteen independently printed numbers.",
+      "source_a": "CR-120816 Table 4 cold-side inlet pressures",
+      "source_b": "CR-120816 Table 4 hot-side gas flow rates",
+      "residual": "33.672, 33.684, 33.636, 33.684, 33.700, 33.667, 33.700 psia per lb/sec. Mean 33.678, maximum deviation 0.12 percent over a 6.58x flow turndown. A single transposed digit anywhere in those fourteen numbers would appear as a several-percent outlier; none does. The hot-side ratio p_hot/mdot is likewise constant (18.13, spread 0.4 percent) over the six off-design points, but the design point sits +3.8 percent high - consistent with the design point's lower BHXU pressure drop (3.9 percent) against the low-flow cases (up to 7.5 percent), so the sign is right.",
+      "status": "green"
+    },
+    {
+      "check": "The performance map is printed twice under different titles.",
+      "source_a": "CR-120816 Table 5 'Design and Off-Design Performance', p.12 (PDF p.24)",
+      "source_b": "CR-120816 Table 34 'BHXU's 2 and 3 Performance with Xe-He 83.8', p.154 (PDF p.166)",
+      "residual": "0 of 28 numbers differ. Table 5 IS the post-test map for units 2 and 3, not a pre-test design prediction - which the title on page 12 does not say and report 06 did not record.",
+      "status": "green"
+    },
+    {
+      "check": "Working-fluid delta epsilon: the recuperator statement against the independent heat-sink statement and against the Concluding Remarks.",
+      "source_a": "TM X-52844 p.3: recuperator delta eps = 0.035 at 25 psia and 0.050 at 45 psia (Figure 9)",
+      "source_b": "TM X-52844 p.3: heat sink delta eps 'about 0.04' at 35 psia at equal flow-rate ratios (Figure 10); Concluding Remarks: 'increased the recuperator effectiveness by as much as 0.05'",
+      "residual": "Linear interpolation of the recuperator pair to 35 psia gives 0.0425 against the heat sink's 'about 0.04' -> 0.003. The sign is identical (He-Xe above krypton) in both exchangers and in the Concluding Remarks, and the Concluding Remarks' 0.05 matches the 45 psia value exactly. Figure 9 was inspected visually only as corroboration (He-Xe about 0.955 falling to 0.945, krypton about 0.920 falling to 0.895 across 25-45 psia); no figure reading is stored as data.",
+      "status": "green"
+    },
+    {
+      "check": "Design gas pressure drop: the post-test performance map against the design-calculation breakdown.",
+      "source_a": "CR-120816 Table 5, design gas pressure drop: 3.9 percent",
+      "source_b": "CR-120816 Table 6, Total BHXU: 4.11 percent",
+      "residual": "-0.21 pts, -5.1 percent relative. These are NOT the same quantity. CR-120816 p.11 says Table 6 is 'based on design calculations' while Table 5 is 'based on the results of the performance and acceptance tests'. The direction is explained by the measured test/predicted ratios at the simulated design point (high-pressure side 111 percent, low-pressure side 86 percent), which net to a small reduction. Consequence for Phy-HX: criterion A5 must be scored block-by-block against Table 6 and criterion A4 point-by-point against Table 5; mixing the two would build in a 5 percent bias.",
+      "status": "amber"
+    },
+    {
+      "check": "Overall package weight and envelope, CR-120816 against TM X-52844.",
+      "source_a": "CR-120816 text p.4 (PDF p.16): estimated BHXU weight 440 lb, BHXU/BRU package 22.5 x 49.5 x 56.0 in",
+      "source_b": "TM X-52844 text p.1 (PDF p.3): BHXU weight 450 lb, package 22 x 49 x 56 in",
+      "residual": "+10 lb (2.3 percent) on weight; the envelope agrees to the rounding. CR-120816 (May 1971, final design report) says 'estimated'; TM X-52844 (September 1970) reports the as-tested hardware. Both are transcribed. The CR value is the one tied to its own component weights (178 + 23 + 160 = 361 lb of cores, the remainder manifolds, ducts, bellows and mounts).",
+      "status": "amber"
+    },
+    {
+      "check": "Low-pressure outlet manifold loss: a relative statement in the text against the absolute entry in the breakdown table.",
+      "source_a": "CR-120816 text p.55 (PDF p.67): 'the pressure drop along the low-pressure outlet manifold is about 10 percent of the pressure drop in the heat sink exchanger core'",
+      "source_b": "CR-120816 Table 6: manifolds hot outlet 0.019 percent; heat sink exchanger 0.56 percent",
+      "residual": "0.019/0.56 = 3.4 percent, not 10 percent. The two need not be the same manifold - Table 6's 'hot outlet' may be the recuperator low-pressure outlet with the heat-sink gas outlet manifold folded elsewhere - and the two percentages are referred to different local pressures. Recorded as an open ambiguity. It changes no transcribed value, but it means the manifold sub-breakdown cannot be mapped one-to-one onto physical manifolds without a further source.",
+      "status": "amber"
+    },
+    {
+      "check": "Liquid design flow rate, CR-120816 against TM X-52844.",
+      "source_a": "TM X-52844 text p.3 (PDF p.5) and Figure 12: 'At the design flow rate of about 0.19 pound per second, the resulting pressure drop is 4.3 psi'",
+      "source_b": "CR-120816 Table 31, p.129 (PDF p.141): liquid flow 0.365 lb/sec at the test-3 design point and 0.400 lb/sec in the single-unit heat sink test",
+      "residual": "A factor of 1.9 between the two 'design' liquid flows, unreconciled by anything printed in either document. CR-120816 p.130 explains that the single-unit liquid flow was deliberately raised 'to the point where the heat exchanger capacity-rate ratio was of the order of one' for measurement accuracy, which accounts for the 0.400 but not obviously for the 0.365. Left as an open [?]; it does not affect any effectiveness or pressure-drop value transcribed here, but it must be resolved before a Phy-HX liquid-side Reynolds number for this case can be claimed.",
+      "status": "amber"
+    }
+  ],
+  "notes": [
+    "THIS IS TRANSCRIPTION QA, NOT DIGITIZATION ERROR. Nothing in this file was read off a curve. Every value is a number printed in a table or in running text, and every block was cross-checked against a second printed place that was not copied from the first. The residuals in transcription_qa therefore measure agreement between two printed statements, not the accuracy of a graph reader. The single figure that was inspected (TM X-52844 Figure 9) was used only to corroborate the direction and rough size of numbers that are printed in the text; no figure reading is stored as data. Consistent with the roadmap's premise for Phase F0.2: Phy-HX has no digitization phase.",
+    "WHAT IS NOT PUBLISHED, and must not be invented. Neither document prints sigma (free-flow ratio), beta (area density), D_h, minimum free-flow area, frontal area or total heat-transfer area for ANY of the four BHXU surfaces. Neither prints j or f data for any of them. Neither prints numeric gas properties (k, cp, mu, Pr) for krypton or He-Xe 83.8. Phy-HX must derive sigma, beta, D_h and the areas from the printed fin geometry, declare that derivation, and test the identity D_h = 4*sigma/beta. None of those quantities is [V] for this case.",
+    "THE HEAT SINK LIQUID FIN IS THE WEAKEST-PROVENANCE SURFACE IN THE CASE. CR-120816 p.17 (PDF p.29): the 20 fins/in, 0.05 in high, 0.002 in thick liquid fin's performance 'was estimated from test data on a different fin set (20 fins per in., 0.1 in. high)'; Stanford data received later showed the actual heat transfer coefficients to be 20 to 25 percent BELOW what had been estimated; because the liquid-side conductance dominates, that cost only about 6 percent of overall UA, inside the design margin, so the exchanger was not redesigned; and all the 0.05 in fin data were taken with AIR and applied to liquid flow. Its offset length is printed nowhere. Any Phy-HX heat-sink result inherits this and must say so.",
+    "THE EFFECTIVENESS BASIS IS NOT THE TEST C*. Recuperator epsilon in Tables 5, 33 and 34 is 'based on a cold-side flow rate equal to 99 percent of the hot-side flow'; heat sink epsilon is 'based on a gas capacity rate equal to 87 percent of the liquid capacity rate' (Table 1 states the same as capacity-rate ratio hot/cold = 0.87). The actual test capacity-rate ratios were 0.944 to 0.974 for the recuperator and 0.90 to 0.99 for the heat sink combined-unit tests, with 0.83 in the single-unit heat sink test. Comparing a predicted epsilon computed at a different C* against these numbers compares a different quantity. Every epsilon in this file carries its basis C* explicitly, and the roadmap convention C1 (epsilon always published with its C*) is satisfied.",
+    "UA IS THE VALIDATION QUANTITY; EPSILON IS THE REPORT QUANTITY. derived_deps_dlnUA is stored at every point. At the design point d(epsilon)/d(ln UA) = 0.0597, so the -14 percent UA error AiResearch actually measured moves epsilon by only -0.96 points, and even at the worst point of the sweep (case VI, NTU 10.9) it moves it by -1.25 points. A criterion written on epsilon alone would pass a model that is 14 percent wrong in the middle of the physics. Criterion A6 must stay subordinate to A2 and A3.",
+    "41 PERCENT OF THE GAS PRESSURE DROP IS OUTSIDE THE RECUPERATOR CORE. End sections 0.77 + manifolds 0.38 + ducts 0.54 = 1.69 of 4.11. Report 06 quotes '43 percent'; the exact arithmetic on the printed table is 41.1 percent. The core alone is 45.3 percent and the heat sink 13.6 percent. Criterion A5's five-block target is transcribed here exactly as printed.",
+    "SURPRISE vs REPORT 06 (a): the heat-sink UA ratio is not a single number. Unit 1 measured 65 / 70 / 74 percent of predicted (at 12.5 / 49 / 80 lb/min) with one of sixteen liquid passages blocked off to stop a leak; units 2 and 3 measured 92 / 93 / 94 percent. Report 06 quotes only the 93 percent. Criterion A2's heat-sink target must name WHICH unit, or it is being scored against a deliberately blocked exchanger. Recommendation: score A2 and A3 for the heat sink against units 2/3 (93 percent, span 92-94), and keep unit 1 as a separate declared-defect case.",
+    "SURPRISE vs REPORT 06 (b): Table 5 ('Design and Off-Design Performance', report page 12) is bit-for-bit identical to Table 34 ('BHXU's 2 and 3 Performance with Xe-He 83.8', report page 154). The map on page 12 is therefore the POST-TEST estimate for units 2 and 3, not a pre-test design prediction. Table 33 is the corresponding map for unit 1 and differs only in the heat-sink effectiveness column and the liquid pressure-drop column. A model compared against Table 5 is being compared against post-test estimates that already contain the 86 percent and 93 percent factors - which is exactly what makes the epsilon<->UA identity close to 0.06 points, and exactly why UA and not epsilon is the primary quantity.",
+    "SURPRISE vs REPORT 06 (c): the ORIGINAL design prediction of liquid pressure drop is never printed anywhere, yet it is recoverable exactly - 3.0 psi at the design point - because Table 34 equals 1.5x it and Table 33 equals 2.0x it, and the ratio between the two tables is 1.333 at every one of the seven points. Report 06's 'AiResearch erred +100 percent on the liquid side' is confirmed and now has its baseline.",
+    "SURPRISE vs REPORT 06 (d): the roadmap's '6.6x flow sweep' and the '83-90 percent over 6.4x' anchor refer to DIFFERENT abscissae, and both numbers are right. The Xe-He conditions of Table 4 span 0.38 to 2.5 lb/sec = 6.58x. The AIR test on which the UA ratios were measured spans 12.5 to 80 lb/min = 6.40x. Criterion A3 should state which one it is sweeping.",
+    "AXIAL CONDUCTION IS BUILT INTO THE 'PREDICTED' UA, NOT NEGLECTED. CR-120816 p.55 (PDF p.67): axial conduction reduces the recuperator EQUIVALENT UA by about 8 percent, and about 8 percent for the heat sink as well; the fin-set selection on p.19 deliberately penalises the more compact surfaces for it; Appendix B is devoted to it. Removing an 8 percent conduction penalty from the design point would raise epsilon by about 0.48 points at C* = 0.99. A Phy-HX prediction that omits axial conduction is not comparable to the 'predicted UA' in the 86 percent ratio, and roadmap item F1.5 (axial conduction from F1, not backlog) is confirmed as necessary by this case.",
+    "PROPERTY BASIS OF THE PREDICTING CODE (CR-120816 Appendix A, pp. A-1 ff, PDF pp.167 ff). PLATE-FIN 5 (gas-to-liquid multipass crossflow) and PLATE-FIN 7B (pure counterflow): perfect gas on the gas side; ALL properties at the BULK AVERAGE temperature on each side; gas density for friction pressure drop taken as the reciprocal of the average specific volume; duct and core end losses as fixed multiples of the pertinent velocity head; RETURN PAN pressure drops NEGLECTED; fin effectiveness by iteration; thermodynamically impossible problems and core and duct gas Mach numbers checked; and separate Lagrangian interpolation tables of f and of f/j versus Reynolds number for each fin. Note that the tubular program H 0415 in the SAME appendix evaluates properties at a FILM temperature (arithmetic mean of mean wall and mean bulk) with core velocity at bulk average - two incompatible conventions coexisting in one appendix. Phy-HX must carry the convention as a per-case datum, per roadmap convention C2.",
+    "FLOW-DISTRIBUTION EVIDENCE, relevant to criterion A8(b). CR-120816 p.139 (PDF p.151): the thermocouple array in the low-pressure transition section showed good distribution across the flow WIDTH (the outer-area averages are both 148 degF) but a trend of increasing temperature with HEIGHT, indicating higher low-pressure mass velocities at the top of the recuperator, attributed to momentum recovery in an inlet manifold that could not be tapered to zero flow area at the top for manufacturing and structural reasons. This is a measured and signed maldistribution statement in a full-size machine, but it is a temperature map: no percentage of flow non-uniformity is printed, so it cannot by itself unblock A8(b).",
+    "INSTRUMENTATION UNCERTAINTY (CR-120816 Table 32, p.133, PDF p.145): iron-constantan and chromel-alumel thermocouples read on a Class 15 Honeywell direct-reading potentiometer, +/-0.5 percent, calibrated every 4 months; Ashcroft pressure gages +/-0.5 percent, calibrated every 3 months; Barton differential gages +/-0.5 percent; Merriam manometers, accuracy 0.05 in. of fluid; airflow by standard orifice section +/-0.5 percent; liquid flow by Cox turbine meter +/-0.5 percent, calibrated for the Dow Corning fluid by the weight-time method before test. The report quantifies the consequence itself: 1.1 to 0.7 effectiveness POINTS per degF of thermocouple error in the heat-sink combined-unit tests, and it states that the scatter in Figure 64 'can be fully accounted for by instrumentation accuracy'. This is the uncertainty budget any |delta epsilon| <= 1.5 point criterion is competing against.",
+    "TEST MEDIUM IS AIR, NOT THE WORKING GAS. All performance and acceptance testing used air at reduced temperature, with the hot air inlet held to 730 degF to avoid oxidation. The Xe-He maps of Tables 33 and 34 were produced by applying the measured test/predicted UA and pressure-drop ratios to the analytical Xe-He prediction. The 86 percent and 93 percent ratios are therefore AIR-test against the SAME analysis used for design - which is precisely what makes them a fair anchor for a model-versus-data criterion, and precisely why the anchor is a RATIO and not an absolute UA.",
+    "The BHXU as tested accumulated 2080 h in the complete engine test (vacuum, krypton and He-Xe, twelve start/stop cycles) and 239 h in the power conversion loop test (in air, krypton, two cycles) through 18 May 1970, reaching 1240 degF and 50 psia with a nearly 1200 degF hot-to-cold gradient, slightly exceeding the original design requirement (TM X-52844 p.3). Context for the structural and life work of Phase F2; not a performance anchor.",
+    "Remaining [?] in this case: (1) the offset length of the heat-sink liquid fin; (2) numeric gas properties for krypton and He-Xe 83.8 - neither document prints k, cp, mu or Pr; (3) the factor-1.9 discrepancy between TM X-52844's 'design flow rate of about 0.19 lb/sec' of Dow Corning fluid and CR-120816's 0.365-0.400 lb/sec test liquid flows; (4) whether Table 6's 'manifolds hot outlet' is the recuperator low-pressure outlet or the heat-sink gas outlet manifold, given that the text's '10 percent of the heat sink core drop' does not match the tabulated 3.4 percent; (5) sigma, beta, D_h and total areas for all four surfaces, which are not published and must be derived and declared."
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "schema": "phyhx-case-1",
+  "case": "HX-3b",
+  "name": "Compact tubular heat exchanger, 20 circular tubes brazed to a grooved base plate, helium at 3.5 MPa (Olson & Glover / NIST, NASP)",
+  "source": {
+    "id": "NISTIR 3941",
+    "title": "Heat Transfer in a Compact Tubular Heat Exchanger with Helium Gas at 3.5 MPa",
+    "author": "Douglas A. Olson and Michael P. Glover, NIST Boulder",
+    "year": 1990,
+    "month": "June",
+    "sponsor": "NASA Langley Research Center, contract L74000 (NASP)",
+    "ntis_id": "PB91-107573",
+    "ntrs_id": "19910008007",
+    "url": "https://ntrs.nasa.gov/citations/19910008007",
+    "pdf_url": "https://ntrs.nasa.gov/api/citations/19910008007/downloads/19910008007.pdf",
+    "local_pdf": "validation/sources/nistir3941.pdf",
+    "pdf_sha256": "fa870200a9e7d6d082e24190509f821fe75390e1124c752abedcc250849ea7f9",
+    "pdf_pages": 67,
+    "public_domain": true,
+    "scan_notice": "The NTRS copy carries the NTIS notice 'THIS DOCUMENT HAS BEEN REPRODUCED FROM MICROFICHE. ALTHOUGH IT IS RECOGNIZED THAT CERTAIN PORTIONS ARE ILLEGIBLE...'"
+  },
+  "conventions": {
+    "property_basis_for_Re": "bulk (local T_f)",
+    "property_basis_for_f": "bulk; the entrance and exit losses are SUBTRACTED from the measured P_A - P_B before f is formed, with assumed loss coefficients of uncertainty 0.2",
+    "D_h_definition": "tube inner diameter",
+    "Nu_correction": "Nu_m = Nu*(T_w/T_f)^0.55 (printed in the nomenclature, identical to NISTIR 3959 and 3965)",
+    "units_as_published": "SI"
+  },
+  "geometry": {
+    "number_of_tubes_n": {
+      "value": 20,
+      "unit": "-",
+      "mark": "V",
+      "src": "Table 2, p. 18"
+    },
+    "tube_inner_diameter_D_h": {
+      "value": 1.016,
+      "unit": "mm",
+      "mark": "V",
+      "src": "Table 2, p. 18"
+    },
+    "heated_length_L": {
+      "value": 15.24,
+      "unit": "cm",
+      "mark": "V",
+      "src": "Table 2, p. 18"
+    },
+    "specimen_width_W": {
+      "value": 7.82,
+      "unit": "cm",
+      "mark": "V",
+      "src": "Table 2, p. 18"
+    },
+    "heated_normal_area_A_n": {
+      "value": 119.2,
+      "unit": "cm2",
+      "mark": "V",
+      "src": "Table 2, p. 18"
+    },
+    "wetted_wall_area_A_w": {
+      "value": 97.3,
+      "unit": "cm2",
+      "mark": "V",
+      "src": "Table 2, p. 18"
+    },
+    "flow_normal_area_A_f": {
+      "value": 0.1621,
+      "unit": "cm2",
+      "mark": "V",
+      "src": "Table 2, p. 18"
+    },
+    "braze_alloy": {
+      "value": "82 % gold / 18 % nickel, AMS-4787, 1223 K liquidus",
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 4"
+    }
+  },
+  "experiments": [
+    {
+      "expt": 1,
+      "date": "2/8/90",
+      "inlet_pressure_kPa": 3400,
+      "heater_voltage_pct": 0.0,
+      "normal_heat_flux_W_per_cm2": 0.0,
+      "helium_flow_kg_per_h": [
+        2.6,
+        40.1
+      ],
+      "Reynolds": [
+        2200,
+        36000
+      ]
+    },
+    {
+      "expt": 2,
+      "date": "2/13/90",
+      "inlet_pressure_kPa": 3500,
+      "heater_voltage_pct": 7.4,
+      "normal_heat_flux_W_per_cm2": 3.4,
+      "helium_flow_kg_per_h": [
+        5.7,
+        5.7
+      ],
+      "Reynolds": [
+        4500,
+        5000
+      ]
+    },
+    {
+      "expt": 3,
+      "date": "3/9/90",
+      "inlet_pressure_kPa": 3550,
+      "heater_voltage_pct": 20.0,
+      "normal_heat_flux_W_per_cm2": 16.1,
+      "helium_flow_kg_per_h": [
+        5.3,
+        39.0
+      ],
+      "Reynolds": [
+        3000,
+        35000
+      ]
+    },
+    {
+      "expt": 4,
+      "date": "2/16/90",
+      "inlet_pressure_kPa": 3500,
+      "heater_voltage_pct": 35.0,
+      "normal_heat_flux_W_per_cm2": 31.3,
+      "helium_flow_kg_per_h": [
+        8.6,
+        38.8
+      ],
+      "Reynolds": [
+        4700,
+        35000
+      ]
+    },
+    {
+      "expt": 5,
+      "date": "3/9/90",
+      "inlet_pressure_kPa": 3550,
+      "heater_voltage_pct": 60.8,
+      "normal_heat_flux_W_per_cm2": 53.7,
+      "helium_flow_kg_per_h": [
+        12.8,
+        38.3
+      ],
+      "Reynolds": [
+        6600,
+        34000
+      ]
+    }
+  ],
+  "runs": [],
+  "phenomena": {
+    "friction_factor": {
+      "correlation": {
+        "value": "f = 0.07532*Re^-0.2693",
+        "unit": "-",
+        "mark": "V",
+        "src": "eq (18), p. 10"
+      },
+      "validity": {
+        "value": "Re > 5000",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 10"
+      },
+      "sigma": {
+        "value": 2.78,
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 11"
+      },
+      "discrepancy_vs_accepted": {
+        "value": "18-20 % LOWER than the accepted smooth-tube correlation",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 11"
+      },
+      "uncertainty_in_f": {
+        "value": "12-14 %, except 37.5 % at Re = 2200",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 11"
+      },
+      "stated_cause": {
+        "value": "entrance and exit losses, estimated as 22-32 % of the pressure drop from point 0 to 1, with the loss coefficients assumed uncertain by 0.2. If the losses were zero, the measured f would be about 10 % HIGHER than the accepted values - i.e. the losses may be over-estimated.",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 11"
+      }
+    },
+    "heat_transfer": {
+      "Nu_m_correlation": {
+        "value": "Nu_m = 0.0420*Re^0.739*Pr^0.6",
+        "unit": "-",
+        "mark": "V",
+        "src": "eq (22), p. 14"
+      },
+      "Nu_correlation": {
+        "value": "Nu = 0.0420*Re^0.739*Pr^0.6*(T_w/T_f)^-0.55",
+        "unit": "-",
+        "mark": "V",
+        "src": "eq (23), p. 14"
+      },
+      "validity": {
+        "value": "Re > 10 000",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "sigma": {
+        "value": 1.5,
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "Pr": {
+        "value": 0.665,
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "literature": {
+        "value": "Dittus-Boelter Nu = 0.023*Re^0.8*Pr^0.4; Rohsenow & Hartnett Nu = 0.022*Re^0.8*Pr^0.6; Kays & Leung (1962) Nu = 0.0422*Re^0.74*Pr^0.56 (valid 0.5<Pr<0.7, 1e4<Re<3e4)",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "temperature_ratio_range": {
+        "value": [
+          1.06,
+          1.41
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "Nu_vs_Nu_m_difference": {
+        "value": "3 % to 21 %, Nu_m higher",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "property_variation_wall_to_fluid": {
+        "value": "greater than 20 % for the lowest helium flow at 61 % heater voltage",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 10"
+      }
+    },
+    "maldistribution": {
+      "status": {
+        "value": "not measurable - there was no way to confirm that the flow was evenly split into the 20 tubes; the listed uncertainty assumes it was not",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 10"
+      },
+      "contrast": "NISTIR 3959 could measure it (+12 %/-19 %) and NISTIR 3965 found it below 2 %. The three specimens therefore span the whole maldistribution question on one rig."
+    },
+    "envelope": {
+      "helium_pressure": {
+        "value": 3.5,
+        "unit": "MPa",
+        "mark": "V",
+        "src": "abstract"
+      },
+      "max_heat_flux": {
+        "value": 53.7,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "Table 2, p. 18"
+      },
+      "max_heat_flux_abstract": {
+        "value": 54,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "abstract"
+      },
+      "Reynolds_range_abstract": {
+        "value": [
+          3000,
+          35000
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "abstract"
+      },
+      "Reynolds_range_table2": {
+        "value": [
+          2200,
+          36000
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 18"
+      }
+    }
+  },
+  "transcription_qa": [
+    {
+      "check": "Geometry closure",
+      "expected": "A_f = 0.1621 cm^2 and A_w = 97.3 cm^2 from n = 20 and D_h = 1.016 mm",
+      "residual": "A_f = 20*pi*D^2/4 = 0.16214 cm^2 (+0.02 %); A_w = 20*pi*D*L = 97.29 cm^2 (-0.01 %)",
+      "status": "green",
+      "note": "Unlike NISTIR 3959, the printed n of this report is self-consistent, which is what identified the n = 20 of 3959 as a print error."
+    },
+    {
+      "check": "Heat-flux column units in Table 2",
+      "expected": "W/cm^2 (abstract says up to 54 W/cm^2)",
+      "residual": "the column head is printed as (W/m^2) while the values are W/cm^2",
+      "status": "amber",
+      "action": "unit recorded as W/cm^2 in this file, with the printed header flagged."
+    },
+    {
+      "check": "Reynolds envelope, abstract vs Table 2",
+      "expected": "one number",
+      "residual": "abstract 3000-35 000, Table 2 2200-36 000. Same abstract-vs-table inconsistency as NISTIR 3959.",
+      "status": "amber"
+    }
+  ],
+  "notes": [
+    "Scope of this F0.2 pass for the siblings: geometry, experimental conditions, the published correlations with their standard deviations and uncertainties, and the phenomena that the A9 comparison needs. The per-run Table 3 of this report (printed pp. 19-44, PDF pp. 28-53) is NOT transcribed yet and is a declared [?] of F0.2.",
+    "The three specimens share the rig, the furnace, the helium supply, the instrumentation, the uncertainty method and the operator. The only thing that changes is the surface. That is precisely the structure criterion A9 demands, and it is why the three reports must be carried together."
+  ]
+}

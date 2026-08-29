@@ -1,0 +1,7073 @@
+{
+  "schema": "phyhx-case-1",
+  "case": "HX-3",
+  "name": "Compact heat exchanger of 12 parallel rectangular channels in pure nickel, radiantly heated, cooled by helium at 3.5-7.0 MPa (Olson / NIST, NASP)",
+  "source": {
+    "id": "NISTIR 3959",
+    "title": "Heat Transfer in a Compact Heat Exchanger Containing Rectangular Channels and Using Helium Gas",
+    "author": "Douglas A. Olson, NIST Boulder",
+    "year": 1991,
+    "month": "January",
+    "sponsor": "NASA Langley Research Center, contract L74000 (National Aerospace Plane)",
+    "ntis_id": "PB91-184804",
+    "ntrs_id": "19910018192",
+    "url": "https://ntrs.nasa.gov/citations/19910018192",
+    "pdf_url": "https://ntrs.nasa.gov/api/citations/19910018192/downloads/19910018192.pdf",
+    "local_pdf": "validation/sources/nistir3959.pdf",
+    "pdf_sha256": "8c85ce719ef19106758ad9780bfab6cb3614ab971ba46173d8bf44feb16d89ff",
+    "pdf_pages": 101,
+    "public_domain": true,
+    "siblings": [
+      "NISTIR 3941 (tubular)",
+      "NISTIR 3965 (18 deg pin-fin)"
+    ]
+  },
+  "conventions": {
+    "property_basis_for_Re": "bulk. Re = rho*V*D_h/mu with the transport properties evaluated at the LOCAL BULK fluid temperature T_f (McCarty 1972 helium functions).",
+    "property_basis_for_f": "bulk. f is obtained from the measured P_0 - P_1 with the local bulk density; the flow rate in the channel where the pressure taps sit is adjusted for the measured maldistribution (Appendix B) before f is formed.",
+    "property_basis_for_Nu_and_Pr": "bulk (T_f), same as Re",
+    "D_h_definition": "2*w_c*h_c/(w_c + h_c)",
+    "Nu_correction": "Nu_m = Nu*(T_w/T_f)^0.55  (Rohsenow & Hartnett temperature-ratio method). Equivalently the published correlation reads Nu = 0.0298*Re^0.7685*Pr^0.6*(T_w/T_f)^-0.55. The exponent is 0.55, NOT 0.5, and the sign flips with which side of the identity it is written on.",
+    "Nu_correction_verified": "Nu_m/Nu recomputed from the printed T_w and T_f of the reference run reproduces the printed Nu_m to better than 0.2 % with exponent 0.55; see transcription_qa.",
+    "reference_location_for_correlation": "y/W = -0.04 and 0.2 < x/L < 0.8. Outside that window wall conduction to the inlet and outlet manifolds makes h and Nu invalid, and the report says so.",
+    "units_as_published": "SI (K, kPa, kg/h, W, W/(m^2 K), cm, mm)",
+    "incompatible_with": "HX-2 (NASA MEMO 4-30-59E) uses FILM properties for Re and for the heat-transfer group but BULK density for the friction factor, and applies no temperature-ratio correction. The two conventions are mutually incompatible and both are correct in their own source; the comparator must carry the convention as case data, never as a global constant."
+  },
+  "geometry": {
+    "number_of_channels_printed": {
+      "value": 20,
+      "unit": "-",
+      "mark": "?",
+      "src": "Table 2, p. 22"
+    },
+    "number_of_channels_corrected": {
+      "value": 12,
+      "unit": "-",
+      "mark": "M",
+      "src": "abstract p.1 says 12; the printed A_f = 0.2129 cm^2 and A_w = 136.6 cm^2 both close on n = 12 and fail on n = 20"
+    },
+    "channel_height_h_c": {
+      "value": 0.559,
+      "unit": "mm",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "channel_width_w_c": {
+      "value": 3.175,
+      "unit": "mm",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "hydraulic_diameter_D_h": {
+      "value": 0.9503,
+      "unit": "mm",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "heated_length_L": {
+      "value": 15.24,
+      "unit": "cm",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "specimen_width_W": {
+      "value": 7.86,
+      "unit": "cm",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "heated_normal_area_A_n": {
+      "value": 119.2,
+      "unit": "cm2",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "wetted_wall_area_A_w": {
+      "value": 136.6,
+      "unit": "cm2",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "flow_normal_area_A_f": {
+      "value": 0.2129,
+      "unit": "cm2",
+      "mark": "V",
+      "src": "Table 2, p. 22"
+    },
+    "material": {
+      "value": "commercially pure nickel, base plate plus brazed cover plate",
+      "unit": "-",
+      "mark": "V",
+      "src": "abstract, p. 1"
+    },
+    "L_over_D_h": {
+      "value": 160,
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 11"
+    },
+    "four_f_L_over_D_h": {
+      "value": 3,
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 11"
+    },
+    "known_defect": {
+      "value": "partial blockage of the outer flow channels by braze fillets, visible in the radiograph of fig. 4",
+      "unit": "-",
+      "mark": "V",
+      "src": "p. 12 / fig. 4"
+    }
+  },
+  "experiments": [
+    {
+      "expt": {
+        "value": 1,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "date": {
+        "value": "7/23/90",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "inlet_pressure": {
+        "value": 3560,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "heater_voltage": {
+        "value": 0.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "normal_heat_flux": {
+        "value": 0.0,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "helium_flow_range": {
+        "value": [
+          2.8,
+          40.3
+        ],
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "Reynolds_range": {
+        "value": [
+          1800,
+          28000
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      }
+    },
+    {
+      "expt": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "date": {
+        "value": "8/06/90",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "inlet_pressure": {
+        "value": 7250,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "heater_voltage": {
+        "value": 0.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "normal_heat_flux": {
+        "value": 0.0,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "helium_flow_range": {
+        "value": [
+          2.4,
+          39.9
+        ],
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "Reynolds_range": {
+        "value": [
+          1500,
+          27500
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      }
+    },
+    {
+      "expt": {
+        "value": 3,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "date": {
+        "value": "8/06/90",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "inlet_pressure": {
+        "value": 3450,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "heater_voltage": {
+        "value": 26.1,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "normal_heat_flux": {
+        "value": 21.3,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "helium_flow_range": {
+        "value": [
+          4.1,
+          39.8
+        ],
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "Reynolds_range": {
+        "value": [
+          1500,
+          28000
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      }
+    },
+    {
+      "expt": {
+        "value": 4,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "date": {
+        "value": "7/20/90",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "inlet_pressure": {
+        "value": 3580,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "heater_voltage": {
+        "value": 50.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "normal_heat_flux": {
+        "value": 42.6,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "helium_flow_range": {
+        "value": [
+          10.2,
+          40.0
+        ],
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "Reynolds_range": {
+        "value": [
+          4000,
+          28000
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      }
+    },
+    {
+      "expt": {
+        "value": 5,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "date": {
+        "value": "8/08/90",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "inlet_pressure": {
+        "value": 3545,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "heater_voltage": {
+        "value": 75.4,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "normal_heat_flux": {
+        "value": 60.9,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "helium_flow_range": {
+        "value": [
+          13.3,
+          40.6
+        ],
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "Reynolds_range": {
+        "value": [
+          5000,
+          28000
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      }
+    },
+    {
+      "expt": {
+        "value": 6,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "date": {
+        "value": "8/10/90",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "inlet_pressure": {
+        "value": 6950,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "heater_voltage": {
+        "value": 25.3,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "normal_heat_flux": {
+        "value": 20.3,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "helium_flow_range": {
+        "value": [
+          3.8,
+          41.0
+        ],
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "Reynolds_range": {
+        "value": [
+          1400,
+          28000
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      }
+    },
+    {
+      "expt": {
+        "value": 7,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "date": {
+        "value": "8/09/90",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "inlet_pressure": {
+        "value": 6960,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "heater_voltage": {
+        "value": 50.8,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "normal_heat_flux": {
+        "value": 42.2,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "helium_flow_range": {
+        "value": [
+          9.3,
+          40.9
+        ],
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "Reynolds_range": {
+        "value": [
+          3500,
+          28000
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      }
+    },
+    {
+      "expt": {
+        "value": 8,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "date": {
+        "value": "8/13/90",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "inlet_pressure": {
+        "value": 7000,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "heater_voltage": {
+        "value": 76.3,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "normal_heat_flux": {
+        "value": 63.9,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "helium_flow_range": {
+        "value": [
+          13.8,
+          40.9
+        ],
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "Reynolds_range": {
+        "value": [
+          5100,
+          28000
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      }
+    },
+    {
+      "expt": {
+        "value": 9,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "date": {
+        "value": "8/14/90",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "inlet_pressure": {
+        "value": 7010,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "heater_voltage": {
+        "value": 94.3,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "normal_heat_flux": {
+        "value": 77.3,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "helium_flow_range": {
+        "value": [
+          17.9,
+          17.9
+        ],
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      },
+      "Reynolds_range": {
+        "value": [
+          6800,
+          12000
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 2, p. 22"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "R-001",
+      "experiment": {
+        "value": 1,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 23 (PDF p. 32)"
+      },
+      "date": {
+        "value": "23 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 23 (PDF p. 32)"
+      },
+      "time": {
+        "value": "09:51:03",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 23 (PDF p. 32)"
+      },
+      "T_A_inlet": {
+        "value": 292.73,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 23 (PDF p. 32)"
+      },
+      "T_B_outlet": {
+        "value": 292.79,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 23 (PDF p. 32)"
+      },
+      "m_dot": {
+        "value": 2.81,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 23 (PDF p. 32)"
+      },
+      "P_0": {
+        "value": 3581.4,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 23 (PDF p. 32)"
+      },
+      "P_0_minus_P_1": {
+        "value": 0.75,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 23 (PDF p. 32)"
+      },
+      "heater_voltage": {
+        "value": 0.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 23 (PDF p. 32)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00936,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 23 (PDF p. 32)"
+      },
+      "U_f_95": {
+        "value": 25.04,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 23 (PDF p. 32)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-002",
+      "experiment": {
+        "value": 1,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 24 (PDF p. 33)"
+      },
+      "date": {
+        "value": "23 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 24 (PDF p. 33)"
+      },
+      "time": {
+        "value": "09:55:51",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 24 (PDF p. 33)"
+      },
+      "T_A_inlet": {
+        "value": 293.26,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 24 (PDF p. 33)"
+      },
+      "T_B_outlet": {
+        "value": 292.88,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 24 (PDF p. 33)"
+      },
+      "m_dot": {
+        "value": 6.07,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 24 (PDF p. 33)"
+      },
+      "P_0": {
+        "value": 3576.2,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 24 (PDF p. 33)"
+      },
+      "P_0_minus_P_1": {
+        "value": 2.61,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 24 (PDF p. 33)"
+      },
+      "heater_voltage": {
+        "value": 0.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 24 (PDF p. 33)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00683,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 24 (PDF p. 33)"
+      },
+      "U_f_95": {
+        "value": 17.9,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 24 (PDF p. 33)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-003",
+      "experiment": {
+        "value": 1,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 25 (PDF p. 34)"
+      },
+      "date": {
+        "value": "23 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 25 (PDF p. 34)"
+      },
+      "time": {
+        "value": "10:00:46",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 25 (PDF p. 34)"
+      },
+      "T_A_inlet": {
+        "value": 293.6,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 25 (PDF p. 34)"
+      },
+      "T_B_outlet": {
+        "value": 293.47,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 25 (PDF p. 34)"
+      },
+      "m_dot": {
+        "value": 9.78,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 25 (PDF p. 34)"
+      },
+      "P_0": {
+        "value": 3572.1,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 25 (PDF p. 34)"
+      },
+      "P_0_minus_P_1": {
+        "value": 6.35,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 25 (PDF p. 34)"
+      },
+      "heater_voltage": {
+        "value": 0.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 25 (PDF p. 34)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00623,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 25 (PDF p. 34)"
+      },
+      "U_f_95": {
+        "value": 17.25,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 25 (PDF p. 34)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-004",
+      "experiment": {
+        "value": 1,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 26 (PDF p. 35)"
+      },
+      "date": {
+        "value": "23 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 26 (PDF p. 35)"
+      },
+      "time": {
+        "value": "10:05:29",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 26 (PDF p. 35)"
+      },
+      "T_A_inlet": {
+        "value": 292.73,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 26 (PDF p. 35)"
+      },
+      "T_B_outlet": {
+        "value": 292.94,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 26 (PDF p. 35)"
+      },
+      "m_dot": {
+        "value": 15.39,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 26 (PDF p. 35)"
+      },
+      "P_0": {
+        "value": 3566.6,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 26 (PDF p. 35)"
+      },
+      "P_0_minus_P_1": {
+        "value": 14.41,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 26 (PDF p. 35)"
+      },
+      "heater_voltage": {
+        "value": 0.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 26 (PDF p. 35)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00554,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 26 (PDF p. 35)"
+      },
+      "U_f_95": {
+        "value": 17.14,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 26 (PDF p. 35)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-005",
+      "experiment": {
+        "value": 1,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 27 (PDF p. 36)"
+      },
+      "date": {
+        "value": "23 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 27 (PDF p. 36)"
+      },
+      "time": {
+        "value": "10:09:54",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 27 (PDF p. 36)"
+      },
+      "T_A_inlet": {
+        "value": 292.06,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 27 (PDF p. 36)"
+      },
+      "T_B_outlet": {
+        "value": 292.21,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 27 (PDF p. 36)"
+      },
+      "m_dot": {
+        "value": 20.17,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 27 (PDF p. 36)"
+      },
+      "P_0": {
+        "value": 3561.1,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 27 (PDF p. 36)"
+      },
+      "P_0_minus_P_1": {
+        "value": 23.59,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 27 (PDF p. 36)"
+      },
+      "heater_voltage": {
+        "value": 0.01,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 27 (PDF p. 36)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00517,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 27 (PDF p. 36)"
+      },
+      "U_f_95": {
+        "value": 17.13,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 27 (PDF p. 36)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-006",
+      "experiment": {
+        "value": 1,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 28 (PDF p. 37)"
+      },
+      "date": {
+        "value": "23 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 28 (PDF p. 37)"
+      },
+      "time": {
+        "value": "10:14:27",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 28 (PDF p. 37)"
+      },
+      "T_A_inlet": {
+        "value": 291.81,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 28 (PDF p. 37)"
+      },
+      "T_B_outlet": {
+        "value": 291.92,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 28 (PDF p. 37)"
+      },
+      "m_dot": {
+        "value": 24.92,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 28 (PDF p. 37)"
+      },
+      "P_0": {
+        "value": 3554.3,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 28 (PDF p. 37)"
+      },
+      "P_0_minus_P_1": {
+        "value": 36.73,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 28 (PDF p. 37)"
+      },
+      "heater_voltage": {
+        "value": 0.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 28 (PDF p. 37)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00489,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 28 (PDF p. 37)"
+      },
+      "U_f_95": {
+        "value": 17.13,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 28 (PDF p. 37)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-007",
+      "experiment": {
+        "value": 1,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 29 (PDF p. 38)"
+      },
+      "date": {
+        "value": "23 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 29 (PDF p. 38)"
+      },
+      "time": {
+        "value": "10:18:44",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 29 (PDF p. 38)"
+      },
+      "T_A_inlet": {
+        "value": 291.64,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 29 (PDF p. 38)"
+      },
+      "T_B_outlet": {
+        "value": 291.75,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 29 (PDF p. 38)"
+      },
+      "m_dot": {
+        "value": 30.62,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 29 (PDF p. 38)"
+      },
+      "P_0": {
+        "value": 3544.0,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 29 (PDF p. 38)"
+      },
+      "P_0_minus_P_1": {
+        "value": 51.14,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 29 (PDF p. 38)"
+      },
+      "heater_voltage": {
+        "value": 0.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 29 (PDF p. 38)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00466,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 29 (PDF p. 38)"
+      },
+      "U_f_95": {
+        "value": 17.13,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 29 (PDF p. 38)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-008",
+      "experiment": {
+        "value": 1,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 30 (PDF p. 39)"
+      },
+      "date": {
+        "value": "23 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 30 (PDF p. 39)"
+      },
+      "time": {
+        "value": "10:23:06",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 30 (PDF p. 39)"
+      },
+      "T_A_inlet": {
+        "value": 291.46,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 30 (PDF p. 39)"
+      },
+      "T_B_outlet": {
+        "value": 291.61,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 30 (PDF p. 39)"
+      },
+      "m_dot": {
+        "value": 40.31,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 30 (PDF p. 39)"
+      },
+      "P_0": {
+        "value": 3524.9,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 30 (PDF p. 39)"
+      },
+      "P_0_minus_P_1": {
+        "value": 86.53,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 30 (PDF p. 39)"
+      },
+      "heater_voltage": {
+        "value": 0.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 30 (PDF p. 39)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00442,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 30 (PDF p. 39)"
+      },
+      "U_f_95": {
+        "value": 17.13,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 30 (PDF p. 39)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-009",
+      "experiment": {
+        "value": 1,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 31 (PDF p. 40)"
+      },
+      "date": {
+        "value": "23 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 31 (PDF p. 40)"
+      },
+      "time": {
+        "value": "10:26:33",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 31 (PDF p. 40)"
+      },
+      "T_A_inlet": {
+        "value": 291.56,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 31 (PDF p. 40)"
+      },
+      "T_B_outlet": {
+        "value": 291.6,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 31 (PDF p. 40)"
+      },
+      "m_dot": {
+        "value": null,
+        "unit": "kg/hr",
+        "mark": "?",
+        "src": "Table 3, p. 31 (PDF p. 40)"
+      },
+      "P_0": {
+        "value": 3586.9,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 31 (PDF p. 40)"
+      },
+      "P_0_minus_P_1": {
+        "value": 16.84,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 31 (PDF p. 40)"
+      },
+      "heater_voltage": {
+        "value": 0.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 31 (PDF p. 40)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00547,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 31 (PDF p. 40)"
+      },
+      "U_f_95": {
+        "value": 17.14,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 31 (PDF p. 40)"
+      },
+      "Q_t": null,
+      "scan_legibility": [
+        "m illegible in scan (reads 16.?7); the f-correlation identity gives m ~ 16.2 kg/h"
+      ]
+    },
+    {
+      "id": "R-010",
+      "experiment": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 32 (PDF p. 41)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 32 (PDF p. 41)"
+      },
+      "time": {
+        "value": "09:02:08",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 32 (PDF p. 41)"
+      },
+      "T_A_inlet": {
+        "value": 296.73,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 32 (PDF p. 41)"
+      },
+      "T_B_outlet": {
+        "value": 296.07,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 32 (PDF p. 41)"
+      },
+      "m_dot": {
+        "value": 2.37,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 32 (PDF p. 41)"
+      },
+      "P_0": {
+        "value": 7219.3,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 32 (PDF p. 41)"
+      },
+      "P_0_minus_P_1": {
+        "value": 0.33,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 32 (PDF p. 41)"
+      },
+      "heater_voltage": {
+        "value": -0.02,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 32 (PDF p. 41)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.01132,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 32 (PDF p. 41)"
+      },
+      "U_f_95": {
+        "value": 44.97,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 32 (PDF p. 41)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-011",
+      "experiment": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 33 (PDF p. 42)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 33 (PDF p. 42)"
+      },
+      "time": {
+        "value": "09:06:38",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 33 (PDF p. 42)"
+      },
+      "T_A_inlet": {
+        "value": 296.28,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 33 (PDF p. 42)"
+      },
+      "T_B_outlet": {
+        "value": 297.22,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 33 (PDF p. 42)"
+      },
+      "m_dot": {
+        "value": 5.27,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 33 (PDF p. 42)"
+      },
+      "P_0": {
+        "value": 7210.7,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 33 (PDF p. 42)"
+      },
+      "P_0_minus_P_1": {
+        "value": 1.02,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 33 (PDF p. 42)"
+      },
+      "heater_voltage": {
+        "value": -0.02,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 33 (PDF p. 42)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00697,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 33 (PDF p. 42)"
+      },
+      "U_f_95": {
+        "value": 21.73,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 33 (PDF p. 42)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-012",
+      "experiment": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 34 (PDF p. 43)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 34 (PDF p. 43)"
+      },
+      "time": {
+        "value": "09:11:11",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 34 (PDF p. 43)"
+      },
+      "T_A_inlet": {
+        "value": 299.61,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 34 (PDF p. 43)"
+      },
+      "T_B_outlet": {
+        "value": 299.05,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 34 (PDF p. 43)"
+      },
+      "m_dot": {
+        "value": 10.23,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 34 (PDF p. 43)"
+      },
+      "P_0": {
+        "value": 7212.6,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 34 (PDF p. 43)"
+      },
+      "P_0_minus_P_1": {
+        "value": 3.51,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 34 (PDF p. 43)"
+      },
+      "heater_voltage": {
+        "value": -0.01,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 34 (PDF p. 43)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00613,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 34 (PDF p. 43)"
+      },
+      "U_f_95": {
+        "value": 17.56,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 34 (PDF p. 43)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-013",
+      "experiment": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 35 (PDF p. 44)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 35 (PDF p. 44)"
+      },
+      "time": {
+        "value": "09:16:04",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 35 (PDF p. 44)"
+      },
+      "T_A_inlet": {
+        "value": 298.75,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 35 (PDF p. 44)"
+      },
+      "T_B_outlet": {
+        "value": 298.83,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 35 (PDF p. 44)"
+      },
+      "m_dot": {
+        "value": 14.54,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 35 (PDF p. 44)"
+      },
+      "P_0": {
+        "value": 7226.6,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 35 (PDF p. 44)"
+      },
+      "P_0_minus_P_1": {
+        "value": 6.57,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 35 (PDF p. 44)"
+      },
+      "heater_voltage": {
+        "value": 0.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 35 (PDF p. 44)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00557,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 35 (PDF p. 44)"
+      },
+      "U_f_95": {
+        "value": 17.26,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 35 (PDF p. 44)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-014",
+      "experiment": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 36 (PDF p. 45)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 36 (PDF p. 45)"
+      },
+      "time": {
+        "value": "09:20:41",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 36 (PDF p. 45)"
+      },
+      "T_A_inlet": {
+        "value": 297.61,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 36 (PDF p. 45)"
+      },
+      "T_B_outlet": {
+        "value": 297.76,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 36 (PDF p. 45)"
+      },
+      "m_dot": {
+        "value": 20.12,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 36 (PDF p. 45)"
+      },
+      "P_0": {
+        "value": 7244.1,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 36 (PDF p. 45)"
+      },
+      "P_0_minus_P_1": {
+        "value": 11.74,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 36 (PDF p. 45)"
+      },
+      "heater_voltage": {
+        "value": -0.02,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 36 (PDF p. 45)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00511,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 36 (PDF p. 45)"
+      },
+      "U_f_95": {
+        "value": 17.16,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 36 (PDF p. 45)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-015",
+      "experiment": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 37 (PDF p. 46)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 37 (PDF p. 46)"
+      },
+      "time": {
+        "value": "09:24:57",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 37 (PDF p. 46)"
+      },
+      "T_A_inlet": {
+        "value": 297.14,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 37 (PDF p. 46)"
+      },
+      "T_B_outlet": {
+        "value": 297.26,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 37 (PDF p. 46)"
+      },
+      "m_dot": {
+        "value": 25.6,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 37 (PDF p. 46)"
+      },
+      "P_0": {
+        "value": 7253.4,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 37 (PDF p. 46)"
+      },
+      "P_0_minus_P_1": {
+        "value": 18.03,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 37 (PDF p. 46)"
+      },
+      "heater_voltage": {
+        "value": -0.01,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 37 (PDF p. 46)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00476,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 37 (PDF p. 46)"
+      },
+      "U_f_95": {
+        "value": 17.14,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 37 (PDF p. 46)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-016",
+      "experiment": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 38 (PDF p. 47)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 38 (PDF p. 47)"
+      },
+      "time": {
+        "value": "09:29:52",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 38 (PDF p. 47)"
+      },
+      "T_A_inlet": {
+        "value": 296.23,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 38 (PDF p. 47)"
+      },
+      "T_B_outlet": {
+        "value": 296.38,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 38 (PDF p. 47)"
+      },
+      "m_dot": {
+        "value": 29.87,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 38 (PDF p. 47)"
+      },
+      "P_0": {
+        "value": 7262.5,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 38 (PDF p. 47)"
+      },
+      "P_0_minus_P_1": {
+        "value": 26.85,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 38 (PDF p. 47)"
+      },
+      "heater_voltage": {
+        "value": -0.01,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 38 (PDF p. 47)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00479,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 38 (PDF p. 47)"
+      },
+      "U_f_95": {
+        "value": 17.13,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 38 (PDF p. 47)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-017",
+      "experiment": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 39 (PDF p. 48)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 39 (PDF p. 48)"
+      },
+      "time": {
+        "value": "09:34:35",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 39 (PDF p. 48)"
+      },
+      "T_A_inlet": {
+        "value": 295.13,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 39 (PDF p. 48)"
+      },
+      "T_B_outlet": {
+        "value": 295.35,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 39 (PDF p. 48)"
+      },
+      "m_dot": {
+        "value": 39.85,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 39 (PDF p. 48)"
+      },
+      "P_0": {
+        "value": 7268.2,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 39 (PDF p. 48)"
+      },
+      "P_0_minus_P_1": {
+        "value": 40.65,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 39 (PDF p. 48)"
+      },
+      "heater_voltage": {
+        "value": -0.01,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 39 (PDF p. 48)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00434,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 39 (PDF p. 48)"
+      },
+      "U_f_95": {
+        "value": 17.13,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 39 (PDF p. 48)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-018",
+      "experiment": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 40 (PDF p. 49)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 40 (PDF p. 49)"
+      },
+      "time": {
+        "value": "09:39:03",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 40 (PDF p. 49)"
+      },
+      "T_A_inlet": {
+        "value": 294.68,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 40 (PDF p. 49)"
+      },
+      "T_B_outlet": {
+        "value": 294.81,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 40 (PDF p. 49)"
+      },
+      "m_dot": {
+        "value": 16.59,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 40 (PDF p. 49)"
+      },
+      "P_0": {
+        "value": 7326.4,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 40 (PDF p. 49)"
+      },
+      "P_0_minus_P_1": {
+        "value": 8.1,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 40 (PDF p. 49)"
+      },
+      "heater_voltage": {
+        "value": -0.01,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 40 (PDF p. 49)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00537,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 40 (PDF p. 49)"
+      },
+      "U_f_95": {
+        "value": 17.2,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 40 (PDF p. 49)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-019",
+      "experiment": {
+        "value": 2,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 41 (PDF p. 50)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 41 (PDF p. 50)"
+      },
+      "time": {
+        "value": "09:42:20",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 41 (PDF p. 50)"
+      },
+      "T_A_inlet": {
+        "value": 294.62,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 41 (PDF p. 50)"
+      },
+      "T_B_outlet": {
+        "value": 294.74,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 41 (PDF p. 50)"
+      },
+      "m_dot": {
+        "value": 7.78,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 41 (PDF p. 50)"
+      },
+      "P_0": {
+        "value": 7343.6,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 41 (PDF p. 50)"
+      },
+      "P_0_minus_P_1": {
+        "value": 2.03,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 41 (PDF p. 50)"
+      },
+      "heater_voltage": {
+        "value": -0.01,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 41 (PDF p. 50)"
+      },
+      "mode": "isothermal_pressure_drop",
+      "f": {
+        "value": 0.00641,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 41 (PDF p. 50)"
+      },
+      "U_f_95": {
+        "value": 18.4,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 41 (PDF p. 50)"
+      },
+      "Q_t": null
+    },
+    {
+      "id": "R-020",
+      "experiment": {
+        "value": 3,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 42 (PDF p. 51)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 42 (PDF p. 51)"
+      },
+      "time": {
+        "value": "15:01:28",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 42 (PDF p. 51)"
+      },
+      "T_A_inlet": {
+        "value": 299.7,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 42 (PDF p. 51)"
+      },
+      "T_B_outlet": {
+        "value": 699.35,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 42 (PDF p. 51)"
+      },
+      "m_dot": {
+        "value": 4.06,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 42 (PDF p. 51)"
+      },
+      "P_0": {
+        "value": 3443.6,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 42 (PDF p. 51)"
+      },
+      "P_0_minus_P_1": {
+        "value": 3.92,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 42 (PDF p. 51)"
+      },
+      "heater_voltage": {
+        "value": 26.13,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 42 (PDF p. 51)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 2342.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 42 (PDF p. 51)"
+      },
+      "U_Qt_95": {
+        "value": 1.04,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 42 (PDF p. 51)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 4.06,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-021",
+      "experiment": {
+        "value": 3,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 43 (PDF p. 52)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 43 (PDF p. 52)"
+      },
+      "time": {
+        "value": "15:10:52",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 43 (PDF p. 52)"
+      },
+      "T_A_inlet": {
+        "value": 298.61,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 43 (PDF p. 52)"
+      },
+      "T_B_outlet": {
+        "value": 513.76,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 43 (PDF p. 52)"
+      },
+      "m_dot": {
+        "value": 8.41,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 43 (PDF p. 52)"
+      },
+      "P_0": {
+        "value": 3437.8,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 43 (PDF p. 52)"
+      },
+      "P_0_minus_P_1": {
+        "value": 8.59,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 43 (PDF p. 52)"
+      },
+      "heater_voltage": {
+        "value": 26.13,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 43 (PDF p. 52)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 2608.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 43 (PDF p. 52)"
+      },
+      "U_Qt_95": {
+        "value": 1.07,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 43 (PDF p. 52)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 8.41,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-022",
+      "experiment": {
+        "value": 3,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 44 (PDF p. 53)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 44 (PDF p. 53)"
+      },
+      "time": {
+        "value": "15:17:37",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 44 (PDF p. 53)"
+      },
+      "T_A_inlet": {
+        "value": 297.87,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 44 (PDF p. 53)"
+      },
+      "T_B_outlet": {
+        "value": 419.79,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 44 (PDF p. 53)"
+      },
+      "m_dot": {
+        "value": 14.94,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 44 (PDF p. 53)"
+      },
+      "P_0": {
+        "value": 3441.3,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 44 (PDF p. 53)"
+      },
+      "P_0_minus_P_1": {
+        "value": 20.86,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 44 (PDF p. 53)"
+      },
+      "heater_voltage": {
+        "value": 26.14,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 44 (PDF p. 53)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 2625.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 44 (PDF p. 53)"
+      },
+      "U_Qt_95": {
+        "value": 1.17,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 44 (PDF p. 53)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 14.94,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-023",
+      "experiment": {
+        "value": 3,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 45 (PDF p. 54)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 45 (PDF p. 54)"
+      },
+      "time": {
+        "value": "15:22:37",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 45 (PDF p. 54)"
+      },
+      "T_A_inlet": {
+        "value": 297.8,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 45 (PDF p. 54)"
+      },
+      "T_B_outlet": {
+        "value": 387.89,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 45 (PDF p. 54)"
+      },
+      "m_dot": {
+        "value": 20.0,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 45 (PDF p. 54)"
+      },
+      "P_0": {
+        "value": 3447.3,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 45 (PDF p. 54)"
+      },
+      "P_0_minus_P_1": {
+        "value": 33.13,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 45 (PDF p. 54)"
+      },
+      "heater_voltage": {
+        "value": 26.15,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 45 (PDF p. 54)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 2597.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 45 (PDF p. 54)"
+      },
+      "U_Qt_95": {
+        "value": 1.29,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 45 (PDF p. 54)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 20.0,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-024",
+      "experiment": {
+        "value": 3,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 46 (PDF p. 55)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 46 (PDF p. 55)"
+      },
+      "time": {
+        "value": "15:27:56",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 46 (PDF p. 55)"
+      },
+      "T_A_inlet": {
+        "value": 297.58,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 46 (PDF p. 55)"
+      },
+      "T_B_outlet": {
+        "value": 358.53,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 46 (PDF p. 55)"
+      },
+      "m_dot": {
+        "value": 29.39,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 46 (PDF p. 55)"
+      },
+      "P_0": {
+        "value": 3449.5,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 46 (PDF p. 55)"
+      },
+      "P_0_minus_P_1": {
+        "value": 62.41,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 46 (PDF p. 55)"
+      },
+      "heater_voltage": {
+        "value": 26.17,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 46 (PDF p. 55)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 2580.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 46 (PDF p. 55)"
+      },
+      "U_Qt_95": {
+        "value": 1.55,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 46 (PDF p. 55)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 29.39,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-025",
+      "experiment": {
+        "value": 3,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 47 (PDF p. 56)"
+      },
+      "date": {
+        "value": "6 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 47 (PDF p. 56)"
+      },
+      "time": {
+        "value": "15:32:39",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 47 (PDF p. 56)"
+      },
+      "T_A_inlet": {
+        "value": 297.08,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 47 (PDF p. 56)"
+      },
+      "T_B_outlet": {
+        "value": 341.84,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 47 (PDF p. 56)"
+      },
+      "m_dot": {
+        "value": 39.79,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 47 (PDF p. 56)"
+      },
+      "P_0": {
+        "value": 3447.6,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 47 (PDF p. 56)"
+      },
+      "P_0_minus_P_1": {
+        "value": 105.75,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 47 (PDF p. 56)"
+      },
+      "heater_voltage": {
+        "value": 26.17,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 47 (PDF p. 56)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 2564.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 47 (PDF p. 56)"
+      },
+      "U_Qt_95": {
+        "value": 1.88,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 47 (PDF p. 56)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 39.79,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-026",
+      "experiment": {
+        "value": 4,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 48 (PDF p. 57)"
+      },
+      "date": {
+        "value": "20 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 48 (PDF p. 57)"
+      },
+      "time": {
+        "value": "15:06:08",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 48 (PDF p. 57)"
+      },
+      "T_A_inlet": {
+        "value": 295.67,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 48 (PDF p. 57)"
+      },
+      "T_B_outlet": {
+        "value": 634.88,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 48 (PDF p. 57)"
+      },
+      "m_dot": {
+        "value": 10.16,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 48 (PDF p. 57)"
+      },
+      "P_0": {
+        "value": 3595.6,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 48 (PDF p. 57)"
+      },
+      "P_0_minus_P_1": {
+        "value": 14.28,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 48 (PDF p. 57)"
+      },
+      "heater_voltage": {
+        "value": 49.93,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 48 (PDF p. 57)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 4970.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 48 (PDF p. 57)"
+      },
+      "U_Qt_95": {
+        "value": 1.04,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 48 (PDF p. 57)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 10.16,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-027",
+      "experiment": {
+        "value": 4,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 49 (PDF p. 58)"
+      },
+      "date": {
+        "value": "20 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 49 (PDF p. 58)"
+      },
+      "time": {
+        "value": "15:11:13",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 49 (PDF p. 58)"
+      },
+      "T_A_inlet": {
+        "value": 295.25,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 49 (PDF p. 58)"
+      },
+      "T_B_outlet": {
+        "value": 533.98,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 49 (PDF p. 58)"
+      },
+      "m_dot": {
+        "value": 14.9,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 49 (PDF p. 58)"
+      },
+      "P_0": {
+        "value": 3591.4,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 49 (PDF p. 58)"
+      },
+      "P_0_minus_P_1": {
+        "value": 24.67,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 49 (PDF p. 58)"
+      },
+      "heater_voltage": {
+        "value": 49.94,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 49 (PDF p. 58)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 5128.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 49 (PDF p. 58)"
+      },
+      "U_Qt_95": {
+        "value": 1.06,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 49 (PDF p. 58)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 14.9,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-028",
+      "experiment": {
+        "value": 4,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 50 (PDF p. 59)"
+      },
+      "date": {
+        "value": "20 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 50 (PDF p. 59)"
+      },
+      "time": {
+        "value": "15:16:44",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 50 (PDF p. 59)"
+      },
+      "T_A_inlet": {
+        "value": 294.88,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 50 (PDF p. 59)"
+      },
+      "T_B_outlet": {
+        "value": 470.79,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 50 (PDF p. 59)"
+      },
+      "m_dot": {
+        "value": 20.34,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 50 (PDF p. 59)"
+      },
+      "P_0": {
+        "value": 3585.6,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 50 (PDF p. 59)"
+      },
+      "P_0_minus_P_1": {
+        "value": 38.35,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 50 (PDF p. 59)"
+      },
+      "heater_voltage": {
+        "value": 49.96,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 50 (PDF p. 59)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 5158.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 50 (PDF p. 59)"
+      },
+      "U_Qt_95": {
+        "value": 1.1,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 50 (PDF p. 59)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 20.34,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-029",
+      "experiment": {
+        "value": 4,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 51 (PDF p. 60)"
+      },
+      "date": {
+        "value": "20 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 51 (PDF p. 60)"
+      },
+      "time": {
+        "value": "15:21:44",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 51 (PDF p. 60)"
+      },
+      "T_A_inlet": {
+        "value": 294.49,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 51 (PDF p. 60)"
+      },
+      "T_B_outlet": {
+        "value": 412.5,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 51 (PDF p. 60)"
+      },
+      "m_dot": {
+        "value": 30.3,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 51 (PDF p. 60)"
+      },
+      "P_0": {
+        "value": 3567.6,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 51 (PDF p. 60)"
+      },
+      "P_0_minus_P_1": {
+        "value": 78.65,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 51 (PDF p. 60)"
+      },
+      "heater_voltage": {
+        "value": 49.98,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 51 (PDF p. 60)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 5152.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 51 (PDF p. 60)"
+      },
+      "U_Qt_95": {
+        "value": 1.18,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 51 (PDF p. 60)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 30.3,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-030",
+      "experiment": {
+        "value": 4,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 52 (PDF p. 61)"
+      },
+      "date": {
+        "value": "20 July 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 52 (PDF p. 61)"
+      },
+      "time": {
+        "value": "15:26:56",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 52 (PDF p. 61)"
+      },
+      "T_A_inlet": {
+        "value": 294.23,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 52 (PDF p. 61)"
+      },
+      "T_B_outlet": {
+        "value": 382.7,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 52 (PDF p. 61)"
+      },
+      "m_dot": {
+        "value": 40.04,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 52 (PDF p. 61)"
+      },
+      "P_0": {
+        "value": 3538.7,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 52 (PDF p. 61)"
+      },
+      "P_0_minus_P_1": {
+        "value": 111.52,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 52 (PDF p. 61)"
+      },
+      "heater_voltage": {
+        "value": 49.98,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 52 (PDF p. 61)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 5103.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 52 (PDF p. 61)"
+      },
+      "U_Qt_95": {
+        "value": 1.31,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 52 (PDF p. 61)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 40.04,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-031",
+      "experiment": {
+        "value": 5,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 53 (PDF p. 62)"
+      },
+      "date": {
+        "value": "8 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 53 (PDF p. 62)"
+      },
+      "time": {
+        "value": "15:05:29",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 53 (PDF p. 62)"
+      },
+      "T_A_inlet": {
+        "value": 300.34,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 53 (PDF p. 62)"
+      },
+      "T_B_outlet": {
+        "value": 672.82,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 53 (PDF p. 62)"
+      },
+      "m_dot": {
+        "value": 13.33,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 53 (PDF p. 62)"
+      },
+      "P_0": {
+        "value": 3525.0,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 53 (PDF p. 62)"
+      },
+      "P_0_minus_P_1": {
+        "value": 26.79,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 53 (PDF p. 62)"
+      },
+      "heater_voltage": {
+        "value": 75.33,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 53 (PDF p. 62)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 7160.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 53 (PDF p. 62)"
+      },
+      "U_Qt_95": {
+        "value": 1.04,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 53 (PDF p. 62)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 13.33,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-032",
+      "experiment": {
+        "value": 5,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 54 (PDF p. 63)"
+      },
+      "date": {
+        "value": "8 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 54 (PDF p. 63)"
+      },
+      "time": {
+        "value": "15:13:22",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 54 (PDF p. 63)"
+      },
+      "T_A_inlet": {
+        "value": 300.08,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 54 (PDF p. 63)"
+      },
+      "T_B_outlet": {
+        "value": 592.34,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 54 (PDF p. 63)"
+      },
+      "m_dot": {
+        "value": 17.31,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 54 (PDF p. 63)"
+      },
+      "P_0": {
+        "value": 3535.4,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 54 (PDF p. 63)"
+      },
+      "P_0_minus_P_1": {
+        "value": 38.03,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 54 (PDF p. 63)"
+      },
+      "heater_voltage": {
+        "value": 75.43,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 54 (PDF p. 63)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 7291.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 54 (PDF p. 63)"
+      },
+      "U_Qt_95": {
+        "value": 1.05,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 54 (PDF p. 63)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 17.31,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-033",
+      "experiment": {
+        "value": 5,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 55 (PDF p. 64)"
+      },
+      "date": {
+        "value": "8 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 55 (PDF p. 64)"
+      },
+      "time": {
+        "value": "15:20:16",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 55 (PDF p. 64)"
+      },
+      "T_A_inlet": {
+        "value": 299.87,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 55 (PDF p. 64)"
+      },
+      "T_B_outlet": {
+        "value": 513.32,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 55 (PDF p. 64)"
+      },
+      "m_dot": {
+        "value": 23.81,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 55 (PDF p. 64)"
+      },
+      "P_0": {
+        "value": 3547.9,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 55 (PDF p. 64)"
+      },
+      "P_0_minus_P_1": {
+        "value": 59.13,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 55 (PDF p. 64)"
+      },
+      "heater_voltage": {
+        "value": 75.48,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 55 (PDF p. 64)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 7326.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 55 (PDF p. 64)"
+      },
+      "U_Qt_95": {
+        "value": 1.07,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 55 (PDF p. 64)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 23.81,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-034",
+      "experiment": {
+        "value": 5,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 56 (PDF p. 65)"
+      },
+      "date": {
+        "value": "8 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 56 (PDF p. 65)"
+      },
+      "time": {
+        "value": "15:26:11",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 56 (PDF p. 65)"
+      },
+      "T_A_inlet": {
+        "value": 299.66,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 56 (PDF p. 65)"
+      },
+      "T_B_outlet": {
+        "value": 443.95,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 56 (PDF p. 65)"
+      },
+      "m_dot": {
+        "value": 31.08,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 56 (PDF p. 65)"
+      },
+      "P_0": {
+        "value": 3554.0,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 56 (PDF p. 65)"
+      },
+      "P_0_minus_P_1": {
+        "value": 87.01,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 56 (PDF p. 65)"
+      },
+      "heater_voltage": {
+        "value": 75.49,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 56 (PDF p. 65)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 7358.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 56 (PDF p. 65)"
+      },
+      "U_Qt_95": {
+        "value": 1.11,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 56 (PDF p. 65)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 31.08,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-035",
+      "experiment": {
+        "value": 5,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 57 (PDF p. 66)"
+      },
+      "date": {
+        "value": "8 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 57 (PDF p. 66)"
+      },
+      "time": {
+        "value": "15:32:06",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 57 (PDF p. 66)"
+      },
+      "T_A_inlet": {
+        "value": 299.19,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 57 (PDF p. 66)"
+      },
+      "T_B_outlet": {
+        "value": 424.49,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 57 (PDF p. 66)"
+      },
+      "m_dot": {
+        "value": 40.64,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 57 (PDF p. 66)"
+      },
+      "P_0": {
+        "value": 3361.3,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 57 (PDF p. 66)"
+      },
+      "P_0_minus_P_1": {
+        "value": 131.64,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 57 (PDF p. 66)"
+      },
+      "heater_voltage": {
+        "value": 75.55,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 57 (PDF p. 66)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 7335.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 57 (PDF p. 66)"
+      },
+      "U_Qt_95": {
+        "value": 1.17,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 57 (PDF p. 66)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 40.64,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-036",
+      "experiment": {
+        "value": 6,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 58 (PDF p. 67)"
+      },
+      "date": {
+        "value": "10 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 58 (PDF p. 67)"
+      },
+      "time": {
+        "value": "14:06:43",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 58 (PDF p. 67)"
+      },
+      "T_A_inlet": {
+        "value": 300.87,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 58 (PDF p. 67)"
+      },
+      "T_B_outlet": {
+        "value": 709.8,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 58 (PDF p. 67)"
+      },
+      "m_dot": {
+        "value": 3.78,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 58 (PDF p. 67)"
+      },
+      "P_0": {
+        "value": 6942.2,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 58 (PDF p. 67)"
+      },
+      "P_0_minus_P_1": {
+        "value": 1.88,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 58 (PDF p. 67)"
+      },
+      "heater_voltage": {
+        "value": 25.26,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 58 (PDF p. 67)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 2226.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 58 (PDF p. 67)"
+      },
+      "U_Qt_95": {
+        "value": 1.03,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 58 (PDF p. 67)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 3.78,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-037",
+      "experiment": {
+        "value": 6,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 59 (PDF p. 68)"
+      },
+      "date": {
+        "value": "10 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 59 (PDF p. 68)"
+      },
+      "time": {
+        "value": "14:16:47",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 59 (PDF p. 68)"
+      },
+      "T_A_inlet": {
+        "value": 299.11,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 59 (PDF p. 68)"
+      },
+      "T_B_outlet": {
+        "value": 537.41,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 59 (PDF p. 68)"
+      },
+      "m_dot": {
+        "value": 7.08,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 59 (PDF p. 68)"
+      },
+      "P_0": {
+        "value": 6944.5,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 59 (PDF p. 68)"
+      },
+      "P_0_minus_P_1": {
+        "value": 3.43,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 59 (PDF p. 68)"
+      },
+      "heater_voltage": {
+        "value": 25.26,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 59 (PDF p. 68)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 2433.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 59 (PDF p. 68)"
+      },
+      "U_Qt_95": {
+        "value": 1.06,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 59 (PDF p. 68)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 7.08,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-038",
+      "experiment": {
+        "value": 6,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 60 (PDF p. 69)"
+      },
+      "date": {
+        "value": "10 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 60 (PDF p. 69)"
+      },
+      "time": {
+        "value": "14:25:15",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 60 (PDF p. 69)"
+      },
+      "T_A_inlet": {
+        "value": 298.22,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 60 (PDF p. 69)"
+      },
+      "T_B_outlet": {
+        "value": 425.81,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 60 (PDF p. 69)"
+      },
+      "m_dot": {
+        "value": 13.61,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 60 (PDF p. 69)"
+      },
+      "P_0": {
+        "value": 6950.0,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 60 (PDF p. 69)"
+      },
+      "P_0_minus_P_1": {
+        "value": 9.28,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 60 (PDF p. 69)"
+      },
+      "heater_voltage": {
+        "value": 25.27,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 60 (PDF p. 69)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 2503.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 60 (PDF p. 69)"
+      },
+      "U_Qt_95": {
+        "value": 1.16,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 60 (PDF p. 69)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 13.61,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-039",
+      "experiment": {
+        "value": 6,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 61 (PDF p. 70)"
+      },
+      "date": {
+        "value": "10 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 61 (PDF p. 70)"
+      },
+      "time": {
+        "value": "14:31:2?",
+        "unit": "-",
+        "mark": "?",
+        "src": "Table 3, p. 61 (PDF p. 70)"
+      },
+      "T_A_inlet": {
+        "value": 298.65,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 61 (PDF p. 70)"
+      },
+      "T_B_outlet": {
+        "value": 382.31,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 61 (PDF p. 70)"
+      },
+      "m_dot": {
+        "value": 19.9,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 61 (PDF p. 70)"
+      },
+      "P_0": {
+        "value": 6955.2,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 61 (PDF p. 70)"
+      },
+      "P_0_minus_P_1": {
+        "value": 16.79,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 61 (PDF p. 70)"
+      },
+      "heater_voltage": {
+        "value": 25.27,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 61 (PDF p. 70)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 2492.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 61 (PDF p. 70)"
+      },
+      "U_Qt_95": {
+        "value": 1.3,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 61 (PDF p. 70)"
+      },
+      "f": null,
+      "scan_legibility": [
+        "TB, P0 and P0-P1 partly smudged; m confirmed as 19.90 by Table 5"
+      ],
+      "m_dot_cross_check": {
+        "value": 19.9,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-040",
+      "experiment": {
+        "value": 6,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 62 (PDF p. 71)"
+      },
+      "date": {
+        "value": "10 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 62 (PDF p. 71)"
+      },
+      "time": {
+        "value": "14:36:47",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 62 (PDF p. 71)"
+      },
+      "T_A_inlet": {
+        "value": 298.61,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 62 (PDF p. 71)"
+      },
+      "T_B_outlet": {
+        "value": 358.8,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 62 (PDF p. 71)"
+      },
+      "m_dot": {
+        "value": 28.62,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 62 (PDF p. 71)"
+      },
+      "P_0": {
+        "value": 6961.6,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 62 (PDF p. 71)"
+      },
+      "P_0_minus_P_1": {
+        "value": 35.17,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 62 (PDF p. 71)"
+      },
+      "heater_voltage": {
+        "value": 25.28,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 62 (PDF p. 71)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 2482.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 62 (PDF p. 71)"
+      },
+      "U_Qt_95": {
+        "value": 1.54,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 62 (PDF p. 71)"
+      },
+      "f": null,
+      "scan_legibility": [
+        "P0-P1 first digit ambiguous (35.17 read; 39.17 not excluded)"
+      ],
+      "m_dot_cross_check": {
+        "value": 28.62,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-041",
+      "experiment": {
+        "value": 6,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 63 (PDF p. 72)"
+      },
+      "date": {
+        "value": "10 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 63 (PDF p. 72)"
+      },
+      "time": {
+        "value": "14:41:44",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 63 (PDF p. 72)"
+      },
+      "T_A_inlet": {
+        "value": 298.5,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 63 (PDF p. 72)"
+      },
+      "T_B_outlet": {
+        "value": 340.38,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 63 (PDF p. 72)"
+      },
+      "m_dot": {
+        "value": 40.98,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 63 (PDF p. 72)"
+      },
+      "P_0": {
+        "value": 6966.2,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 63 (PDF p. 72)"
+      },
+      "P_0_minus_P_1": {
+        "value": 55.92,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 63 (PDF p. 72)"
+      },
+      "heater_voltage": {
+        "value": 25.31,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 63 (PDF p. 72)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 2447.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 63 (PDF p. 72)"
+      },
+      "U_Qt_95": {
+        "value": 1.98,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 63 (PDF p. 72)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 40.98,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-042",
+      "experiment": {
+        "value": 7,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 64 (PDF p. 73)"
+      },
+      "date": {
+        "value": "9 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 64 (PDF p. 73)"
+      },
+      "time": {
+        "value": "14:34:42",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 64 (PDF p. 73)"
+      },
+      "T_A_inlet": {
+        "value": 297.11,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 64 (PDF p. 73)"
+      },
+      "T_B_outlet": {
+        "value": 665.42,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 64 (PDF p. 73)"
+      },
+      "m_dot": {
+        "value": 9.27,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 64 (PDF p. 73)"
+      },
+      "P_0": {
+        "value": 6956.4,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 64 (PDF p. 73)"
+      },
+      "P_0_minus_P_1": {
+        "value": 6.81,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 64 (PDF p. 73)"
+      },
+      "heater_voltage": {
+        "value": 50.71,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 64 (PDF p. 73)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 4880.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 64 (PDF p. 73)"
+      },
+      "U_Qt_95": {
+        "value": 1.04,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 64 (PDF p. 73)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 9.27,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-043",
+      "experiment": {
+        "value": 7,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 65 (PDF p. 74)"
+      },
+      "date": {
+        "value": "9 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 65 (PDF p. 74)"
+      },
+      "time": {
+        "value": "14:39:?",
+        "unit": "-",
+        "mark": "?",
+        "src": "Table 3, p. 65 (PDF p. 74)"
+      },
+      "T_A_inlet": {
+        "value": 297.44,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 65 (PDF p. 74)"
+      },
+      "T_B_outlet": {
+        "value": 521.66,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 65 (PDF p. 74)"
+      },
+      "m_dot": {
+        "value": 15.9,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 65 (PDF p. 74)"
+      },
+      "P_0": {
+        "value": 6958.9,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 65 (PDF p. 74)"
+      },
+      "P_0_minus_P_1": {
+        "value": 14.27,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 65 (PDF p. 74)"
+      },
+      "heater_voltage": {
+        "value": 50.78,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 65 (PDF p. 74)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 5096.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 65 (PDF p. 74)"
+      },
+      "U_Qt_95": {
+        "value": 1.07,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 65 (PDF p. 74)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 15.9,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-044",
+      "experiment": {
+        "value": 7,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 66 (PDF p. 75)"
+      },
+      "date": {
+        "value": "9 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 66 (PDF p. 75)"
+      },
+      "time": {
+        "value": "14:44:?",
+        "unit": "-",
+        "mark": "?",
+        "src": "Table 3, p. 66 (PDF p. 75)"
+      },
+      "T_A_inlet": {
+        "value": 297.11,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 66 (PDF p. 75)"
+      },
+      "T_B_outlet": {
+        "value": 448.12,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 66 (PDF p. 75)"
+      },
+      "m_dot": {
+        "value": 21.95,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 66 (PDF p. 75)"
+      },
+      "P_0": {
+        "value": 6963.6,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 66 (PDF p. 75)"
+      },
+      "P_0_minus_P_1": {
+        "value": 23.23,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 66 (PDF p. 75)"
+      },
+      "heater_voltage": {
+        "value": 50.8,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 66 (PDF p. 75)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 5095.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 66 (PDF p. 75)"
+      },
+      "U_Qt_95": {
+        "value": 1.11,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 66 (PDF p. 75)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 21.95,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-045",
+      "experiment": {
+        "value": 7,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 67 (PDF p. 76)"
+      },
+      "date": {
+        "value": "9 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 67 (PDF p. 76)"
+      },
+      "time": {
+        "value": "14:49:?",
+        "unit": "-",
+        "mark": "?",
+        "src": "Table 3, p. 67 (PDF p. 76)"
+      },
+      "T_A_inlet": {
+        "value": 297.45,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 67 (PDF p. 76)"
+      },
+      "T_B_outlet": {
+        "value": 412.15,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 67 (PDF p. 76)"
+      },
+      "m_dot": {
+        "value": 31.35,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 67 (PDF p. 76)"
+      },
+      "P_0": {
+        "value": 6961.1,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 67 (PDF p. 76)"
+      },
+      "P_0_minus_P_1": {
+        "value": 40.17,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 67 (PDF p. 76)"
+      },
+      "heater_voltage": {
+        "value": 50.81,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 67 (PDF p. 76)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 5092.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 67 (PDF p. 76)"
+      },
+      "U_Qt_95": {
+        "value": 1.2,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 67 (PDF p. 76)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 31.35,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-046",
+      "experiment": {
+        "value": 7,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 68 (PDF p. 77)"
+      },
+      "date": {
+        "value": "9 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 68 (PDF p. 77)"
+      },
+      "time": {
+        "value": "14:54:?",
+        "unit": "-",
+        "mark": "?",
+        "src": "Table 3, p. 68 (PDF p. 77)"
+      },
+      "T_A_inlet": {
+        "value": 296.73,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 68 (PDF p. 77)"
+      },
+      "T_B_outlet": {
+        "value": 385.01,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 68 (PDF p. 77)"
+      },
+      "m_dot": {
+        "value": 40.86,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 68 (PDF p. 77)"
+      },
+      "P_0": {
+        "value": 6972.9,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 68 (PDF p. 77)"
+      },
+      "P_0_minus_P_1": {
+        "value": 61.46,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 68 (PDF p. 77)"
+      },
+      "heater_voltage": {
+        "value": 50.85,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 68 (PDF p. 77)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 5080.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 68 (PDF p. 77)"
+      },
+      "U_Qt_95": {
+        "value": 1.31,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 68 (PDF p. 77)"
+      },
+      "f": null,
+      "scan_legibility": [
+        "P0-P1 third digit ambiguous (61.46 read)"
+      ],
+      "m_dot_cross_check": {
+        "value": 40.86,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-047",
+      "experiment": {
+        "value": 8,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 69 (PDF p. 78)"
+      },
+      "date": {
+        "value": "13 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 69 (PDF p. 78)"
+      },
+      "time": {
+        "value": "15:46:12",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 69 (PDF p. 78)"
+      },
+      "T_A_inlet": {
+        "value": 296.57,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 69 (PDF p. 78)"
+      },
+      "T_B_outlet": {
+        "value": 676.53,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 69 (PDF p. 78)"
+      },
+      "m_dot": {
+        "value": 13.84,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 69 (PDF p. 78)"
+      },
+      "P_0": {
+        "value": 6984.0,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 69 (PDF p. 78)"
+      },
+      "P_0_minus_P_1": {
+        "value": 13.66,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 69 (PDF p. 78)"
+      },
+      "heater_voltage": {
+        "value": 76.15,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 69 (PDF p. 78)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 7579.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 69 (PDF p. 78)"
+      },
+      "U_Qt_95": {
+        "value": 1.04,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 69 (PDF p. 78)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 13.84,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-048",
+      "experiment": {
+        "value": 8,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 70 (PDF p. 79)"
+      },
+      "date": {
+        "value": "13 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 70 (PDF p. 79)"
+      },
+      "time": {
+        "value": "15:5?:?",
+        "unit": "-",
+        "mark": "?",
+        "src": "Table 3, p. 70 (PDF p. 79)"
+      },
+      "T_A_inlet": {
+        "value": 296.56,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 70 (PDF p. 79)"
+      },
+      "T_B_outlet": {
+        "value": 585.58,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 70 (PDF p. 79)"
+      },
+      "m_dot": {
+        "value": 18.46,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 70 (PDF p. 79)"
+      },
+      "P_0": {
+        "value": 6984.7,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 70 (PDF p. 79)"
+      },
+      "P_0_minus_P_1": {
+        "value": 20.05,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 70 (PDF p. 79)"
+      },
+      "heater_voltage": {
+        "value": 76.24,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 70 (PDF p. 79)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 7690.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 70 (PDF p. 79)"
+      },
+      "U_Qt_95": {
+        "value": 1.05,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 70 (PDF p. 79)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 18.46,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-049",
+      "experiment": {
+        "value": 8,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 71 (PDF p. 80)"
+      },
+      "date": {
+        "value": "13 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 71 (PDF p. 80)"
+      },
+      "time": {
+        "value": "16:0?:?",
+        "unit": "-",
+        "mark": "?",
+        "src": "Table 3, p. 71 (PDF p. 80)"
+      },
+      "T_A_inlet": {
+        "value": 296.23,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 71 (PDF p. 80)"
+      },
+      "T_B_outlet": {
+        "value": 507.94,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 71 (PDF p. 80)"
+      },
+      "m_dot": {
+        "value": 25.23,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 71 (PDF p. 80)"
+      },
+      "P_0": {
+        "value": 6985.1,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 71 (PDF p. 80)"
+      },
+      "P_0_minus_P_1": {
+        "value": 30.76,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 71 (PDF p. 80)"
+      },
+      "heater_voltage": {
+        "value": 76.28,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 71 (PDF p. 80)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 7609.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 71 (PDF p. 80)"
+      },
+      "U_Qt_95": {
+        "value": 1.07,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 71 (PDF p. 80)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 25.23,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-050",
+      "experiment": {
+        "value": 8,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 72 (PDF p. 81)"
+      },
+      "date": {
+        "value": "13 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 72 (PDF p. 81)"
+      },
+      "time": {
+        "value": "16:0?:?",
+        "unit": "-",
+        "mark": "?",
+        "src": "Table 3, p. 72 (PDF p. 81)"
+      },
+      "T_A_inlet": {
+        "value": 296.08,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 72 (PDF p. 81)"
+      },
+      "T_B_outlet": {
+        "value": 459.15,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 72 (PDF p. 81)"
+      },
+      "m_dot": {
+        "value": 32.68,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 72 (PDF p. 81)"
+      },
+      "P_0": {
+        "value": 6987.0,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 72 (PDF p. 81)"
+      },
+      "P_0_minus_P_1": {
+        "value": 44.67,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 72 (PDF p. 81)"
+      },
+      "heater_voltage": {
+        "value": 76.33,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 72 (PDF p. 81)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 7682.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 72 (PDF p. 81)"
+      },
+      "U_Qt_95": {
+        "value": 1.11,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 72 (PDF p. 81)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 32.68,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-051",
+      "experiment": {
+        "value": 8,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 73 (PDF p. 82)"
+      },
+      "date": {
+        "value": "13 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 73 (PDF p. 82)"
+      },
+      "time": {
+        "value": "16:1?:?",
+        "unit": "-",
+        "mark": "?",
+        "src": "Table 3, p. 73 (PDF p. 82)"
+      },
+      "T_A_inlet": {
+        "value": 295.76,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 73 (PDF p. 82)"
+      },
+      "T_B_outlet": {
+        "value": 425.69,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 73 (PDF p. 82)"
+      },
+      "m_dot": {
+        "value": 40.88,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 73 (PDF p. 82)"
+      },
+      "P_0": {
+        "value": 6991.9,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 73 (PDF p. 82)"
+      },
+      "P_0_minus_P_1": {
+        "value": 63.11,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 73 (PDF p. 82)"
+      },
+      "heater_voltage": {
+        "value": 76.23,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 73 (PDF p. 82)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 7654.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 73 (PDF p. 82)"
+      },
+      "U_Qt_95": {
+        "value": 1.16,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 73 (PDF p. 82)"
+      },
+      "f": null,
+      "m_dot_cross_check": {
+        "value": 40.88,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-052",
+      "experiment": {
+        "value": 8,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 74 (PDF p. 83)"
+      },
+      "date": {
+        "value": "13 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 74 (PDF p. 83)"
+      },
+      "time": {
+        "value": "16:2?:?",
+        "unit": "-",
+        "mark": "?",
+        "src": "Table 3, p. 74 (PDF p. 83)"
+      },
+      "T_A_inlet": {
+        "value": 295.73,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 74 (PDF p. 83)"
+      },
+      "T_B_outlet": {
+        "value": 582.37,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 74 (PDF p. 83)"
+      },
+      "m_dot": {
+        "value": 18.38,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 74 (PDF p. 83)"
+      },
+      "P_0": {
+        "value": 7035.5,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 74 (PDF p. 83)"
+      },
+      "P_0_minus_P_1": {
+        "value": 19.84,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 74 (PDF p. 83)"
+      },
+      "heater_voltage": {
+        "value": 76.31,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 74 (PDF p. 83)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 7576.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 74 (PDF p. 83)"
+      },
+      "U_Qt_95": {
+        "value": 1.05,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 74 (PDF p. 83)"
+      },
+      "f": null,
+      "scan_legibility": [
+        "Qt fourth digit ambiguous (7576 read)"
+      ],
+      "m_dot_cross_check": {
+        "value": 18.38,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    },
+    {
+      "id": "R-053",
+      "experiment": {
+        "value": 9,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 75 (PDF p. 84)"
+      },
+      "date": {
+        "value": "14 August 1990",
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 3, p. 75 (PDF p. 84)"
+      },
+      "time": {
+        "value": "?",
+        "unit": "-",
+        "mark": "?",
+        "src": "Table 3, p. 75 (PDF p. 84)"
+      },
+      "T_A_inlet": {
+        "value": 296.79,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 75 (PDF p. 84)"
+      },
+      "T_B_outlet": {
+        "value": 654.8,
+        "unit": "K",
+        "mark": "V",
+        "src": "Table 3, p. 75 (PDF p. 84)"
+      },
+      "m_dot": {
+        "value": 17.94,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 3, p. 75 (PDF p. 84)"
+      },
+      "P_0": {
+        "value": null,
+        "unit": "kPa",
+        "mark": "?",
+        "src": "Table 3, p. 75 (PDF p. 84)"
+      },
+      "P_0_minus_P_1": {
+        "value": 20.53,
+        "unit": "kPa",
+        "mark": "V",
+        "src": "Table 3, p. 75 (PDF p. 84)"
+      },
+      "heater_voltage": {
+        "value": 94.46,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 75 (PDF p. 84)"
+      },
+      "mode": "heat_transfer",
+      "Q_t": {
+        "value": 9241.0,
+        "unit": "W",
+        "mark": "V",
+        "src": "Table 3, p. 75 (PDF p. 84)"
+      },
+      "U_Qt_95": {
+        "value": 1.04,
+        "unit": "pct",
+        "mark": "V",
+        "src": "Table 3, p. 75 (PDF p. 84)"
+      },
+      "f": null,
+      "scan_legibility": [
+        "P0 illegible in scan; Table 2 gives 7010 kPa nominal. Qt leading digit recovered from the identity Qt ~ q''*A_n = 77.3*119.2 = 9214 W"
+      ],
+      "m_dot_cross_check": {
+        "value": 17.94,
+        "unit": "kg/hr",
+        "mark": "V",
+        "src": "Table 5, p. 77-78 (PDF p. 86-87)"
+      }
+    }
+  ],
+  "reference_run_profile": {
+    "note": "Experiment 8, 13.84 kg/h, 13 August 1990 15:46:12, printed p. 69 (PDF p. 78). This is the run plotted in figures 7 to 10 of the report, so it carries printed judges of its own (inlet and outlet velocity, the heated-to-insulated temperature difference, and the decrease of Re from inlet to outlet). Only the y/W = -0.04 line is transcribed here; the same page also prints 12 further rows at y = -2.2, +2.2 and +/-3.5 cm.",
+    "hot_side_temperatures": [
+      {
+        "x": {
+          "value": 1.588,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": 0.655,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 513.79,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 2.54,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": 0.655,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 542.0,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 5.08,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": 0.655,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 607.21,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 7.62,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": 0.655,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 677.95,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 10.16,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": 0.655,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 737.99,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 12.7,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": 0.655,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 762.47,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 13.653,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": 0.655,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 784.03,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      }
+    ],
+    "stations": [
+      {
+        "x": {
+          "value": 0.0,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.965,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 377.5,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 296.54,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 296.56,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6984.0,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 17.45,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 9201,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.661,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 5475,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 33.13,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 37.83,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.1,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 2.06,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 11.63,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 12.63,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 1.27,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.318,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 459.61,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 326.99,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 327.02,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6982.8,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 19.4,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 8622,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.662,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 4579,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 26.0,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 31.35,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.1,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 3.3,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 4.8,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 6.88,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 2.527,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.33,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 504.26,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 357.39,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 357.42,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6981.7,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 21.15,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 8122,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.663,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 3744,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 20.05,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 24.23,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.1,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 4.36,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 5.34,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 7.26,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 3.81,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.318,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 537.86,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 386.36,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 386.4,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6980.6,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 22.82,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 7704,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.663,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 3553,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 18.05,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 21.65,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.1,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 5.82,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 5.9,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 7.68,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 5.08,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.318,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 568.43,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 415.33,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 415.38,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6979.4,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 24.49,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 7335,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.664,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 3610,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 17.47,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 20.76,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.18,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 7.42,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 6.54,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 8.19,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 6.363,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.318,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 600.29,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 445.22,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 445.28,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6978.3,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 26.21,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 6995,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.664,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 3404,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 16.44,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 19.61,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.31,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 9.1,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 7.31,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 8.81,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 7.62,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.33,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 633.86,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 474.59,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 474.66,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6977.1,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 27.91,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 6695,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.664,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 3504,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 15.49,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 18.16,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.44,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 10.77,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 8.06,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 9.44,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 8.903,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.305,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 668.24,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 504.51,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 504.59,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6976.0,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 29.63,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 6419,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.664,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 3401,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 14.42,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 16.83,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.58,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 12.08,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 8.6,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 9.9,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 10.16,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.318,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 694.02,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 533.62,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 533.7,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6974.9,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 31.31,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 6176,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.664,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 3419,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 13.95,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 16.12,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.68,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 13.46,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 9.51,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 10.71,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 11.43,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.318,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 712.8,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 562.31,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 562.4,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6973.7,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 32.97,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 5956,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.664,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 3537,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 13.92,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 15.86,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.76,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 14.87,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 10.91,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 11.97,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 12.7,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.305,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 751.82,
+          "unit": "K",
+          "mark": "?",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 590.63,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 590.73,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6972.6,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 34.6,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 5757,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.665,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 3845,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 14.63,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 16.46,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.84,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 16.34,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 12.46,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 13.4,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 13.97,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.318,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 751.17,
+          "unit": "K",
+          "mark": "?",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 620.91,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 621.02,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6971.5,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 36.35,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 5560,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.665,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 4592,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 16.88,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 18.74,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.91,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 17.98,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 14.47,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 15.29,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      },
+      {
+        "x": {
+          "value": 15.24,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "y": {
+          "value": -0.953,
+          "unit": "cm",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_w": {
+          "value": 732.4,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_f": {
+          "value": 650.48,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "T_aw": {
+          "value": 650.6,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "P": {
+          "value": 6970.3,
+          "unit": "kPa",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "V": {
+          "value": 38.04,
+          "unit": "m/s",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Re": {
+          "value": 5383,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Pr": {
+          "value": 0.665,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "h": {
+          "value": 5068,
+          "unit": "W/m2K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu": {
+          "value": 18.04,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "Nu_m": {
+          "value": 19.26,
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tw": {
+          "value": 1.84,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Tf": {
+          "value": 19.47,
+          "unit": "K",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Re": {
+          "value": 11.27,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_h": {
+          "value": 27.06,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        },
+        "U_Nu": {
+          "value": 27.51,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 69"
+        }
+      }
+    ]
+  },
+  "flow_distribution_table_5": {
+    "regions": [
+      {
+        "region": 1,
+        "y_over_W_bounds": [
+          -0.5,
+          -0.364
+        ],
+        "probe_y_over_W": 0.4442
+      },
+      {
+        "region": 2,
+        "y_over_W_bounds": [
+          -0.364,
+          -0.163
+        ],
+        "probe_y_over_W": 0.2842
+      },
+      {
+        "region": 3,
+        "y_over_W_bounds": [
+          -0.163,
+          0.12
+        ],
+        "probe_y_over_W": 0.042
+      },
+      {
+        "region": 4,
+        "y_over_W_bounds": [
+          0.12,
+          0.363
+        ],
+        "probe_y_over_W": 0.2827
+      },
+      {
+        "region": 5,
+        "y_over_W_bounds": [
+          0.363,
+          0.5
+        ],
+        "probe_y_over_W": 0.4442
+      }
+    ],
+    "src": "Table 5, p. 77-78 (PDF p. 86-87)",
+    "rows": [
+      {
+        "expt": 3,
+        "m_dot_kg_per_h": 4.06,
+        "m_c_n_over_m": [
+          0.9817,
+          1.0034,
+          1.0321,
+          0.9958,
+          0.9539
+        ]
+      },
+      {
+        "expt": 3,
+        "m_dot_kg_per_h": 8.41,
+        "m_c_n_over_m": [
+          0.965,
+          1.0055,
+          1.0568,
+          0.9917,
+          0.9235
+        ]
+      },
+      {
+        "expt": 3,
+        "m_dot_kg_per_h": 14.94,
+        "m_c_n_over_m": [
+          0.9223,
+          1.0021,
+          1.0762,
+          1.0022,
+          0.9123
+        ]
+      },
+      {
+        "expt": 3,
+        "m_dot_kg_per_h": 20.0,
+        "m_c_n_over_m": [
+          0.8942,
+          0.9992,
+          1.0864,
+          1.0112,
+          0.9072
+        ]
+      },
+      {
+        "expt": 3,
+        "m_dot_kg_per_h": 29.39,
+        "m_c_n_over_m": [
+          0.8562,
+          0.9971,
+          1.1015,
+          1.0217,
+          0.8981
+        ]
+      },
+      {
+        "expt": 3,
+        "m_dot_kg_per_h": 39.79,
+        "m_c_n_over_m": [
+          0.8226,
+          0.9946,
+          1.1141,
+          1.0316,
+          0.8913
+        ]
+      },
+      {
+        "expt": 4,
+        "m_dot_kg_per_h": 10.16,
+        "m_c_n_over_m": [
+          0.9329,
+          0.9973,
+          1.068,
+          1.0031,
+          0.924
+        ]
+      },
+      {
+        "expt": 4,
+        "m_dot_kg_per_h": 14.9,
+        "m_c_n_over_m": [
+          0.9442,
+          1.0054,
+          1.072,
+          0.995,
+          0.9052
+        ]
+      },
+      {
+        "expt": 4,
+        "m_dot_kg_per_h": 20.34,
+        "m_c_n_over_m": [
+          0.9156,
+          0.9996,
+          1.0615,
+          1.0067,
+          0.8885
+        ]
+      },
+      {
+        "expt": 4,
+        "m_dot_kg_per_h": 30.3,
+        "m_c_n_over_m": [
+          0.8929,
+          0.9966,
+          1.0944,
+          1.0142,
+          0.8904
+        ]
+      },
+      {
+        "expt": 4,
+        "m_dot_kg_per_h": 40.04,
+        "m_c_n_over_m": [
+          0.8785,
+          0.9951,
+          1.1037,
+          1.0183,
+          0.8802
+        ]
+      },
+      {
+        "expt": 5,
+        "m_dot_kg_per_h": 13.33,
+        "m_c_n_over_m": [
+          0.9651,
+          1.0072,
+          1.0704,
+          0.9851,
+          0.8919
+        ]
+      },
+      {
+        "expt": 5,
+        "m_dot_kg_per_h": 17.31,
+        "m_c_n_over_m": [
+          0.941,
+          1.009,
+          1.0816,
+          0.993,
+          0.8885
+        ]
+      },
+      {
+        "expt": 5,
+        "m_dot_kg_per_h": 23.81,
+        "m_c_n_over_m": [
+          0.9042,
+          1.004,
+          1.0904,
+          1.0073,
+          0.8888
+        ]
+      },
+      {
+        "expt": 5,
+        "m_dot_kg_per_h": 31.08,
+        "m_c_n_over_m": [
+          0.8763,
+          1.0034,
+          1.1009,
+          1.0144,
+          0.8828
+        ]
+      },
+      {
+        "expt": 5,
+        "m_dot_kg_per_h": 40.64,
+        "m_c_n_over_m": [
+          0.8487,
+          1.0027,
+          1.112,
+          1.0215,
+          0.8757
+        ]
+      },
+      {
+        "expt": 6,
+        "m_dot_kg_per_h": 3.78,
+        "m_c_n_over_m": [
+          0.9845,
+          1.0051,
+          1.0328,
+          0.9937,
+          0.951
+        ]
+      },
+      {
+        "expt": 6,
+        "m_dot_kg_per_h": 7.08,
+        "m_c_n_over_m": [
+          0.9456,
+          0.9974,
+          1.0546,
+          1.0011,
+          0.9407
+        ]
+      },
+      {
+        "expt": 6,
+        "m_dot_kg_per_h": 13.61,
+        "m_c_n_over_m": [
+          0.9295,
+          1.0042,
+          1.0732,
+          0.9997,
+          0.9126
+        ]
+      },
+      {
+        "expt": 6,
+        "m_dot_kg_per_h": 19.9,
+        "m_c_n_over_m": [
+          0.8904,
+          0.9998,
+          1.087,
+          1.0122,
+          0.9069
+        ]
+      },
+      {
+        "expt": 6,
+        "m_dot_kg_per_h": 28.62,
+        "m_c_n_over_m": [
+          0.8528,
+          0.997,
+          1.1013,
+          1.0162,
+          0.8997
+        ]
+      },
+      {
+        "expt": 6,
+        "m_dot_kg_per_h": 40.98,
+        "m_c_n_over_m": [
+          0.8104,
+          0.9939,
+          1.1178,
+          1.0245,
+          0.8922
+        ]
+      },
+      {
+        "expt": 7,
+        "m_dot_kg_per_h": 9.27,
+        "m_c_n_over_m": [
+          0.9317,
+          0.9866,
+          1.0635,
+          1.0104,
+          0.9372
+        ]
+      },
+      {
+        "expt": 7,
+        "m_dot_kg_per_h": 15.9,
+        "m_c_n_over_m": [
+          0.9363,
+          1.0023,
+          1.0736,
+          0.9998,
+          0.9075
+        ]
+      },
+      {
+        "expt": 7,
+        "m_dot_kg_per_h": 21.95,
+        "m_c_n_over_m": [
+          0.9026,
+          0.9998,
+          1.0843,
+          1.011,
+          0.9025
+        ]
+      },
+      {
+        "expt": 7,
+        "m_dot_kg_per_h": 31.35,
+        "m_c_n_over_m": [
+          0.8733,
+          0.9994,
+          1.098,
+          1.0181,
+          0.8912
+        ]
+      },
+      {
+        "expt": 7,
+        "m_dot_kg_per_h": 40.86,
+        "m_c_n_over_m": [
+          0.8519,
+          0.999,
+          1.1083,
+          1.0233,
+          0.8823
+        ]
+      },
+      {
+        "expt": 8,
+        "m_dot_kg_per_h": 13.84,
+        "m_c_n_over_m": [
+          0.9663,
+          1.0071,
+          1.0732,
+          0.9866,
+          0.8951
+        ]
+      },
+      {
+        "expt": 8,
+        "m_dot_kg_per_h": 18.46,
+        "m_c_n_over_m": [
+          0.9397,
+          1.0084,
+          1.0799,
+          0.9953,
+          0.8902
+        ]
+      },
+      {
+        "expt": 8,
+        "m_dot_kg_per_h": 25.23,
+        "m_c_n_over_m": [
+          0.9064,
+          1.0039,
+          1.0891,
+          1.007,
+          0.8899
+        ]
+      },
+      {
+        "expt": 8,
+        "m_dot_kg_per_h": 32.68,
+        "m_c_n_over_m": [
+          0.8815,
+          1.0037,
+          1.0996,
+          1.0131,
+          0.8825
+        ]
+      },
+      {
+        "expt": 8,
+        "m_dot_kg_per_h": 40.88,
+        "m_c_n_over_m": [
+          0.8614,
+          1.0034,
+          1.1082,
+          1.0185,
+          0.8752
+        ]
+      },
+      {
+        "expt": 8,
+        "m_dot_kg_per_h": 18.38,
+        "m_c_n_over_m": [
+          0.9412,
+          1.0084,
+          1.0789,
+          0.9945,
+          0.8922
+        ]
+      },
+      {
+        "expt": 9,
+        "m_dot_kg_per_h": 17.94,
+        "m_c_n_over_m": [
+          0.9568,
+          1.0123,
+          1.0824,
+          0.9849,
+          0.8808
+        ]
+      }
+    ]
+  },
+  "phenomena": {
+    "maldistribution": {
+      "measured_span": {
+        "value": "+12 % / -19 %",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 12-13"
+      },
+      "middle_channel_excess_low_flow": {
+        "value": 3.2,
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 13, experiment 3 (low flow)"
+      },
+      "middle_channel_excess_high_flow": {
+        "value": 11.8,
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 13, experiment 6 (high flow)"
+      },
+      "outer_channel_deficit_max": {
+        "value": 19.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 13, experiment 6 with high average flow"
+      },
+      "region_3_max_over_average": {
+        "value": 1.1178,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 5, expt 6 at 40.98 kg/h - the +11.8 % above"
+      },
+      "region_5_min_over_average": {
+        "value": 0.8752,
+        "unit": "-",
+        "mark": "V",
+        "src": "Table 5, expt 8 at 40.88 kg/h"
+      },
+      "example_expt8_13_8": {
+        "middle_channels": {
+          "value": 7.3,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 13"
+        },
+        "outer_channels": {
+          "value": -8.2,
+          "unit": "pct",
+          "mark": "V",
+          "src": "p. 13"
+        }
+      },
+      "residual_uncertainty_after_correction": {
+        "value": 5.0,
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 11 - 'we assume there is still an uncertainty of +/-5 % after the adjustment is made'"
+      },
+      "trend": {
+        "value": "maldistribution INCREASES with mass flow, consistent with the non-linearity of pressure drop vs flow rate",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 13"
+      },
+      "cause": {
+        "value": "partial blockage of the outer channels by braze fillets (fig. 4); anomalies in the inlet and outlet manifolds could also contribute",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 13"
+      },
+      "consequence_if_ignored": {
+        "value": "in the centre channel T_f and Nu would be too high and Re too low",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 13"
+      },
+      "why_it_matters": "This is the printed anchor of criterion A8(b). It also proves that maldistribution exists in a 12-channel laboratory specimen made in one piece, i.e. it is not a header pathology that good design removes."
+    },
+    "friction_factor_discrepancy": {
+      "correlation": {
+        "value": "f = 0.05058*Re^-0.2307",
+        "unit": "-",
+        "mark": "V",
+        "src": "eq (18), p. 11"
+      },
+      "correlation_validity": {
+        "value": "Re > 5000; points below were excluded because the flow was laminar or transitional",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 11"
+      },
+      "correlation_sigma": {
+        "value": 1.26,
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 11"
+      },
+      "discrepancy_vs_accepted": {
+        "value": "27-30 % LOWER than the accepted smooth-tube (Karman-Nikuradse) correlation",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 11"
+      },
+      "uncertainty_in_f": {
+        "value": "17-18 % for Re > 4000; larger below Re = 4000 because of the small pressure drop and the large relative uncertainty of the pressure measurement",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 11"
+      },
+      "stated_cause_1": {
+        "mechanism": {
+          "value": "f is proportional to h_e^3, so the uncertainty in f is 3x the uncertainty in the channel height",
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 11"
+        },
+        "h_e_uncertainty_assumed": {
+          "value": 0.025,
+          "unit": "mm",
+          "mark": "V",
+          "src": "p. 11"
+        },
+        "why_unmeasurable": {
+          "value": "the channel height cannot be measured after brazing without sectioning the specimen and rendering it unusable",
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 11"
+        },
+        "closure": {
+          "value": "if h_e were larger by twice the uncertainty, f would be 27-30 % greater - i.e. the whole discrepancy fits inside the post-braze geometric tolerance",
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 11"
+        }
+      },
+      "stated_cause_2": {
+        "mechanism": {
+          "value": "the 'shortness' of the specimen from a measurement point of view: L/D_h = 160 and 4*f*L/D_h ~ 3, so the dynamic head rho*V^2/2 is 23-36 % of the total pressure drop; a burr or a protrusion of the pressure tap could shift the measured pressure by one or more dynamic heads",
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 11-12"
+        },
+        "note": {
+          "value": "this uncertainty was NOT included in the uncertainty analysis, and the author calls it the more likely explanation",
+          "unit": "-",
+          "mark": "V",
+          "src": "p. 11-12"
+        }
+      },
+      "stated_cause_3": {
+        "value": "a neglected entrance length of about 20 hydraulic diameters, where f is higher than the fully developed value; including it would raise the predicted fully developed f",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 12"
+      },
+      "why_it_matters": "A4 requires the tolerance-induced dp band to be published beside the value. This case supplies the band, the mechanism (f ~ h_e^3), and the author's own verdict that the discrepancy and the tolerance are the same size."
+    },
+    "predicted_vs_measured_dp_with_heating": {
+      "result": {
+        "value": "less than 10 % error for most points, evenly scattered about the 0 % line",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 12"
+      },
+      "method": {
+        "value": "the friction-factor correlation obtained WITHOUT heating, applied locally; for Re < 2000 the laminar correlation of Rohsenow & Hartnett was used",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 12"
+      },
+      "why_it_matters": "This is the ceiling anchor of A4: NIST reached <10 % on dp only with its OWN measured f. Phy-HX using a generic closure cannot be held to better."
+    },
+    "heat_transfer": {
+      "Nu_m_correlation": {
+        "value": "Nu_m = 0.0298*Re^0.7685*Pr^0.6",
+        "unit": "-",
+        "mark": "V",
+        "src": "eq (21), p. 14"
+      },
+      "Nu_correlation": {
+        "value": "Nu = 0.0298*Re^0.7685*Pr^0.6*(T_w/T_f)^-0.55",
+        "unit": "-",
+        "mark": "V",
+        "src": "eq (22), p. 14"
+      },
+      "validity": {
+        "value": "Re > 10 000, the fully turbulent region",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "sigma": {
+        "value": 2.6,
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "Pr_range": {
+        "value": [
+          0.662,
+          0.666
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "Pr_exponent_assumed": {
+        "value": 0.6,
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "literature_comparison": {
+        "value": "Rohsenow & Hartnett (1973): Nu = 0.022*Re^0.8*Pr^0.6; Olson & Glover (1990) tube specimen: Nu = 0.0420*Re^0.7385*Pr^0.6. Past investigators scatter about the correlation curve by often +/-30 %.",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 14"
+      },
+      "channel_vs_tube": {
+        "value": "Nu_m from the channel correlation is 7.3 % lower than from the tube correlation at Re = 10 000 and 4.3 % lower at Re = 30 000; the tube data were not adjusted for maldistribution and would be about 4 % lower if they were",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 15"
+      },
+      "temperature_ratio_range": {
+        "value": [
+          1.06,
+          1.41
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 15"
+      },
+      "Nu_vs_Nu_m_difference": {
+        "value": "3 % to 21 %, Nu_m being higher",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 15"
+      },
+      "without_the_correction": {
+        "value": "the data fall below the accepted correlations by 20 % at the highest temperature ratio",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 15"
+      },
+      "uncertainty_in_Nu": {
+        "value": [
+          7.6,
+          13.8
+        ],
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 15"
+      },
+      "property_variation_wall_to_fluid": {
+        "value": 26,
+        "unit": "pct",
+        "mark": "V",
+        "src": "p. 10 - viscosity and thermal conductivity varied by as much as 26 % between wall and fluid, for the lowest helium flow in experiment 8"
+      },
+      "conduction_invalid_window": {
+        "value": "wall temperatures in the first 20 % and the last 20 % of the heated zone are dominated by conduction to the manifolds; h and therefore Nu cannot be computed there",
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 13-14"
+      },
+      "heated_minus_insulated_side": {
+        "value": [
+          38,
+          44
+        ],
+        "unit": "K",
+        "mark": "V",
+        "src": "p. 12"
+      }
+    },
+    "uncertainty_budget_95_percent": {
+      "src": "Table 1, p. 21 and Table 4, p. 76",
+      "measurements": [
+        {
+          "quantity": "gas flow rate",
+          "technique": "thermal mass flow meter",
+          "source": "meter calibration",
+          "magnitude": "+/-1 %"
+        },
+        {
+          "quantity": "heat flux",
+          "technique": "calibration of furnace",
+          "source": "heat flow meter",
+          "magnitude": "+/-4 %"
+        },
+        {
+          "quantity": "gas inlet and outlet temperatures",
+          "technique": "platinum resistance thermometer",
+          "source": "radiation",
+          "magnitude": "+/-0.5 K"
+        },
+        {
+          "quantity": "gas pressure",
+          "technique": "pressure transducer",
+          "source": "calibration",
+          "magnitude": "+/-0.25 %"
+        },
+        {
+          "quantity": "gas differential pressure",
+          "technique": "pressure transducer",
+          "source": "calibration",
+          "magnitude": "greater of +/-0.5 % or +/-137 Pa"
+        },
+        {
+          "quantity": "specimen temperature",
+          "technique": "type-N thermocouple",
+          "source": "wire calibration, installation",
+          "magnitude": "greater of +/-0.4 % of T(C) or +/-1.1 K"
+        },
+        {
+          "quantity": "gas density",
+          "technique": "thermodynamic function",
+          "source": "function accuracy",
+          "magnitude": "+/-0.1 %"
+        },
+        {
+          "quantity": "gas enthalpy",
+          "technique": "thermodynamic function",
+          "source": "function accuracy",
+          "magnitude": "+/-0.2 %"
+        },
+        {
+          "quantity": "gas specific heat",
+          "technique": "thermodynamic function",
+          "source": "function accuracy",
+          "magnitude": "+/-5 %"
+        },
+        {
+          "quantity": "gas viscosity",
+          "technique": "thermodynamic function",
+          "source": "function accuracy",
+          "magnitude": "+/-10 %"
+        },
+        {
+          "quantity": "gas thermal conductivity",
+          "technique": "thermodynamic function",
+          "source": "function accuracy",
+          "magnitude": "+/-3 %"
+        }
+      ],
+      "derived": [
+        {
+          "parameter": "channel width and height",
+          "source": "measurement",
+          "magnitude": "0.025 mm",
+          "kind": "estimated"
+        },
+        {
+          "parameter": "length of heated zone",
+          "source": "measurement",
+          "magnitude": "1 mm",
+          "kind": "estimated"
+        },
+        {
+          "parameter": "location of temperature probe",
+          "source": "measurement",
+          "magnitude": "1 mm",
+          "kind": "estimated"
+        },
+        {
+          "parameter": "channel flow rate",
+          "source": "specimen uniformity",
+          "magnitude": "5 %",
+          "kind": "estimated"
+        },
+        {
+          "parameter": "fluid temperature",
+          "source": "channel flow rate",
+          "magnitude": "0.5-21.0 K",
+          "kind": "calculated"
+        },
+        {
+          "parameter": "total heat flow",
+          "source": "inlet and outlet temperature",
+          "magnitude": "1.0-2.0 %",
+          "kind": "calculated"
+        },
+        {
+          "parameter": "fluid velocity",
+          "source": "channel flow rate",
+          "magnitude": "6.9-7.5 %",
+          "kind": "calculated"
+        },
+        {
+          "parameter": "friction factor",
+          "source": "channel height, pressure taps",
+          "magnitude": "17-18 % for Re > 4000",
+          "kind": "calculated"
+        },
+        {
+          "parameter": "heat transfer coefficient",
+          "source": "channel flow rate",
+          "magnitude": "5.9-12.9 % for 0.2 < x/L < 0.8",
+          "kind": "calculated"
+        },
+        {
+          "parameter": "Reynolds number",
+          "source": "viscosity function, channel flow rate",
+          "magnitude": "11.3 %",
+          "kind": "calculated"
+        },
+        {
+          "parameter": "Nusselt number",
+          "source": "channel flow rate",
+          "magnitude": "7.6-13.8 % for 0.2 < x/L < 0.8",
+          "kind": "calculated"
+        }
+      ],
+      "dominant_contributor": "the flow-distribution uncertainty - whether or not the flow had split evenly into the 12 channels - particularly near the channel exit (p. 11)"
+    },
+    "envelope": {
+      "helium_pressure": {
+        "value": [
+          3.5,
+          7.0
+        ],
+        "unit": "MPa",
+        "mark": "V",
+        "src": "abstract"
+      },
+      "max_heat_flux": {
+        "value": 77,
+        "unit": "W/cm2",
+        "mark": "V",
+        "src": "abstract"
+      },
+      "max_heat_flux_us": {
+        "value": 68,
+        "unit": "Btu/s-ft2",
+        "mark": "V",
+        "src": "p. 15"
+      },
+      "gas_temperature_range": {
+        "value": [
+          291,
+          710
+        ],
+        "unit": "K",
+        "mark": "V",
+        "src": "p. 15"
+      },
+      "peak_specimen_temperature": {
+        "value": 784,
+        "unit": "K",
+        "mark": "V",
+        "src": "p. 15"
+      },
+      "Reynolds_range_abstract": {
+        "value": [
+          1400,
+          23900
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "abstract"
+      },
+      "Reynolds_range_summary": {
+        "value": [
+          1400,
+          28000
+        ],
+        "unit": "-",
+        "mark": "V",
+        "src": "p. 15"
+      }
+    }
+  },
+  "author_statements": [
+    {
+      "quote": "Our measured values for f were about 27-30% lower than those of the accepted smooth-tube correlation.",
+      "page": 11,
+      "pdf_page": 20,
+      "why_it_matters": "The size of the discrepancy, stated by the author, with the cause named in the next paragraph."
+    },
+    {
+      "quote": "Without sectioning the channel specimen and rendering it unusable for future tests, it was not possible to measure the channel height after the specimen was brazed together.",
+      "page": 11,
+      "pdf_page": 20,
+      "why_it_matters": "The dp band of A4 is a geometric-tolerance band, not a modelling band, and it is not closable by better physics."
+    },
+    {
+      "quote": "The error is less than 10% for most of the points, and is evenly scattered about the 0% line.",
+      "page": 12,
+      "pdf_page": 21,
+      "why_it_matters": "The ceiling for A4: this is what a measured, specimen-specific f achieves on dp."
+    },
+    {
+      "quote": "The flow in the outer channels was as much as 19% lower than the average flow in the specimen.",
+      "page": 15,
+      "pdf_page": 24,
+      "why_it_matters": "Anchor for A8(b)."
+    },
+    {
+      "quote": "The largest contributor to the uncertainties in Tf, h, and Nu was the flow distribution uncertainty.",
+      "page": 11,
+      "pdf_page": 20,
+      "why_it_matters": "Maldistribution is the first-order term of this case, not a refinement."
+    }
+  ],
+  "transcription_qa": [
+    {
+      "check": "Run count against the printed extent of Table 3",
+      "expected": "printed pp. 23-75 = 53 pages, one run per page",
+      "residual": "53 run headers transcribed (PDF pp. 32-84)",
+      "status": "green"
+    },
+    {
+      "check": "Mass flow of every heated run against its SECOND printed place, the m column of Table 5 (34 runs, experiments 3-9)",
+      "expected": "exact agreement",
+      "residual": "34 of 34 rows agree exactly after correcting two first-pass reads (p. 58: 14.98 -> 14.90; p. 61: 40.06 -> 40.04)",
+      "status": "green"
+    },
+    {
+      "check": "Total heat transfer Q_t against the identity Q_t ~ q''_normal * A_n using the heat flux of Table 2",
+      "expected": "Q_t within a few percent of q''*A_n",
+      "residual": "n=34, mean +0.41 %, rms 2.51 %, range -8.01..+3.44 %",
+      "status": "green",
+      "note": "The spread is physical: Q_t is the heat actually absorbed by the gas and falls slightly with flow rate, while q''*A_n is the incident flux from the Table-2 furnace calibration."
+    },
+    {
+      "check": "Heater voltage of every run against the nominal of Table 2",
+      "expected": "within a few tenths of a percent of full scale",
+      "residual": "n=34, mean +0.002 pts, max |dev| 0.16 pts",
+      "status": "green"
+    },
+    {
+      "check": "Geometry closure: does the printed 'Number of Channels n = 20' of Table 2 reproduce the printed areas?",
+      "expected": "A_f = 0.2129 cm^2 and A_w = 136.6 cm^2",
+      "residual": "with n = 12: A_f = 0.2130 cm^2 (printed 0.2129) and A_w = 136.6 cm^2 (printed 136.6). With n = 20 both miss by 67 %. D_h = 2*w_c*h_c/(w_c+h_c) = 0.9506 mm (printed 0.9503).",
+      "status": "amber",
+      "action": "The printed 'n = 20' in Table 2 is a scan/print error; the abstract, the areas and the hydraulic diameter all give n = 12. Recorded as number_of_channels_printed = 20 [?] and number_of_channels_corrected = 12 [M]."
+    },
+    {
+      "check": "Nu_m against the printed Nu and the temperature ratio, on the 13 stations of the reference run",
+      "expected": "Nu_m = Nu*(T_w/T_f)^0.55",
+      "residual": "n=13, mean +0.030 %, rms 0.530 %, range -1.190..+1.500 %",
+      "status": "green",
+      "note": "This is the numerical proof of the exponent. With 0.5 instead of 0.55 the residual would be about -1 % at the hot end and -2.5 % at the cold end - i.e. the roadmap's '(T_w/T_f)^-0.5' is close but not the published number."
+    },
+    {
+      "check": "Reference run: printed inlet and outlet velocity against the narrative of section 4.2",
+      "expected": "'the specimen inlet velocity was 18 m/s and the specimen outlet velocity was 38 m/s' (p. 12)",
+      "residual": "printed table gives 17.45 m/s at x = 0 and 38.04 m/s at x = 15.240 cm",
+      "status": "green"
+    },
+    {
+      "check": "Reference run: printed U_Re column against Table 4",
+      "expected": "Reynolds number uncertainty 11.3 %",
+      "residual": "U_Re = 11.27 % on every station",
+      "status": "green"
+    },
+    {
+      "check": "Reference run: printed U_h and U_Nu inside 0.2 < x/L < 0.8 against Table 4",
+      "expected": "h: 5.9-12.9 %; Nu: 7.6-13.8 %",
+      "residual": "transcribed h: 5.90-12.46 %; Nu: 7.68-13.40 % over x = 3.810 to 12.700 cm",
+      "status": "green"
+    },
+    {
+      "check": "Unheated runs: measured f against the report's own eq (18) f = 0.05058*Re^-0.2307, with Re rebuilt from the printed mass flow (mu_He = 1.985e-5 Pa s)",
+      "expected": "sigma of 1.26 % about the fit, per the report; the residual here also carries the error of the average-vs-tap-channel flow adjustment and of the viscosity used",
+      "residual": "n=13, mean -9.9 %, spread about the mean 4.2 pts (range -12.2..-8.0 %)",
+      "status": "green",
+      "note": "The MEAN offset is expected and is not the check: the report forms f and Re with the flow of the channel where the taps sit, which the Appendix-B analysis puts about 7 % above the average, and the helium viscosity used here is a single value rather than the McCarty function. The check is the SPREAD about that offset - a single wrong digit in f or in m_dot would throw one point out by tens of percent. It does not."
+    },
+    {
+      "check": "Reynolds range implied by the transcribed mass flows against the abstract and the summary",
+      "expected": "abstract says 1400-23 900; section 5 says 1400-28 000; Table 2 lists per-experiment ranges to 28 000",
+      "residual": "the source is internally inconsistent by 17 % on the upper end. Both numbers are recorded (Reynolds_range_abstract and Reynolds_range_summary); the roadmap and report 06 quote only the abstract value.",
+      "status": "amber",
+      "action": "the comparator must take the Re of each run from the run itself, never from the quoted envelope."
+    },
+    {
+      "check": "Legibility of the NTIS microfiche reproduction",
+      "expected": "every leaf legible",
+      "residual": "2 leaves illegible (m of p. 40, P_0 of p. 84) and 5 leaves partly smudged; all are marked '?' with a scan_legibility note. 51 of 53 mass flows are confirmed by a second printed place.",
+      "status": "amber"
+    }
+  ],
+  "notes": [
+    "This case has no curve to digitise either: Table 3 is 53 printed pages of numerics. The NTRS PDF text layer is a degraded OCR of a microfiche reproduction and is unusable for the tables; everything here was read from rendered page images.",
+    "Scope of this F0.2 pass: all 53 run-level headers (T_A, T_B, m_dot, P_0, P_0-P_1, heater voltage, and f with its uncertainty for the 19 unheated runs / Q_t with its uncertainty for the 34 heated runs), plus Table 1, Table 2, Table 4, Table 5 in full and the complete y/W = -0.04 station profile of the reference run. What is NOT yet transcribed: the per-station blocks of the other 52 pages (about 25 rows x 17 columns each, roughly 22 000 further numbers). They are recorded here as a declared [?] of F0.2, not as a missing source.",
+    "The run-level block is what carries f, and f is what criteria A1 (friction side) and A4 need. The station-level blocks carry the local Re, Pr, h, Nu and Nu_m that feed A1 (heat-transfer side) at point level; until they are transcribed, the heat-transfer side of HX-3 must be compared against the published correlations eq (21)/(22) with their sigma of 2.6 %, which is an oracle_agreement, not a point-by-point validation.",
+    "Two conventions of this case are load-bearing and easy to get wrong: (1) properties are BULK, unlike HX-2; (2) the temperature-ratio exponent is 0.55, not 0.5, and it appears with opposite sign depending on whether Nu_m or Nu is on the left.",
+    "The heated runs do NOT publish f. They publish Q_t. The friction dataset of this case is the 19 unheated runs of experiments 1 and 2 (3.5 MPa and 7.2 MPa), and the report shows that f has no dependence on pressure level.",
+    "Siblings NISTIR 3941 (tubular) and NISTIR 3965 (18 deg pin-fin) are transcribed in hx3b_nistir3941.json and hx3c_nistir3965.json. Same rig, same operator, same protocol, same helium: this triple is the clean no-recalibration experiment for criterion A9."
+  ]
+}
