@@ -2592,6 +2592,150 @@ def test_the_no_amber_criteria_are_the_three_the_roadmap_names():
 
 # --- runner ------------------------------------------------------------------
 
+# --- the wrap-around package (annular recuperator) ---------------------------
+
+def test_annular_hx_selftest_passes():
+    """The involute wrap: identities, measured parity, headers, meshes."""
+    import annular_hx as axm
+    with redirect_stdout(io.StringIO()):
+        rc = axm.selftest()
+    assert rc == 0, "annular_hx.selftest() reported failures"
+
+
+def test_package_hx_selftest_passes():
+    """The machine stack: sibling readers, alignment, fits, layout."""
+    import package_hx as pkm
+    with redirect_stdout(io.StringIO()):
+        rc = pkm.selftest()
+    assert rc == 0, "package_hx.selftest() reported failures"
+
+
+def test_the_wrap_does_not_touch_the_physics():
+    """Declaring an annulus changes which constraints are asked and
+    nothing else: the record of a theta is the same record, number for
+    number, with or without it."""
+    import annular_hx as axm
+    import design_space_hx as ds
+    from dataclasses import replace
+    fam, th, spec = axm.reference_case()
+    flat = replace(spec, annulus=None)
+    a, b = ds.evaluate(fam, th, spec), ds.evaluate(fam, th, flat)
+    for key in ("ua", "effectiveness", "mass", "duty", "ntu"):
+        assert a[key] == b[key], key
+    assert a["dp_hot"].total == b["dp_hot"].total
+    names = ds.constraint_names(fam, spec)
+    assert set(axm.CONSTRAINT_NAMES) <= set(names)
+    assert not [n for n in names if n.startswith("gC_envelope")]
+    assert len(names) == len(ds.constraint_names(fam, flat))
+    assert len(ds.constraints(fam, a, spec)) == len(names)
+
+
+def test_the_annulus_is_the_ninth_number_not_a_tenth():
+    """--annulus stands in --envelope's slot. Both at once is two
+    definitions of one number and is refused; an annulus on a machine
+    that is not a recuperator is refused; H11's count stays nine."""
+    import phyhx_cli as cli
+    base = ["--mechanism", "recuperator", "--mdot-cold", "0.31",
+            "--t-cold-in", "430", "--p-cold-in", "3.6e5",
+            "--t-hot-in", "886", "--p-hot-in", "1.05e5",
+            "--effectiveness", "0.85", "--dp-budget", "0.04",
+            "--life-hours", "60000", "--quick", "--quiet"]
+    refused = {
+        "two definitions of the envelope":
+            ["--annulus", "0.14,0.30,0.60", "--envelope", "0.6,0.6,0.6"],
+        "a bore to fit with nothing to fit it to":
+            ["--annulus", "fit,0.30,0.60"],
+        "a machine to wrap and no annulus to wrap it in":
+            ["--wrap-turbine", "nowhere.json",
+             "--envelope", "0.6,0.6,0.6"],
+        "a manifold pipe on an exchanger that has none":
+            ["--annulus", "0.14,0.30,0.60", "--port-diameter-hot", "0.1",
+             "--port-diameter-cold", "0.1"]}
+    for why, extra in refused.items():
+        try:
+            cli.run(cli.build_parser().parse_args(base + extra))
+            raise AssertionError(f"accepted: {why}")
+        except cli.SpecError:
+            pass
+    assert len(cli.MECHANISM_NUMBERS["recuperator"]) == 9
+
+
+def test_cli_designs_a_recuperator_around_a_combustor():
+    """The whole path: the bore comes from the combustor's packaging
+    block, the search runs against the three annular constraints, and
+    what is written is a valid contract, a package document, a layout
+    and two meshes - with the same UA a flat core of that theta has."""
+    import tempfile
+    import contract_hx as cxm
+    import cycle_match as cm
+    import package_hx as pkm
+    import phyhx_cli as cli
+    import report_hx as rp
+    with tempfile.TemporaryDirectory() as tmp:
+        _wrap_cli_case(Path(tmp), cxm, cm, pkm, cli, rp)
+
+
+def _wrap_cli_case(tmp_path, cxm, cm, pkm, cli, rp):
+    cb = tmp_path / "combustor.json"
+    cb.write_text(json.dumps(pkm.specimen_combustor()), encoding="utf-8")
+    tb = tmp_path / "turbine.json"
+    tb.write_text(json.dumps(pkm.specimen_turbine()), encoding="utf-8")
+    cc = tmp_path / "impeller.json"
+    cc.write_text(json.dumps(pkm.specimen_compressor()), encoding="utf-8")
+    argv = ["--mechanism", "recuperator", "--mdot-cold", "0.31",
+            "--t-cold-in", "430", "--p-cold-in", "3.6e5",
+            "--t-hot-in", "886", "--p-hot-in", "1.05e5",
+            "--effectiveness", "0.85", "--dp-budget", "0.04",
+            "--life-hours", "60000", "--annulus", "fit,0.30,0.60",
+            "--wrap-combustor", str(cb), "--wrap-turbine", str(tb),
+            "--wrap-compressor", str(cc), "--quick", "--quiet",
+            "--outdir", str(tmp_path),
+            "--contract-out", str(tmp_path / "contract.json"),
+            "--report", str(tmp_path / "report.html"),
+            "--ports-out", str(tmp_path / "ports.json")]
+    out = cli.run(cli.build_parser().parse_args(argv))
+    assert out["spec_numbers_written_by_user"] == 9
+    ann = out["annulus"]
+    assert abs(ann["r_inner_mm"] - 135.0) < 1e-9          # 132 + 3
+    assert ann["r_outer_mm"] <= 300.0 + 1e-6
+    assert ann["L_total_mm"] <= 600.0 + 1e-6
+    assert ann["parity_worst"] <= cxm.PARITY_TOLERANCE
+    assert ann["bend_radius_min_mm"] >= ann["bend_radius_required_mm"]
+
+    doc = json.loads((tmp_path / "contract.json").read_text())
+    assert cxm.validate(doc) == []
+    assert doc["core"]["envelope"]["kind"] == "annulus_involute"
+    assert doc["interfaces"]["annular_ports"]["frame"] == "package"
+
+    pkg = json.loads((tmp_path / "package.json").read_text())
+    assert pkg["schema"] == pkm.SCHEMA_PACKAGE and pkg["fits_ok"]
+    ids = {p["id"] for p in pkg["parts"]}
+    assert {"recuperator", "combustor", "turbine", "compressor",
+            "collector", "exhaust_duct", "exhaust_cap"} <= ids
+    assert (tmp_path / "package.svg").exists()
+    for name in ("annulus_sheets_C.stl", "annulus_patch_C.stl"):
+        assert (tmp_path / name).stat().st_size > 1000
+
+    ports = json.loads((tmp_path / "ports.json").read_text())
+    assert cm.validate(ports) == []
+    assert ports["geometry_ref"]["envelope_kind"] == "annulus_involute"
+
+    page = (tmp_path / "report.html").read_text()
+    assert "The wrap" in page and "Machine layout" in page
+    for bad in rp.FORBIDDEN_IN_PAGE:
+        assert bad not in page, bad
+
+
+def test_an_annular_contract_edited_by_hand_is_rejected():
+    """R25: an annulus is three identities. Moving the rim to fit a
+    casing leaves the UA of a core that no longer fits inside it."""
+    import contract_hx as cxm
+    doc = cxm.annular_specimen()
+    assert cxm.validate(doc) == []
+    doc["core"]["envelope"]["r_outer_mm"] -= 10.0
+    assert any(e.startswith("R25d") for e in cxm.validate(doc))
+
+
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")

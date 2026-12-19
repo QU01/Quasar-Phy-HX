@@ -45,11 +45,13 @@ from pathlib import Path
 
 import numpy as np
 
+import annular_hx as ax
 import contract_hx as ct
 import cycle_match as cm
 import design_space_hx as ds
 import geometry_hx as geo
 import optimizer_hx as op
+import package_hx as pk
 import report_hx as rp
 import cli_style as ui
 import l1_hx as l1
@@ -156,6 +158,71 @@ def _envelope(text: str) -> tuple:
         raise SpecError("--envelope is width,height,flow_length in metres, "
                         "all positive")
     return parts
+
+
+def wrap_inputs(args, mech: str) -> dict | None:
+    """The wrap-around package the user declared, or None for a box.
+
+    `--annulus` REPLACES `--envelope`: it is the same ninth number - the
+    space the machine is allowed - stated as a bore, a rim and a length
+    instead of three sides. Giving both is two definitions of one
+    envelope and is refused, which is H11's rule applied to a new flag.
+    """
+    text = getattr(args, "annulus", None)
+    files = {k: getattr(args, f"wrap_{k}", None)
+             for k in ("combustor", "turbine", "compressor")}
+    if text is None:
+        if any(files.values()):
+            raise SpecError(
+                "--wrap-combustor, --wrap-turbine and --wrap-compressor "
+                "place a recuperator AROUND those machines and need "
+                "--annulus to say how much room it has (use `fit` for "
+                "the bore to take it from the combustor)")
+        return None
+    if mech != "recuperator":
+        raise SpecError(
+            f"--annulus winds a counterflow plate-fin stack around a "
+            f"microturbine; a {mech} is not one")
+    if getattr(args, "envelope", None) is not None:
+        raise SpecError(
+            "--annulus and --envelope are two definitions of the same "
+            "number - the space the exchanger may occupy - and only "
+            "one of them may be given")
+    if getattr(args, "port_diameter_hot", None) or getattr(
+            args, "port_diameter_cold", None):
+        raise SpecError(
+            "an annular recuperator has no manifold pipes: its cold "
+            "side is served through two bore windows and its hot side "
+            "through its end faces, and both are charged to the budget "
+            "by the wrap itself. --port-diameter-* does not apply")
+    try:
+        cb = pk.read_combustor(files["combustor"]) \
+            if files["combustor"] else None
+        tb = pk.read_turbine(files["turbine"]) if files["turbine"] else None
+        cc = pk.read_compressor(files["compressor"]) \
+            if files["compressor"] else None
+        parts = [x.strip() for x in str(text).split(",")]
+        if len(parts) != 3:
+            raise SpecError("--annulus is r_inner,r_outer_max,length_max "
+                            "in metres; r_inner may be the word `fit`")
+        if parts[0].lower() == "fit":
+            if cb is None:
+                raise SpecError(
+                    "--annulus fit,... takes the bore from the combustor "
+                    "and needs --wrap-combustor to read it from")
+            parts[0] = repr(pk.bore_radius(cb))
+        ann = ax.parse_annulus(",".join(parts))
+    except (ax.AnnularError, pk.PackageError) as exc:
+        raise SpecError(str(exc)) from None
+    if cb is not None and ann.r_inner < pk.bore_radius(cb) - 1e-9:
+        raise SpecError(
+            f"the declared bore ({1e3 * ann.r_inner:.1f} mm) is smaller "
+            f"than the combustor flange plus its clearance "
+            f"({1e3 * pk.bore_radius(cb):.1f} mm): the combustor does "
+            "not go in. Use `--annulus fit,...` to take the bore from "
+            "the combustor file")
+    return {"annulus": ann, "combustor": cb, "turbine": tb,
+            "compressor": cc}
 
 
 def build_spec(mech: str, n: dict, ports: dict | None = None) -> ds.SizingSpec:
@@ -369,6 +436,13 @@ def run(args) -> dict:
 
     spec = build_spec(mech, numbers, ports)
 
+    # --- the wrap: the bore windows are charged BEFORE the search ---------
+    # Same rule as the manifolds below and for the same reason: the
+    # window drop does not depend on theta once its share is reserved.
+    wrap = wrap_inputs(args, mech)
+    if wrap is not None:
+        spec, _ = ax.header_reserve(spec, wrap["annulus"])
+
     # --- the manifold is charged to the budget BEFORE the search ----------
     # It has to be. The manifold drop does not depend on theta, so it is a
     # fixed toll on the same budget the core is spending; discovering it
@@ -479,7 +553,16 @@ def run(args) -> dict:
 
     # --- the manifold blocks join the record, so A5's picture is whole ----
     rec_core = rec
-    if manifolds:
+    package = None
+    if wrap is not None:
+        rec = ax.with_headers(rec, spec)
+        package = pk.builder(wrap["combustor"], wrap["turbine"],
+                             wrap["compressor"])
+        unresolved.append(
+            "the front duct from the compressor, the collector into the "
+            "nozzle ring and the exhaust cap are sized by an area rule "
+            "and their pressure losses are ABSENT, not zero")
+    elif manifolds:
         rec = rp.with_manifolds(rec, spec, manifolds)
     else:
         unresolved.append(
@@ -506,10 +589,33 @@ def run(args) -> dict:
     contract = None
     summary_5c = None
     out_dir = args.outdir or "phyhx_out"
-    if args.contract_out or args.step or args.stl:
-        emitted = geo.emit(fam, theta, spec, out_dir=out_dir)
+    package_doc = None
+    if args.contract_out or args.step or args.stl or wrap is not None:
+        emitted = geo.emit(fam, theta, spec, out_dir=out_dir,
+                           package=package)
         contract = emitted["contract"]
         written.update(emitted["written"])
+        if wrap is not None:
+            package_doc = contract["interfaces"]["package"]
+            out_pkg = getattr(args, "package_out", None) or str(
+                Path(out_dir) / "package.json")
+            written.update(pk.write(out_pkg, package_doc))
+            for fit in package_doc["fits"]:
+                if not fit["ok"]:
+                    note("package fit NOT met", fit["name"] + (
+                        f" ({fit['margin_mm']:+.1f} mm)"
+                        if "margin_mm" in fit else
+                        f" (overlap {fit['overlap_fraction']:.2f})"))
+            for c in package_doc["continuity"]:
+                if c["notice"]:
+                    note("port mismatch", f"{c['link']}: "
+                         f"{c['upstream']:.4g} against "
+                         f"{c['downstream']:.4g} {c['unit']}")
+            for k, v in package_doc["sibling_feasible"].items():
+                if v is False:
+                    note(f"the {k} file is not a feasible design",
+                         "its own tool marked it infeasible; the package "
+                         "is drawn around it all the same")
         if args.contract_out:
             Path(args.contract_out).parent.mkdir(parents=True, exist_ok=True)
             Path(args.contract_out).write_text(
@@ -533,6 +639,13 @@ def run(args) -> dict:
                     json.dumps(contract, indent=2, default=_plain),
                     encoding="utf-8")
                 written["contract"] = path
+            if wrap is not None:
+                note("--stl builds the FLAT patch",
+                     "layer 5c (HXDesigner / PicoGK) instantiates the "
+                     "unit-cell patch of the flat stack; the wound "
+                     "geometry of this run is annulus_sheets_C.stl and "
+                     "annulus_patch_C.stl, which are inspection meshes "
+                     "and not a printable part")
             mesh = build_5c(contract, path, out_dir, args.voxel,
                             args.patch, args.fin, note)
             written["stl_dir"] = out_dir if mesh["built"] else ""
@@ -540,13 +653,24 @@ def run(args) -> dict:
 
     if args.report:
         written["report"] = rp.write(
-            args.report, rec=rec, spec=spec, family=fam, theta=theta,
+            args.report, rec=rec, spec=_spec_for_report(spec),
+            family=fam, theta=theta,
             contract=contract, cycle=cycle_doc,
             life_hours=float(numbers.get("life_hours", 60_000.0)),
             unresolved=unresolved)
 
     if args.ports_out:
         doc = cycle_doc or _standalone_ports(rec, spec, mech)
+        if wrap is not None and contract is not None:
+            # Aggregates only (R3): where the four ports ARE, so that a
+            # sibling reading this file can bolt to them without
+            # opening the geometry contract.
+            doc = dict(doc)
+            doc["geometry_ref"] = {
+                **(doc.get("geometry_ref") or {}),
+                "envelope_kind": contract["core"]["envelope"]["kind"],
+                "annular_ports": contract["interfaces"]["annular_ports"],
+                "package": written.get("package")}
         Path(args.ports_out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.ports_out).write_text(
             json.dumps(doc, indent=2, default=_plain), encoding="utf-8")
@@ -608,6 +732,8 @@ def run(args) -> dict:
             numbers.get("effectiveness", 0.0))),
         "degraded": degraded, "unresolved": unresolved,
         "written": written, "geometry_5c": summary_5c,
+        "annulus": _annulus_summary(contract) if wrap is not None else None,
+        "package": package_doc,
         "fidelity": int(args.fidelity), "l0_l1_window": window,
         "fidelity_used": rec.get("fidelity_used", "L0"),
         "expensive_evaluations": expensive,
@@ -638,6 +764,32 @@ def run(args) -> dict:
     return summary
 
 
+def _spec_for_report(spec: ds.SizingSpec) -> ds.SizingSpec:
+    """The spec the page is drawn against. For a wound core the record
+    carries the header blocks, so the budget they are compared with is
+    the WHOLE one: the reserve goes back in, or the page would show the
+    headers spending money that had already been set aside for them."""
+    a = spec.annulus
+    if a is None:
+        return spec
+    return replace(spec, dp_budget_hot=spec.dp_budget_hot + a.header_dp_hot,
+                   dp_budget_cold=spec.dp_budget_cold + a.header_dp_cold)
+
+
+def _annulus_summary(contract: dict) -> dict:
+    env = contract["core"]["envelope"]
+    keys = ("r_inner_mm", "r_outer_mm", "r_base_mm", "n_periods",
+            "L_mm", "L_total_mm", "L_header_cold_in_mm",
+            "L_header_cold_out_mm", "bend_radius_min_mm",
+            "bend_radius_required_mm", "lean_inner_deg",
+            "lean_outer_deg", "sweep_deg")
+    par = contract["core"]["pattern"]["parity_annular_vs_flat"]
+    return {**{k: env[k] for k in keys},
+            "parity_worst": ax.parity_worst(par),
+            "header_dp": contract["interfaces"]["annular_ports"]
+            ["header_dp"]}
+
+
 def collect_numbers(args, degraded: list) -> tuple:
     """Read the numbers, and refuse a second definition of any of them.
 
@@ -651,6 +803,13 @@ def collect_numbers(args, degraded: list) -> tuple:
              if k in required + list(OPTIONAL_NUMBERS.get(mech, ()))
              + ["mass_max", "mdot_air", "mdot_coolant", "dp_liquid", "name"]
              and v is not None}
+    # The annulus IS the envelope number, in another shape. Its bounding
+    # box stands in the envelope's slot so that the count H11 measures
+    # is still nine, and `wrap_inputs` has already refused both at once.
+    wrap = wrap_inputs(args, mech)
+    if wrap is not None:
+        given["envelope"] = ",".join(
+            repr(float(x)) for x in wrap["annulus"].bounding_box)
 
     coupled = bool(args.ports_in or args.cycle)
     ports = cycle_doc = cycle_result = None
@@ -1043,8 +1202,26 @@ def _print_spec(mech: str, numbers: dict, spec: ds.SizingSpec, args,
                  f"cold {spec.dp_budget_cold:.0f} Pa "
                  f"({100 * spec.dp_budget_cold / spec.p_cold_in:.2f} %)"))
     rows.append(("dP margin", f"{100 * spec.dp_margin_target:.0f} %",))
-    rows.append(("Envelope", " x ".join(f"{d:.3f}" for d in spec.envelope)
-                 + " m"))
+    if spec.annulus is not None:
+        a = spec.annulus
+        rows.append(("Annulus", ui.c(
+            f"bore r {1e3 * a.r_inner:.1f} mm   rim r <= "
+            f"{1e3 * a.r_outer_max:.1f} mm   length <= "
+            f"{1e3 * a.length_max:.1f} mm", "val")
+            + ui.dim("   involute wrap")))
+        rows.append(("Bore windows", f"hot {a.header_dp_hot:.0f} Pa   "
+                     f"cold {a.header_dp_cold:.0f} Pa"
+                     + ui.dim("   reserved BEFORE the search; the dP "
+                              "budget above is what is left for the "
+                              "core")))
+        placed = [k for k in ("combustor", "turbine", "compressor")
+                  if getattr(args, f"wrap_{k}", None)]
+        if placed:
+            rows.append(("Wrapped around", ", ".join(placed)))
+    else:
+        rows.append(("Envelope", " x ".join(f"{d:.3f}"
+                                            for d in spec.envelope)
+                     + " m"))
     if spec.mass_max < 1e8:
         rows.append(("Mass cap", f"{spec.mass_max:.2f} kg"))
     rows.append(("Life target",
@@ -1153,6 +1330,29 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--offdesign-flow", type=float, default=None,
                    help="the eighth number of a radiator: the flow "
                         "multiplier of the contrast condition")
+
+    w = p.add_argument_group(
+        "wrap-around package (recuperator): the exchanger is wound into "
+        "an annulus around the combustor and the turbine")
+    w.add_argument("--annulus", type=str, default=None,
+                   help="r_inner,r_outer_max,length_max in metres, IN "
+                        "PLACE OF --envelope. r_inner is the bore and "
+                        "may be the word `fit` to take it from "
+                        "--wrap-combustor")
+    w.add_argument("--wrap-combustor", default=None,
+                   help="a Phy-CB combustor.json carrying a "
+                        "`quasar-wrap-1` packaging block; fixes the bore "
+                        "and aligns the aft window with its air window")
+    w.add_argument("--wrap-turbine", default=None,
+                   help="a Phy-CT radial contract.json; places the "
+                        "wheel, the nozzle ring and the exhaust duct")
+    w.add_argument("--wrap-compressor", default=None,
+                   help="a Phy-CC geometry/impeller.json; places the "
+                        "impeller and its discharge")
+    w.add_argument("--package-out", default=None,
+                   help="where to write the phyhx-package-1 document "
+                        "(its layout is written next to it as .svg); "
+                        "default <outdir>/package.json")
 
     c = p.add_argument_group("cycle coupling")
     c.add_argument("--cycle", default=None, choices=("c30",),
@@ -1514,6 +1714,40 @@ def show(summary: dict) -> None:
     ui.kv("mass", f"{summary['mass_kg']:10.2f}", "kg")
     ui.kv("pumping power", f"{summary['pumping_power_W']:10.1f}", "W",
           "weighed by the declared fan and pump efficiencies")
+
+    ann = summary.get("annulus")
+    if ann:
+        ui.section("The wrap - the same core, wound around the machine")
+        ui.kv("annulus", f"r {ann['r_inner_mm']:.1f} to "
+              f"{ann['r_outer_mm']:.1f}", "mm",
+              f"{ann['n_periods']} layer pairs on a base circle of "
+              f"{ann['r_base_mm']:.1f} mm; sheets sweep "
+              f"{ann['sweep_deg']:.0f} deg")
+        ui.kv("length", f"{ann['L_total_mm']:10.1f}", "mm",
+              f"core {ann['L_mm']:.1f} + bore windows "
+              f"{ann['L_header_cold_in_mm']:.1f} (front, cold in) and "
+              f"{ann['L_header_cold_out_mm']:.1f} (aft, cold out)")
+        ui.kv("bend radius at bore", f"{ann['bend_radius_min_mm']:10.1f}",
+              "mm", f"the fin needs {ann['bend_radius_required_mm']:.1f} "
+              "mm [M]")
+        ui.kv("wrap parity", f"{100 * ann['parity_worst']:10.2e}", "%",
+              "worst of area, perimeter, arc and gap on the mapped cell "
+              "against the flat one; this is what licenses keeping the "
+              "UA above")
+        pkg = summary.get("package") or {}
+        env = pkg.get("envelope") or {}
+        if env:
+            ui.kv("package", f"{env['length_mm']:.0f} x "
+                  f"{2 * env['r_max_mm']:.0f}", "mm",
+                  f"{1e3 * env['volume_m3']:.1f} L cylinder around "
+                  f"{', '.join(env['bore_used_by']) or 'the exchanger'}; "
+                  f"{100 * env['core_volume_fraction']:.0f} % of it is "
+                  "heat-transfer matrix")
+        for fit in pkg.get("fits") or []:
+            val = (f"{fit['margin_mm']:+10.1f}" if "margin_mm" in fit
+                   else f"{fit['overlap_fraction']:10.2f}")
+            ui.kv("fit" if fit["ok"] else "FIT NOT MET", val,
+                  "mm" if "margin_mm" in fit else "", fit["name"])
 
     life = summary.get("life") or {}
     if life.get("life_h") is not None:

@@ -68,6 +68,7 @@ from interfaces_hx import (ContractError, InfeasibleDesign, LocalState,
                            SurfaceGeometry)
 
 import fin_geometry as fg                    # noqa: E402
+import annular_hx as ax                      # noqa: E402
 
 # --- frozen numbers of this module -------------------------------------------
 
@@ -144,6 +145,12 @@ class SizingSpec:
     flow_envelope: tuple[float, ...] = (1.0, 1.25, 0.55)
     t_hot_in_envelope: tuple[float, ...] = ()
     dp_margin_target: float = 0.85   # fraction of budget a design may eat
+    #: An ANNULAR envelope, declared instead of a box: the core is bent
+    #: into an involute wrap around the bore `annulus.r_inner` and the
+    #: three box constraints are replaced by three annular ones. `None`
+    #: is the box every existing spec poses, and is what keeps them
+    #: bit-identical. The object is frozen, so the spec stays hashable.
+    annulus: ax.AnnulusSpec | None = None
 
     def capacity_rates(self, cp_hot: float, cp_cold: float) -> tuple:
         return self.m_dot_hot * cp_hot, self.m_dot_cold * cp_cold
@@ -1131,9 +1138,27 @@ def constraint_names(family: FamilyPlugin, spec: SizingSpec) -> tuple:
             "gA_sigma_cold", "gA_pinch", "gA_closure_in_range"]
     base += sorted(family.manufacturability(
         0.5 * (family.bounds[:, 0] + family.bounds[:, 1])).keys())
-    base += ["gC_dp_hot_budget", "gC_dp_cold_budget", "gC_envelope_width",
-             "gC_envelope_height", "gC_envelope_length", "gC_mass_max"]
+    base += ["gC_dp_hot_budget", "gC_dp_cold_budget"]
+    # One envelope or the other, never both: an annulus has no width and
+    # no height to be inside of, and scoring a round core against the box
+    # it happens to fit in would rank a comfortably satisfied bounding
+    # box above the bend radius that actually stopped the design.
+    base += (list(_annular_names(family))
+             if getattr(spec, "annulus", None) is not None
+             else ["gC_envelope_width", "gC_envelope_height",
+                   "gC_envelope_length"])
+    base += ["gC_mass_max"]
     return tuple(base)
+
+
+def _annular_names(family: FamilyPlugin) -> tuple:
+    if family.family_id != ax.WRAP_FAMILY:
+        raise ContractError(
+            f"an annular envelope was declared for family "
+            f"{family.family_id!r}; the involute wrap is defined for "
+            f"{ax.WRAP_FAMILY!r} only, because it bends a stack of flat "
+            "layers and nothing else in the design space is one")
+    return ax.CONSTRAINT_NAMES
 
 
 def constraints(family: FamilyPlugin, rec: dict, spec: SizingSpec,
@@ -1164,11 +1189,15 @@ def constraints(family: FamilyPlugin, rec: dict, spec: SizingSpec,
 
     dp_h = rec["dp_hot"].total / max(spec.dp_budget_hot, 1e-9)
     dp_c = rec["dp_cold"].total / max(spec.dp_budget_cold, 1e-9)
-    w, h, l = core.dimensions
-    ew, eh, el = spec.envelope
-    g += [dp_h - spec.dp_margin_target, dp_c - spec.dp_margin_target,
-          w / ew - 1.0, h / eh - 1.0, l / el - 1.0,
-          core.mass / spec.mass_max - 1.0]
+    g += [dp_h - spec.dp_margin_target, dp_c - spec.dp_margin_target]
+    if spec.annulus is not None:
+        _annular_names(family)
+        g += ax.constraints(ax.evaluate_core(core, spec))
+    else:
+        w, h, l = core.dimensions
+        ew, eh, el = spec.envelope
+        g += [w / ew - 1.0, h / eh - 1.0, l / el - 1.0]
+    g += [core.mass / spec.mass_max - 1.0]
     return np.array(g, dtype=float)
 
 

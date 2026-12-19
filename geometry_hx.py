@@ -60,6 +60,7 @@ for extra in (str(ROOT), str(ROOT / "validation")):
     if extra not in sys.path:
         sys.path.insert(0, extra)
 
+import annular_hx as ax                         # noqa: E402
 import design_space_hx as ds                    # noqa: E402
 import uncertainty_hx as uq                     # noqa: E402
 from contract_hx import (PARITY_TOLERANCE, SCHEMA_ID, SCHEMA_MAJOR,   # noqa
@@ -303,8 +304,17 @@ MATERIAL_BY_ROUTE = {"vacuum_brazing": "SS347", "cab_brazing": "AL3003"}
 
 
 def build_contract(family, theta, spec, out_dir: str = "geometry_out",
-                   metal: str | None = None) -> dict:
-    """A verified design in, a valid `phyhx-1` out - or a typed refusal."""
+                   metal: str | None = None,
+                   package: dict | None = None) -> dict:
+    """A verified design in, a valid `phyhx-1` out - or a typed refusal.
+
+    When the spec declares an annulus the SAME flat core is published,
+    bent: `core.envelope.kind` becomes `annulus_involute`, the four
+    ports become surfaces on the bore and the two faces, and the parity
+    of the wrap is measured and written beside the pattern lock.
+    `package` optionally places the exchanger in a machine frame (see
+    `package_hx`); without it the ports are in the exchanger's own.
+    """
     if metal:
         family.metal = metal
     q = quantise(family, theta, spec)
@@ -322,6 +332,7 @@ def build_contract(family, theta, spec, out_dir: str = "geometry_out",
 
     t_min = _thinnest_feature(family, th)
     bands = rec["bands"]
+    annular = _annular(family, rec, spec, package)
 
     doc = {
         "schema": {"id": SCHEMA_ID, "major": SCHEMA_MAJOR,
@@ -349,8 +360,9 @@ def build_contract(family, theta, spec, out_dir: str = "geometry_out",
             "source": "phy-hx L0 enthalpy marcher, layer 5a quantised",
         },
         "core": {
-            "envelope": {"kind": "box", "L_mm": 1e3 * l, "W_mm": 1e3 * w,
-                         "H_mm": 1e3 * h},
+            "envelope": (annular["envelope"] if annular else
+                         {"kind": "box", "L_mm": 1e3 * l, "W_mm": 1e3 * w,
+                          "H_mm": 1e3 * h}),
             "flow_arrangement": "counterflow",
             "n_passes": 1,
             "pattern": {
@@ -364,6 +376,8 @@ def build_contract(family, theta, spec, out_dir: str = "geometry_out",
                 "parity_vs_L0": {k: parity[k] for k in
                                  ("A_hot_err", "A_cold_err", "V_err",
                                   "tolerance")},
+                **({"parity_annular_vs_flat": annular["parity"]}
+                   if annular else {}),
             },
             "compliance_strategy": "brazed_rigid",
             "expansion_joint": None,
@@ -372,7 +386,7 @@ def build_contract(family, theta, spec, out_dir: str = "geometry_out",
             _side_block("hot", rec, core.geom_hot, family, "hot", bands),
             _side_block("cold", rec, core.geom_cold, family, "cold", bands),
         ],
-        "headers": {
+        "headers": annular["headers"] if annular else {
             "hot": {"kind": "tank_D", "D_mm": 60.0, "t_wall_mm": 2.0,
                     "ligament_efficiency": 0.42,
                     "n_openings": int(cell["counts"][1])},
@@ -381,14 +395,16 @@ def build_contract(family, theta, spec, out_dir: str = "geometry_out",
                      "n_openings": int(cell["counts"][1])},
             "joint_to_core": "brazed_lap",
         },
-        "manifolds": {
+        "manifolds": annular["manifolds"] if annular else {
             "hot": {"inlet": {"DN": 80, "standard": "EN1092-1"},
                     "outlet": {"DN": 80}},
             "cold": {"inlet": {"DN": 80}, "outlet": {"DN": 80}},
             "distributor": None,
             "maldistribution_target": 0.05,
         },
-        "frame_casing": {"kind": "welded_box", "t_shell_mm": 3.0,
+        "frame_casing": {"kind": ("annular_shell" if annular
+                                  else "welded_box"),
+                         "t_shell_mm": 3.0,
                          "insulation_mm": 25,
                          "mount": "three_point_floating",
                          "envelope_limit_mm": [1e3 * x
@@ -436,10 +452,13 @@ def build_contract(family, theta, spec, out_dir: str = "geometry_out",
             "life": {"target_h": 45000, "overhaul_h": 11000},
         },
         "interfaces": {"flanges": "EN1092-1", "nozzle_loads": "per EN 13445",
-                       "threads": None},
+                       "threads": None,
+                       **({"annular_ports": annular["ports"],
+                           "package": annular["package"]}
+                          if annular else {})},
         "cfd": {"cases": _cfd_cases(cell)},
         "manufacturing": _manufacturing(family, route, t_min, cell, parity,
-                                        out_dir),
+                                        out_dir, annular),
         "provenance": {
             "closure_hot": family.closure_ids["hot"],
             "closure_cold": family.closure_ids["cold"],
@@ -449,10 +468,103 @@ def build_contract(family, theta, spec, out_dir: str = "geometry_out",
             "long_conduction_model": "kroeger_balanced",
             "band_basis": "mixed",
             "quantisation": {"moved": q["moved"], "notes": q["notes"]},
+            **({"annular_wrap": annular["provenance"]} if annular else {}),
         },
         "run_meta": _run_meta(),
     }
     return _plain(doc)
+
+
+def _annular(family, rec, spec, package: dict | None) -> dict | None:
+    """The blocks an annular envelope adds, or None for a box.
+
+    Nothing here re-rates the core. The wrap is an isometry of the flat
+    stack (see `annular_hx`), so what is added is geometry and the two
+    header drops - and the parity that licenses saying so, measured on
+    the mapped cell rather than assumed from the algebra.
+    """
+    if getattr(spec, "annulus", None) is None:
+        return None
+    if family.family_id != ax.WRAP_FAMILY:
+        raise GeometryError(
+            f"an annular envelope was declared for family "
+            f"{family.family_id!r}; the involute wrap is defined for "
+            f"{ax.WRAP_FAMILY!r} only")
+    info = ax.evaluate_core(rec["core"], spec)
+    wrap = info["wrap"]
+    if not wrap.closes:
+        raise GeometryError(
+            f"the stack is {1e3 * wrap.stack_circumference:.1f} mm tall "
+            f"and the bore is {1e3 * 2 * math.pi * wrap.r_inner:.1f} mm "
+            "round: it cannot close on an involute. This is "
+            "gC_annulus_bend_radius violated, and a contract is not "
+            "emitted for a core that cannot be wound")
+    par = ax.annular_parity(rec["core"], wrap)
+    par["tolerance"] = PARITY_TOLERANCE
+    if ax.parity_worst(par) > PARITY_TOLERANCE:
+        raise GeometryError(
+            f"the wrapped cell differs from the flat one by "
+            f"{100 * ax.parity_worst(par):.3f} %, above the "
+            f"{100 * PARITY_TOLERANCE:g} % lock: the bend is too tight "
+            "for the areas the thermal model used to still be the areas "
+            "that get built")
+    package = package or {}
+    if callable(package.get("build")):
+        # The machine stack depends on the lengths of the core that is
+        # emitted - the SNAPPED one - so it is built here, on `info`,
+        # and not by the caller on the optimizer's continuous theta.
+        package = package["build"](info, spec)
+    ports = ax.ports_block(info, spec,
+                           z_offset=float(package.get("z_front_m", 0.0)),
+                           mates=package.get("mates"))
+    # The two outlets are the rating's, not the spec's: temperature
+    # from the last marching segment, pressure from the six blocks plus
+    # the header drop the wrap adds on that side.
+    segs = rec.get("segments") or []
+    if segs:
+        ports["cold_out"]["T0_K"] = float(segs[-1].t_cold_out)
+        ports["hot_out"]["T0_K"] = float(segs[-1].t_hot_out)
+    ports["cold_out"]["P0_Pa"] = float(
+        spec.p_cold_in - rec["dp_cold"].total - info["header_dp_cold"])
+    ports["hot_out"]["P0_Pa"] = float(
+        spec.p_hot_in - rec["dp_hot"].total - info["header_dp_hot"])
+    n_open = int(round(info["n_periods"]))
+    win = info["windows"]
+    return {
+        "info": info,
+        "envelope": ax.envelope_block(info),
+        "parity": par,
+        "ports": ports,
+        "package": package.get("stack"),
+        "headers": {
+            "hot": {"kind": "open_annular_face", "t_wall_mm": 2.0,
+                    "ligament_efficiency": 0.42, "n_openings": n_open},
+            "cold": {"kind": "bore_window", "t_wall_mm": 2.0,
+                     "ligament_efficiency": 0.42, "n_openings": n_open,
+                     "L_in_mm": 1e3 * win["in"]["length"],
+                     "L_out_mm": 1e3 * win["out"]["length"]},
+            "joint_to_core": "brazed_lap",
+        },
+        "manifolds": {
+            "hot": {"inlet": {"kind": "annular_face", "end": "aft"},
+                    "outlet": {"kind": "annular_face", "end": "front"}},
+            "cold": {"inlet": {"kind": "bore_window", "end": "front"},
+                     "outlet": {"kind": "bore_window", "end": "aft"}},
+            "distributor": {"kind": "fin_free_zone",
+                            "aspect_min": ax.HEADER_ASPECT_MIN},
+            "maldistribution_target": 0.05,
+        },
+        "provenance": {
+            "map": "involute of one base circle; layers located by "
+                   "rotation, points inside a layer by normal offset",
+            "bend_radius_rule":
+                f"[M] {ax.BEND_RADIUS_OVER_PITCH:g} layer pitches",
+            "header_model": ports["header_dp"]["marks"],
+            "header_reserve": {"cold": ax.HEADER_RESERVE_COLD,
+                               "hot": ax.HEADER_RESERVE_HOT},
+            "rerated_after_wrap": False,
+        },
+    }
 
 
 def _side_block(sid, rec, geom, family, tag, bands) -> dict:
@@ -518,7 +630,8 @@ def _cfd_cases(cell: dict) -> list:
     ]
 
 
-def _manufacturing(family, route, t_min, cell, parity, out_dir) -> dict:
+def _manufacturing(family, route, t_min, cell, parity, out_dir,
+                   annular: dict | None = None) -> dict:
     prod = parity["counts_product"]
     artifacts = [
         {"id": "cell_A", "lod": "A", "format": "step",
@@ -528,6 +641,16 @@ def _manufacturing(family, route, t_min, cell, parity, out_dir) -> dict:
         {"id": "patch_C", "lod": "C", "format": "step",
          "path": os.path.join(out_dir, "patch_C.step")},
     ]
+    if annular:
+        # Inspection geometry of the WRAP, pure NumPy, so it exists on a
+        # machine with neither CadQuery nor .NET. LOD-C both: the sheet
+        # file carries no fins and the patch is bounded by rule.
+        artifacts += [
+            {"id": "annulus_sheets_C", "lod": "C", "format": "stl",
+             "path": os.path.join(out_dir, "annulus_sheets_C.stl")},
+            {"id": "annulus_patch_C", "lod": "C", "format": "stl",
+             "path": os.path.join(out_dir, "annulus_patch_C.stl")},
+        ]
     not_repr = [
         f"the full core: {prod} cells would be roughly "
         f"{prod * 24:,} B-rep faces. Layer 5a never emits LOD-D, and on a "
@@ -546,6 +669,19 @@ def _manufacturing(family, route, t_min, cell, parity, out_dir) -> dict:
             "PARAMETERS, so a cut louver in the cell would be geometry no "
             "consumer reads. It becomes real when the unit_cell CFD case "
             "runs in F7, and the MINOR goes up then")
+    if annular:
+        not_repr += [
+            "the distributor internals of the two fin-free zones: the "
+            "turning strips that spread the bore-window flow over the "
+            "sheet are sized by a declared aspect rule, not drawn",
+            "the bulkhead between the two bore windows and the aft dome "
+            "that turns the exhaust into the hot face: they belong to "
+            "the package, and `interfaces.annular_ports` is what they "
+            "bolt to",
+            "a printable annulus: layer 5c (PicoGK) builds the FLAT "
+            "unit-cell patch of this same pattern. The wrapped STLs "
+            "listed here are inspection geometry",
+        ]
     if not HAS_CADQUERY:
         not_repr.append(
             "STEP: CadQuery is not installed in this environment, so no "
@@ -672,6 +808,11 @@ def envelope_cad(doc: dict):                             # pragma: no cover
     if not HAS_CADQUERY:
         return None
     e = doc["core"]["envelope"]
+    if e.get("kind") == ax.ENVELOPE_KIND:
+        # The annulus the wrapped core occupies, headers included, on
+        # the machine axis. Still LOD-B: an envelope, not a core.
+        return (cq.Workplane("XY").circle(e["r_outer_mm"])
+                .circle(e["r_inner_mm"]).extrude(e["L_total_mm"]))
     return cq.Workplane("XY").box(e["W_mm"], e["L_mm"], e["H_mm"],
                                   centered=False)
 
@@ -771,9 +912,11 @@ def export_step(shape, path: str) -> str | None:
 
 
 def emit(family, theta, spec, out_dir: str = "geometry_out",
-         metal: str | None = None) -> dict:
+         metal: str | None = None, package: dict | None = None,
+         patch: tuple = (2, 6, 2)) -> dict:
     """Build, validate, export. The one entry point a consumer needs."""
-    doc = build_contract(family, theta, spec, out_dir=out_dir, metal=metal)
+    doc = build_contract(family, theta, spec, out_dir=out_dir, metal=metal,
+                         package=package)
     errs = validate(doc)
     if errs:
         raise GeometryError(
@@ -789,9 +932,37 @@ def emit(family, theta, spec, out_dir: str = "geometry_out",
             envelope_cad(doc), os.path.join(out_dir, "envelope_B.step"))
         written["patch_C"] = export_step(
             patch_cad(doc, cell), os.path.join(out_dir, "patch_C.step"))
+    mesh_parity = None
+    if getattr(spec, "annulus", None) is not None:
+        mesh_parity = _emit_annular_meshes(family, doc, spec, out_dir,
+                                           patch, written)
     return {"contract": doc, "cell": cell, "written": written,
             "cad_parity": cad_parity(doc, cell),
+            "annular_mesh_parity": mesh_parity,
             "hash": contract_hash(doc)}
+
+
+def _emit_annular_meshes(family, doc, spec, out_dir, patch,
+                         written: dict) -> dict:
+    """The wrapped sheets and the wrapped patch, as binary STL in mm.
+
+    Re-derived from the CONTRACT's design vector, not from whatever the
+    caller still has in memory: what is meshed is what was published.
+    """
+    th = np.array(doc["design_vector"]["values"])
+    rec = ds.evaluate(family, th, spec)
+    info = ax.evaluate_core(rec["core"], spec)
+    sheets = ax.sheets_mesh(info, family.plate_thickness)
+    written["annulus_sheets_C"] = ax.write_stl(
+        os.path.join(out_dir, "annulus_sheets_C.stl"), sheets,
+        name="phy-hx annulus sheets (mm)")
+    pm = ax.patch_mesh(info, rec["core"], n=patch)
+    written["annulus_patch_C"] = ax.write_stl(
+        os.path.join(out_dir, "annulus_patch_C.stl"), pm["triangles"],
+        name="phy-hx annulus patch (mm)")
+    return {k: pm[k] for k in ("volume_mesh_m3", "volume_analytic_m3",
+                               "volume_err", "cells", "n", "note")} | {
+        "sheet_triangles": int(len(sheets))}
 
 
 # =============================================================================
@@ -938,6 +1109,67 @@ def selftest() -> int:
         f"{BREP_CELL_CEILING}-cell B-rep ceiling, so the refusal comes "
         "from a rule and not from the machine running out of memory",
         refused or not HAS_CADQUERY)
+
+    # Y10..Y13 - THE ANNULAR ENVELOPE. The same family and the same
+    # physics, wound around the machine axis.
+    fam_w, th_w, spec_w = ax.reference_case()
+    doc_w = build_contract(fam_w, th_w, spec_w)
+    e_w = validate(doc_w)
+    env_w = doc_w["core"]["envelope"]
+    chk(f"Y10 a plate-fin core wound into an involute annulus "
+        f"(r {env_w.get('r_inner_mm', 0):.0f}-"
+        f"{env_w.get('r_outer_mm', 0):.0f} mm, "
+        f"{env_w.get('n_periods', 0)} layer pairs) is a VALID phyhx-1 "
+        f"({len(e_w)} errors) and carries its four annular ports",
+        e_w == [] and env_w["kind"] == ax.ENVELOPE_KIND
+        and set(doc_w["interfaces"]["annular_ports"])
+        >= {"cold_in", "cold_out", "hot_in", "hot_out"})
+    for e in e_w[:6]:
+        print(f"       annular: {e}")
+
+    # Y11 - the wrap did not touch the physics. The flat twin is the
+    # same theta against the same spec with the annulus taken off.
+    from dataclasses import replace as _replace
+    doc_f = build_contract(fam_w, th_w, _replace(spec_w, annulus=None))
+    same = all(doc_w["derived"][k] == doc_f["derived"][k]
+               for k in ("UA_W_per_K", "NTU", "epsilon", "dp_hot_Pa",
+                         "dp_cold_Pa", "m_core_kg"))
+    par_w = doc_w["core"]["pattern"]["parity_annular_vs_flat"]
+    chk(f"Y11 the wound core publishes the SAME UA, effectiveness, "
+        f"drops and mass as its flat twin "
+        f"({doc_w['derived']['UA_W_per_K']:.2f} W/K), licensed by a "
+        f"measured wrap parity of {100 * ax.parity_worst(par_w):.1e} % "
+        f"against the {100 * PARITY_TOLERANCE:g} % lock",
+        same and ax.parity_worst(par_w) <= PARITY_TOLERANCE
+        and doc_w["core"]["pattern"]["counts"]
+        == doc_f["core"]["pattern"]["counts"])
+
+    # Y12 - a stack that cannot close is REFUSED, not emitted bent.
+    tight = _replace(spec_w, annulus=_replace(spec_w.annulus,
+                                              r_inner=0.05))
+    try:
+        build_contract(fam_w, th_w, tight)
+        refused_w = False
+    except GeometryError:
+        refused_w = True
+    chk("Y12 the same core asked to wind into a 50 mm bore is a typed "
+        "refusal: no contract is written for a stack taller than the "
+        "bore is round", refused_w)
+
+    # Y13 - the annulus can be LOOKED AT without CadQuery or .NET.
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        out_w = emit(fam_w, th_w, spec_w, out_dir=tmp)
+        stl = sorted(f for f in os.listdir(tmp) if f.endswith(".stl"))
+        sizes = [os.path.getsize(os.path.join(tmp, f)) for f in stl]
+        listed = {a["id"] for a in out_w["contract"]["manufacturing"]
+                  ["artifacts"]}
+    chk(f"Y13 emit() writes the wound geometry as {stl} "
+        f"({sum(sizes) / 1e6:.1f} MB, pure NumPy) and the contract "
+        "lists both as LOD-C artifacts",
+        stl == ["annulus_patch_C.stl", "annulus_sheets_C.stl"]
+        and min(sizes) > 1000
+        and {"annulus_sheets_C", "annulus_patch_C"} <= listed)
 
     # Y7 - the contract is bit-reproducible.
     h1 = contract_hash(build_contract(fam_r, th_r, spec_r))

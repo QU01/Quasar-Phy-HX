@@ -657,6 +657,102 @@ def _card(title: str, svg: str, why: str) -> str:
             f'<p class="why">{why}</p></div>')
 
 
+def _wrap_section(n: int, info: dict, contract: dict | None) -> str:
+    """The annulus on the page: what was wound, around what, and the
+    measurement that says the winding did not change the physics."""
+    import annular_hx as ax
+    import package_hx as pk
+    wrap = info["wrap"]
+    out = [f"<h2>{n} &#183; The wrap: the same core, wound around the "
+           "machine</h2>",
+           '<div class="lead">The parting sheets are involutes of one '
+           'base circle. Involutes of the same circle are parallel '
+           'curves, so the stack closes with no wedge and every layer '
+           'keeps its thickness from bore to rim: the flat core the '
+           'thermal model rated and the annulus drawn here have the '
+           'same frontal area, the same cells and the same metal. '
+           '<strong>Nothing above was re-rated for the wrap</strong>, '
+           'and the parity row below is the measurement that licenses '
+           'that.</div>', '<div class="grid">']
+    out.append(_card(
+        "Cross-section (looking aft)",
+        _svg(ax.fig_cross_section(info), 420, 420, "annular cross-section"),
+        f"{int(round(info['n_periods']))} layer pairs between r = "
+        f"{1e3 * wrap.r_inner:.0f} and {1e3 * wrap.r_outer:.0f} mm, on a "
+        f"base circle of {1e3 * wrap.r_base:.0f} mm. Not every sheet is "
+        "drawn; the ones that are, are where they are built."))
+    out.append(_card(
+        "Meridional section (half)",
+        _svg(ax.fig_meridional(info, 640, 420), 640, 420,
+             "meridional section"),
+        "Cold air enters and leaves through two windows in the bore and "
+        "is turned by a fin-free zone at each end; the exhaust goes "
+        "straight through, aft face to front face. Both header drops "
+        "were taken out of the budget before the search."))
+    out.append("</div>")
+    rows = ["<table><tr><th>quantity</th><th class='n'>value</th>"
+            "<th></th><th>mark</th><th>note</th></tr>"]
+    rows.append(_row("bore / rim radius",
+                     f"{1e3 * wrap.r_inner:.1f} / {1e3 * wrap.r_outer:.1f}"
+                     " mm", "", "[S]",
+                     f"limit {1e3 * info['annulus'].r_outer_max:.1f} mm"))
+    rows.append(_row("overall length", f"{1e3 * info['length_total']:.1f} "
+                     "mm", "", "[S]",
+                     f"core {1e3 * info['length_core']:.1f} mm; limit "
+                     f"{1e3 * info['annulus'].length_max:.1f} mm"))
+    rows.append(_row("bend radius at the bore",
+                     f"{1e3 * wrap.bend_radius_min:.1f} mm", "", "[M]",
+                     f"the fin needs {1e3 * info['bend_radius_required']:.1f}"
+                     f" mm ({ax.BEND_RADIUS_OVER_PITCH:g} layer pitches)"))
+    rows.append(_row("bore-window drop (cold)",
+                     f"{info['header_dp_cold']:.0f} Pa", "", "[M]",
+                     f"of {info['header_dp_cold_reserved']:.0f} Pa "
+                     "reserved; textbook K factors"))
+    rows.append(_row("fin-free zone drop (hot)",
+                     f"{info['header_dp_hot']:.0f} Pa", "", "[M]",
+                     f"of {info['header_dp_hot_reserved']:.0f} Pa "
+                     "reserved; plain-gap friction"))
+    par = ((contract or {}).get("core", {}).get("pattern", {})
+           .get("parity_annular_vs_flat"))
+    if par:
+        rows.append(_row(
+            "wrap parity (worst)", f"{100 * ax.parity_worst(par):.2e} %",
+            "", "[V]", "mapped cell against flat cell: area, wetted "
+            "perimeter, sheet arc, sheet gap; lock 0.5 %"))
+    out.append("".join(rows) + "</table>")
+
+    pkg = (contract or {}).get("interfaces", {}).get("package")
+    if pkg:
+        env = pkg["envelope"]
+        out.append("<h3>The package</h3>")
+        out.append(_card(
+            "Machine layout (meridional, both halves)",
+            _svg(pk.fig_layout(pkg), 760, 440, "package layout"),
+            f"Datum: {_esc(pkg['frame']['datum'])}. The package cylinder "
+            f"is {env['length_mm']:.0f} mm long and "
+            f"{2 * env['r_max_mm']:.0f} mm across "
+            f"({1e3 * env['volume_m3']:.1f} L); "
+            f"{100 * env['core_volume_fraction']:.0f} % of it is "
+            "heat-transfer matrix. Turbine, compressor and combustor "
+            "silhouettes are schematic: their own contracts carry the "
+            "real profiles."))
+        if pkg["fits"]:
+            t = ["<table><tr><th>fit</th><th class='n'>margin</th>"
+                 "<th></th><th>mark</th><th>note</th></tr>"]
+            for f in pkg["fits"]:
+                val = (f"{f['margin_mm']:+.1f} mm" if "margin_mm" in f
+                       else f"overlap {f['overlap_fraction']:.2f}")
+                t.append(_row(f["name"], val,
+                              "OK" if f["ok"] else "NOT MET", f["mark"],
+                              f.get("note", "")))
+            out.append("".join(t) + "</table>")
+        out.append("<p class='why'>Not resolved by the package: "
+                   + _esc("; ".join(pkg["not_resolved"])) + ".</p>")
+        for note in pkg["notes"]:
+            out.append(f"<p class='why'>{_esc(note)}</p>")
+    return "".join(out)
+
+
 def build(rec: dict, spec: ds.SizingSpec, family, theta,
           contract: dict | None = None, cycle: dict | None = None,
           life_hours: float = 60_000.0, unresolved: list | None = None,
@@ -828,8 +924,13 @@ def build(rec: dict, spec: ds.SizingSpec, family, theta,
                      "into</h2>")
         parts.append(_cycle_section(cycle))
 
-    # --- traceability -------------------------------------------------------
+    # --- the wrap -----------------------------------------------------------
     n = 5 if cycle is not None else 4
+    if rec.get("annular") is not None:
+        parts.append(_wrap_section(n, rec["annular"], contract))
+        n += 1
+
+    # --- traceability -------------------------------------------------------
     parts.append(f"<h2>{n} &#183; Traceability</h2>")
     parts.append("<h3>The design vector</h3><table>"
                  "<tr><th>#</th><th>name</th><th class='n'>value</th>"

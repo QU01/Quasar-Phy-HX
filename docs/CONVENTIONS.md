@@ -1299,6 +1299,71 @@ blocker.** A gate that passes the day it is written is measuring the
 author's optimism. Ours blocks on seven, and each one is a decision to
 be taken in the open: fix it, or ship v0.1 with it declared.
 
+## 18. The wrap: one core, wound around the machine
+
+*Appended after the freeze. Nothing above is reworded; where this section
+touches an earlier rule it says which.*
+
+**W1 - The wrap is an isometry, and the thermal model is not re-rated.**
+The parting sheets of an annular core are involutes of one base circle
+of radius `r_b`. Involutes of a common base circle are equidistant, so
+the plate pitch is the flat one at every radius. Bending the stack maps
+`H = 2*pi*r_b` and `W = (r_o^2 - r_i^2)/(2*r_b)`, hence
+`W*H = pi*(r_o^2 - r_i^2)`. The wound core has the frontal area, the
+surface and the metal of its flat twin, and `evaluate` is called on the
+flat twin unchanged. What is claimed is measured: the contract carries
+`parity_annular_vs_flat` under the same 0.5 % lock as CAD parity.
+
+**W2 - Three constraints are swapped, none is added.** With an annulus
+the three box terms (`gC_envelope_*`) become `gC_annulus_outer_radius`,
+`gC_annulus_bend_radius` and `gC_annulus_length`. The count of `g` does
+not move, so every layer above the design space is untouched.
+
+**W3 - The annulus is the ninth number, not a tenth.** H11 gives the
+recuperator exactly nine numbers. `--annulus` stands in the `--envelope`
+slot and the two are mutually exclusive; the bounding box of the annulus
+is what is reported where an envelope is expected.
+
+**W4 - The windows are paid for before the search.** Cold air reaches
+and leaves the matrix through two windows in the bore. Their length and
+their pressure drop are taken out of the budgets BEFORE the optimizer
+runs (5 % + 5 %, `[M]`), exactly as P9 does for manifolds, and are shown
+as a row of the specification rather than as a degradation: a budget
+that is spent on purpose is not a degraded result.
+
+**W5 - The bend radius is a declared criterion.** The tightest bend is
+at the bore, `sqrt(r_i^2 - r_b^2)`, and must be at least four plate
+pitches `[M]`. A bore too small for the stack is REFUSED with the number
+that is missing; it is never clamped.
+
+**W6 - A wound contract is validated on its identities.** Rule R25
+checks the kind, the order of the radii, that the stack closes on an
+integer number of periods, that the sheet reaches the rim, that the
+parity is present and under the lock, the bend radius, the total length
+and the single-pass counterflow arrangement. Its broken contracts are a
+SEPARATE battery of seven: the battery of section 13 is still 26.
+
+**W7 - The package reads published JSON and nothing else.** P1 holds:
+`package_hx` imports no sibling. It reads the combustor's `packaging`
+block (schema `quasar-wrap-1`), the turbine's `phyct-radial-1` contract
+and the compressor's impeller document, places every part in one frame
+(datum: the turbine disc face, +z aft) and writes `phyhx-package-1`. A
+sibling that declares itself infeasible is used and NAMED in the notes.
+
+**W8 - A fit is a number with a margin and a mark; a miss is announced.**
+Each fit carries its value, its limit, its margin and `[S]` or `[M]`.
+An unmet fit, a port whose state differs from its mate by more than 5 %,
+and everything the stack does not resolve (duct, collector and cap
+losses, thermal growth, bore heat leak, shaft) are written into the
+document and the report. None of them is hidden by the layout drawing.
+
+**W9 - The wound meshes are for inspection.** `annulus_sheets_C.stl` and
+`annulus_patch_C.stl` are LOD-C (STL only, as for A, C and D) and show
+the wound parting sheets. Layer 5c still builds the flat patch; the
+sealing checks S1-S5 of section 15 say nothing about a wound part.
+
+---
+
 ---
 
 *Frozen 2026-08-27 (F0.4), amended during F0.1/F0.2 as measured data replaced

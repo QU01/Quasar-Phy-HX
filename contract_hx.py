@@ -229,6 +229,7 @@ def validate(doc: dict) -> list:
     _r17_manufacturing(doc, errs)
     _r22_headers_are_not_manifolds(doc, errs)
     _r24_provenance(doc, errs)
+    _r25_annular_envelope(doc, errs)
     return errs
 
 
@@ -748,6 +749,148 @@ def _r24_provenance(doc, errs):
             "somebody else, and the contract must say which one it carries")
 
 
+# --- R25: an envelope that says it was wound ---------------------------------
+
+#: The two envelope kinds a `phyhx-1` core may declare. `box` is the
+#: flat stack; `annulus_involute` is the same stack wound around the
+#: machine axis on involute parting sheets.
+ENVELOPE_KINDS = ("box", "annulus_involute")
+
+#: What an annular envelope must carry on top of `L_mm, W_mm, H_mm`.
+REQUIRED_ANNULUS = ("r_inner_mm", "r_outer_mm", "r_base_mm", "n_periods",
+                    "stack_period_mm", "bend_radius_min_mm",
+                    "bend_radius_required_mm", "L_header_cold_in_mm",
+                    "L_header_cold_out_mm", "L_total_mm")
+
+#: The measured errors of the wrap against the flat cell (R25e).
+ANNULAR_PARITY_KEYS = ("channel_area_err", "channel_perimeter_err",
+                       "sheet_arc_err", "sheet_gap_err", "rim_radius_err",
+                       "frontal_area_err")
+
+#: Relative slack on the three wrap identities. They are exact in the
+#: producer; this is what survives a millimetre round trip through JSON.
+ANNULUS_IDENTITY_RTOL = 1.0e-6
+
+
+def _r25_annular_envelope(doc, errs):
+    """An annular envelope is three identities, not three free radii.
+
+    A box can be any box. An annulus that claims to be the SAME core the
+    thermal model rated can not be any annulus: the stack has to close
+    on its base circle, the sheet has to reach the rim, and the two
+    together are what make `W * H = pi (r_o^2 - r_i^2)`. A document
+    whose radii were edited by hand - to fit a casing, say - still
+    carries the UA of the core that no longer fits inside it, and that
+    is the decoupling this rule rejects.
+    """
+    core = doc.get("core")
+    env = core.get("envelope") if isinstance(core, dict) else None
+    if not isinstance(env, dict):
+        return
+    kind = env.get("kind")
+    if kind not in ENVELOPE_KINDS:
+        errs.append(
+            f"R25a core.envelope.kind is {kind!r}, not one of "
+            f"{ENVELOPE_KINDS}: a reader that does not know how the "
+            "envelope is shaped cannot place the pattern in it")
+        return
+    if kind != "annulus_involute":
+        return
+
+    where = "core.envelope"
+    if not _keys(env, ("L_mm", "W_mm", "H_mm") + REQUIRED_ANNULUS, where,
+                 errs):
+        return
+    v = {k: _num(env, k, where, errs, lo=0.0)
+         for k in ("L_mm", "W_mm", "H_mm") + REQUIRED_ANNULUS}
+    if any(x is None for x in v.values()):
+        return
+    r_i, r_o, r_b = v["r_inner_mm"], v["r_outer_mm"], v["r_base_mm"]
+    if not 0.0 < r_b < r_i < r_o:
+        errs.append(
+            f"R25b the radii must be ordered r_base < r_inner < r_outer; "
+            f"got {r_b:g} / {r_i:g} / {r_o:g} mm. A base circle outside "
+            "the bore is a stack too tall to be wound into it")
+        return
+
+    def off(got, want):
+        return abs(got - want) > ANNULUS_IDENTITY_RTOL * max(abs(want), 1.0)
+
+    circ = 2.0 * math.pi * r_b
+    if off(v["H_mm"], circ) \
+            or off(v["n_periods"] * v["stack_period_mm"], circ):
+        errs.append(
+            f"R25c the stack does not close: H_mm = {v['H_mm']:.6g} and "
+            f"n_periods * stack_period_mm = "
+            f"{v['n_periods'] * v['stack_period_mm']:.6g} must both equal "
+            f"2 pi r_base_mm = {circ:.6g}. A stack that is not a whole "
+            "turn of its base circle leaves a wedge nobody rated")
+    if abs(v["n_periods"] - round(v["n_periods"])) > 1e-9 \
+            or v["n_periods"] < 1:
+        errs.append(
+            f"R25c n_periods is {v['n_periods']!r}; the wound stack is a "
+            "whole number of hot-plus-cold layer pairs")
+    if off(r_o * r_o - r_i * r_i, 2.0 * r_b * v["W_mm"]):
+        errs.append(
+            f"R25d the sheet does not reach the rim: r_outer^2 - r_inner^2 "
+            f"= {r_o * r_o - r_i * r_i:.6g} mm2 but 2 r_base W_mm = "
+            f"{2.0 * r_b * v['W_mm']:.6g} mm2. With the closing identity "
+            "this is W * H = pi (r_o^2 - r_i^2): the frontal area the "
+            "physics used and the annulus that gets built must be the "
+            "same number")
+    bend = math.sqrt(r_i * r_i - r_b * r_b)
+    if off(v["bend_radius_min_mm"], bend):
+        errs.append(
+            f"R25f bend_radius_min_mm is {v['bend_radius_min_mm']:.6g}; "
+            f"the involute's radius of curvature at the bore is "
+            f"sqrt(r_inner^2 - r_base^2) = {bend:.6g}")
+    elif v["bend_radius_min_mm"] < v["bend_radius_required_mm"] \
+            * (1.0 - ANNULUS_IDENTITY_RTOL):
+        errs.append(
+            f"R25f the sheet is bent to {v['bend_radius_min_mm']:.3g} mm "
+            f"at the bore and the fin needs "
+            f"{v['bend_radius_required_mm']:.3g} mm: a finned layer "
+            "wound tighter than that buckles its fins shut, and the "
+            "free-flow area in this document is the unbuckled one")
+    total = v["L_mm"] + v["L_header_cold_in_mm"] + v["L_header_cold_out_mm"]
+    if off(v["L_total_mm"], total):
+        errs.append(
+            f"R25g L_total_mm is {v['L_total_mm']:.6g} but the core plus "
+            f"its two bore windows is {total:.6g}: the length a "
+            "neighbour stacks against must include the headers")
+
+    if core.get("flow_arrangement") != "counterflow" \
+            or core.get("n_passes") != 1:
+        errs.append(
+            "R25h an involute wrap is single-pass counterflow by "
+            "construction - both streams run along the machine axis - "
+            f"and this core declares {core.get('flow_arrangement')!r} "
+            f"with n_passes = {core.get('n_passes')!r}")
+
+    par = (core.get("pattern") or {}).get("parity_annular_vs_flat")
+    if not isinstance(par, dict):
+        errs.append(
+            "R25e core.pattern.parity_annular_vs_flat is missing: an "
+            "annular envelope keeps the flat core's UA only because the "
+            "wrap is an isometry, and that has to be MEASURED on the "
+            "mapped cell and published, not assumed from the algebra")
+        return
+    tol = par.get("tolerance")
+    if not _is_num(tol) or abs(tol - PARITY_TOLERANCE) > 1e-12:
+        errs.append(
+            f"R25e parity_annular_vs_flat.tolerance is {tol!r}; it is the "
+            f"same frozen lock as parity_vs_L0, {PARITY_TOLERANCE:g}")
+    for k in ANNULAR_PARITY_KEYS:
+        x = par.get(k)
+        if not _is_num(x):
+            errs.append(f"R25e parity_annular_vs_flat has no numeric {k!r}")
+        elif abs(x) > PARITY_TOLERANCE:
+            errs.append(
+                f"R25e parity_annular_vs_flat.{k} = {100 * x:+.3f} % "
+                f"exceeds the {100 * PARITY_TOLERANCE:g} % lock: the "
+                "wound cell is not the cell the thermal model rated")
+
+
 def validate_or_raise(doc: dict) -> None:
     errs = validate(doc)
     if errs:
@@ -887,6 +1030,37 @@ def minimal_valid() -> dict:
     }
 
 
+def annular_specimen(doc: dict | None = None) -> dict:
+    """`minimal_valid()` wound into an annulus, by hand.
+
+    The box specimen is `W x H = 400 x 520 mm`. Closing the stack fixes
+    the base radius, a chosen bore fixes the rim, and the pattern counts
+    do not move - which is the point of the wrap, and why this specimen
+    can be derived from the flat one with four lines of arithmetic.
+    """
+    d = minimal_valid() if doc is None else doc
+    env = d["core"]["envelope"]
+    w, h, length = env["W_mm"], env["H_mm"], env["L_mm"]
+    r_b = h / (2.0 * math.pi)
+    r_i = 120.0
+    r_o = math.sqrt(r_i * r_i + 2.0 * r_b * w)
+    n_periods = 50
+    d["core"]["envelope"] = {
+        "kind": "annulus_involute", "L_mm": length, "W_mm": w, "H_mm": h,
+        "r_inner_mm": r_i, "r_outer_mm": r_o, "r_base_mm": r_b,
+        "n_periods": n_periods, "stack_period_mm": h / n_periods,
+        "bend_radius_min_mm": math.sqrt(r_i * r_i - r_b * r_b),
+        "bend_radius_required_mm": 4.0 * h / n_periods / 2.0,
+        "L_header_cold_in_mm": 140.0, "L_header_cold_out_mm": 140.0,
+        "L_total_mm": length + 280.0}
+    d["core"]["pattern"]["parity_annular_vs_flat"] = {
+        "channel_area_err": 4e-8, "channel_perimeter_err": 4e-9,
+        "sheet_arc_err": -1e-9, "sheet_gap_err": 2e-6,
+        "rim_radius_err": 1e-12, "frontal_area_err": 0.0,
+        "tolerance": PARITY_TOLERANCE}
+    return d
+
+
 #: Every entry is (rule, what it protects, mutation). A validator that
 #: has only ever seen good contracts has demonstrated nothing.
 def _broken_cases():
@@ -1008,6 +1182,56 @@ def _broken_cases():
     ]
 
 
+#: The annular battery. It is a SECOND list on purpose: the first one is
+#: counted by name in the conventions, and a rule added for a new
+#: envelope kind does not get to change a number other people quote.
+#: Same shape, same discipline, its own count.
+def _broken_annular_cases():
+    # The annular cases wind the specimen first and break it second: an
+    # annulus has more ways to be wrong than a box, and every one of
+    # them leaves the box keys looking healthy.
+    def unknown_envelope(d):
+        d["core"]["envelope"]["kind"] = "cylinder"
+
+    def annulus_fitted_by_hand(d):
+        annular_specimen(d)
+        d["core"]["envelope"]["r_outer_mm"] -= 15.0
+
+    def annulus_not_closed(d):
+        annular_specimen(d)
+        d["core"]["envelope"]["n_periods"] -= 1
+
+    def annulus_without_parity(d):
+        annular_specimen(d)
+        d["core"]["pattern"].pop("parity_annular_vs_flat")
+
+    def annulus_bent_too_tight(d):
+        annular_specimen(d)
+        d["core"]["envelope"]["bend_radius_required_mm"] = 90.0
+
+    def annulus_without_headers(d):
+        annular_specimen(d)
+        d["core"]["envelope"]["L_total_mm"] = d["core"]["envelope"]["L_mm"]
+
+    def annulus_in_crossflow(d):
+        annular_specimen(d)
+        d["core"]["flow_arrangement"] = "crossflow"
+
+    return [
+        ("R25a", "an envelope kind nobody defined", unknown_envelope),
+        ("R25d", "a rim radius edited to fit a casing",
+         annulus_fitted_by_hand),
+        ("R25c", "a stack one layer short of a turn", annulus_not_closed),
+        ("R25e", "a wrap whose isometry was assumed, not measured",
+         annulus_without_parity),
+        ("R25f", "a fin wound below its bend radius",
+         annulus_bent_too_tight),
+        ("R25g", "an overall length that forgot the bore windows",
+         annulus_without_headers),
+        ("R25h", "an involute wrap in crossflow", annulus_in_crossflow),
+    ]
+
+
 def selftest() -> int:
     import copy
 
@@ -1044,6 +1268,26 @@ def selftest() -> int:
         e.startswith(r) for e in validate(base))]
     chk(f"X4 none of the {len(cases)} rules fires on the healthy "
         f"document (false positives: {noisy or 'none'})", not noisy)
+
+    # X6/X7 - the annular envelope. The specimen is the SAME document
+    # wound by hand, so a clean pass also says that no other rule cares
+    # whether the core is flat or round.
+    ann = annular_specimen()
+    errs_a = validate(ann)
+    chk(f"X6 the same document wound into an involute annulus validates "
+        f"clean ({len(errs_a)} errors)", errs_a == [])
+    for e in errs_a[:8]:
+        print(f"       {e}")
+    for rule, why, mutate in _broken_annular_cases():
+        d = copy.deepcopy(base)
+        mutate(d)
+        got = validate(d)
+        hit = [e for e in got if e.startswith(rule)]
+        chk(f"X7 {rule:5s} rejects {why}"
+            + ("" if hit else f"  -- got {got[:1]}"),
+            bool(hit))
+    chk("X8 no R25 rule fires on the box specimen or on the annular one",
+        not [e for e in validate(base) + errs_a if e.startswith("R25")])
 
     # X5 - a legitimate axial-conduction penalty is NOT rejected. This
     # rule was written as an equality first and threw out two perfectly

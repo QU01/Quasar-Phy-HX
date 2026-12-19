@@ -193,6 +193,15 @@ jobs:
       #      separating plate instead of two and the lock read -12.3 %.
       - run: python geometry_hx.py
 
+      # 3e2) THE ANNULAR WRAP AND THE PACKAGE. The wrap claims an
+      #      isometry - the wound core IS the flat one - and the claim is
+      #      measured, not asserted: the parity of the mapped cell against
+      #      the flat cell is under the same 0.5 % lock. The package reads
+      #      published sibling JSON only (P1) and its specimens are
+      #      labelled as specimens.
+      - run: python annular_hx.py
+      - run: python package_hx.py
+
       # 3e2) THE F4 GATE: contract valid per family, pattern-to-L0 lock
       #      green, a cell STEP written AND measured against the closed
       #      form, and the whole broken-contract battery rejected.

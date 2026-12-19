@@ -167,6 +167,60 @@ geometry contract), `ports.json` (the `phyhx-cycle-1` port contract),
 plus `cell_A.step`, `envelope_B.step`, `patch_C.step` and the STLs when
 asked for.
 
+### The annular wrap: the same core, wound around the machine
+
+A recuperated microturbine of the wrap-around kind puts the recuperator
+*around* the combustor and the turbine instead of beside them. `--annulus`
+stands in the `--envelope` slot (it is still the ninth number, not a
+tenth) and asks for the same plate-fin counterflow core, bent into an
+annulus:
+
+```bash
+# inside the cycle: bore radius, outer radius limit, length limit [m]
+python phyhx_cli.py --mechanism recuperator --cycle c30 \
+    --effectiveness 0.88 --dp-budget 0.03 --life-hours 60000 \
+    --annulus 0.14,0.30,0.60 --outdir out
+
+# around a real combustor and turbine: the bore is FITTED to the combustor
+python phyhx_cli.py --mechanism recuperator \
+    --mdot-cold 0.31 --t-cold-in 430 --p-cold-in 3.6e5 \
+    --t-hot-in 886 --p-hot-in 1.05e5 \
+    --effectiveness 0.85 --dp-budget 0.04 --life-hours 60000 \
+    --annulus fit,0.30,0.60 \
+    --wrap-combustor ../Quasar-Phy-CB/runs/x/geometry/combustor.json \
+    --wrap-turbine   ../Quasar-Phy-CT/out/contract.json \
+    --wrap-compressor ../Quasar-Phy-CC/out/geometry/impeller.json \
+    --outdir out
+```
+
+The parting sheets are **involutes of one base circle**. An involute
+family is equidistant, so the plate spacing — and with it the fin, the
+hydraulic diameter and every closure — is the same at the bore and at the
+rim. The stack height becomes the base circumference (`H = 2π·r_b`) and
+the flow width becomes the involute arc (`W = (r_o² − r_i²)/(2·r_b)`), so
+`W·H = π(r_o² − r_i²)`: the wound core has **exactly** the frontal area,
+surface and metal of its flat twin. The thermal model is therefore not
+re-rated; the contract carries the measured parity
+(`parity_annular_vs_flat`, ~1e-5 % here, under the same 0.5 % lock as CAD
+parity) and rule **R25** of the validator rejects a wound contract whose
+identities do not close.
+
+Cold air enters and leaves through two windows in the bore — front, from
+the compressor; aft, straight into the combustor's air window — and the
+exhaust crosses the matrix axially, aft to front. With `--wrap-*` the run
+also writes `package.json` + `package.svg` (schema `phyhx-package-1`):
+recuperator, combustor, turbine, compressor, collector, exhaust duct and
+exhaust cap placed in one frame, with every fit and its margin.
+
+Measured here with `--quick`. The first command gives r = 140–298 mm,
+535 mm long, matched into the C30 cycle (30.0 kW at 27.1 % LHV, the five
+guards held). The second, on the chain Phy-CC → Phy-CT → Phy-CB (wrap
+mode) → Phy-HX for a 30 kW-class machine: bore 102.4 mm (combustor flange + 3 mm), outer
+radius 277.6 mm, wound-core parity 7.4e-4 %, package 643 mm long × 555 mm
+across, **42 % of that cylinder is heat-transfer matrix**, all five fits
+met (`--strict` reports nothing degraded). The siblings are read through
+their published JSON only.
+
 ### The mechanisms, and the one that is refused
 
 | Mechanism | Numbers | Duty | Fluids | Status |
@@ -626,6 +680,20 @@ method, not a disclaimer.
 - **Life at the creep table's ceiling is a bound, not a number.** When
   the plate stress falls far below anything the table was measured at,
   the report prints `>= 1e6 h` and says why.
+- **The annular wrap is an isometry of the core, and nothing more.** It
+  proves the wound matrix is the flat one; it does not resolve what the
+  winding adds. Not modelled: the loss of the front duct, of the
+  collector into the nozzle ring and of the exhaust cap; thermal growth
+  between the hot bore and the cold shell; the heat that crosses from the
+  combustor casing into the bore; shaft and bearings. The bore windows
+  are charged to the budgets as a flat 5 % + 5 % of the length and of the
+  pressure drop before the search (convention P9), with a floor of
+  0.35·W on the window `[M]`; the minimum bend radius is four plate
+  pitches `[M]`; the compressor diffuser exit is taken at 1.15·R2 and
+  the back-to-back gap at 0.60·r4 `[M]`. `annulus_sheets_C.stl` and
+  `annulus_patch_C.stl` are LOD-C **inspection** meshes of the wound
+  sheets: `--stl` (layer 5c) still builds the flat patch, the CadQuery
+  route has no annular solid, and neither C# layer was run here.
 - **Real-gas effects are outside the property fits**, and the precooler
   is carried as an L1 stress case with partial validation.
 
@@ -647,6 +715,8 @@ method, not a disclaimer.
 | [`optimizer_hx.py`](optimizer_hx.py) | 2–4 | Deep ensemble, **Mondrian conformal** calibration, NSGA-II with Deb's constrained dominance, batch acquisition, and the orchestrator `design()`. |
 | [`guardrails_hx.py`](guardrails_hx.py) | 4 | The four panels as data. Forbidden as objectives **by name**. |
 | [`geometry_hx.py`](geometry_hx.py) | 5a | LOD A/B/C, the pattern lock, CAD parity and the CadQuery route. |
+| [`annular_hx.py`](annular_hx.py) | 5a | The involute wrap: one flat counterflow core bent into an annulus with its area, surface and metal intact; the three annular constraints, the bore windows, the measured parity and the LOD-C meshes. |
+| [`package_hx.py`](package_hx.py) | seam | The `phyhx-package-1` stack: reads the published combustor, turbine and compressor documents and places everything in one machine frame, with fits, margins and the list of what is not resolved. |
 | [`contract_hx.py`](contract_hx.py) | 5a | The `phyhx-1` validator — no dependencies, and 26 broken contracts it must reject. |
 | [`cycle_match.py`](cycle_match.py) | seam | The recuperated microturbine matched by damped Gauss–Seidel, the `phyhx-cycle-1` port contract, and the five mandatory guards. |
 | [`report_hx.py`](report_hx.py) | 5b | The self-contained HTML report. Every figure is a hand-written SVG: a figure cannot fail because a dependency is missing. |
@@ -713,6 +783,8 @@ Phy-HX/
 ├── guardrails_hx.py                layer 4    panels, forbidden as objectives
 ├── geometry_hx.py                  layer 5a   contract, LOD A/B/C, STEP
 ├── contract_hx.py                  layer 5a   phyhx-1 validator
+├── annular_hx.py                   layer 5a   the involute wrap (annular core)
+├── package_hx.py                   seam       phyhx-package-1 machine stack
 ├── cycle_match.py                  seam       the microturbine fixed point
 ├── report_hx.py                    layer 5b   self-contained HTML report
 ├── phyhx_cli.py                    product    flat end-to-end CLI
