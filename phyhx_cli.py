@@ -881,9 +881,7 @@ def _standalone_ports(rec: dict, spec: ds.SizingSpec, mech: str) -> dict:
             "hot_in": {"mdot_kg_s": spec.m_dot_hot, "T0_K": spec.t_hot_in,
                        "P0_Pa": spec.p_hot_in, "fluid": spec.fluid_hot,
                        "source": "user"},
-            "cold_out": {"T0_K": spec.t_cold_in + rec["duty"]
-                         / max(rec["duty"] / max(rec["ua"], 1e-9), 1e-9)
-                         * 0.0 + _t_out_cold(rec, spec),
+            "cold_out": {"T0_K": _t_out_cold(rec, spec),
                          "P0_Pa": spec.p_cold_in - rec["dp_cold"].total,
                          "dP_rel": rec["dp_cold"].total / spec.p_cold_in},
             "hot_out": {"T0_K": _t_out_hot(rec, spec),
@@ -903,13 +901,29 @@ def _standalone_ports(rec: dict, spec: ds.SizingSpec, mech: str) -> dict:
 
 
 def _t_out_cold(rec, spec) -> float:
+    """Cold-stream outlet temperature of the rating.
+
+    The march indexes its segments from the HOT inlet, so in counterflow
+    the cold stream LEAVES at segment 0 and enters at the last one. The
+    outlet is taken as the extreme the stream reaches rather than by
+    position, which holds for every arrangement the cold side is heated
+    in. Reading the last segment returns the temperature one segment
+    after the cold inlet instead.
+    """
     segs = rec["segments"]
-    return float(segs[-1].t_cold_out) if segs else spec.t_cold_in
+    if not segs:
+        return spec.t_cold_in
+    pick = max if spec.t_hot_in >= spec.t_cold_in else min
+    return float(pick(s.t_cold_out for s in segs))
 
 
 def _t_out_hot(rec, spec) -> float:
+    """Hot-stream outlet temperature of the rating (see `_t_out_cold`)."""
     segs = rec["segments"]
-    return float(segs[-1].t_hot_out) if segs else spec.t_hot_in
+    if not segs:
+        return spec.t_hot_in
+    pick = min if spec.t_hot_in >= spec.t_cold_in else max
+    return float(pick(s.t_hot_out for s in segs))
 
 
 # =============================================================================

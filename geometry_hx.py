@@ -509,21 +509,33 @@ def _annular(family, rec, spec, package: dict | None) -> dict | None:
             "for the areas the thermal model used to still be the areas "
             "that get built")
     package = package or {}
+    segs = rec.get("segments") or []
+    heated = spec.t_hot_in >= spec.t_cold_in
+    outlets = {}
+    if segs:
+        # The march indexes its segments from the HOT inlet, so in
+        # counterflow the cold stream leaves at segment 0 and the hot
+        # one at the last; the outlet is taken as the extreme each
+        # stream reaches, which does not depend on that order.
+        outlets = {
+            "t_cold_out": float(
+                (max if heated else min)(s.t_cold_out for s in segs)),
+            "t_hot_out": float(
+                (min if heated else max)(s.t_hot_out for s in segs))}
     if callable(package.get("build")):
         # The machine stack depends on the lengths of the core that is
         # emitted - the SNAPPED one - so it is built here, on `info`,
         # and not by the caller on the optimizer's continuous theta.
-        package = package["build"](info, spec)
+        package = package["build"](info, spec, outlets=outlets)
     ports = ax.ports_block(info, spec,
                            z_offset=float(package.get("z_front_m", 0.0)),
                            mates=package.get("mates"))
     # The two outlets are the rating's, not the spec's: temperature
-    # from the last marching segment, pressure from the six blocks plus
-    # the header drop the wrap adds on that side.
-    segs = rec.get("segments") or []
-    if segs:
-        ports["cold_out"]["T0_K"] = float(segs[-1].t_cold_out)
-        ports["hot_out"]["T0_K"] = float(segs[-1].t_hot_out)
+    # from the march, pressure from the six blocks plus the header drop
+    # the wrap adds on that side.
+    if outlets:
+        ports["cold_out"]["T0_K"] = outlets["t_cold_out"]
+        ports["hot_out"]["T0_K"] = outlets["t_hot_out"]
     ports["cold_out"]["P0_Pa"] = float(
         spec.p_cold_in - rec["dp_cold"].total - info["header_dp_cold"])
     ports["hot_out"]["P0_Pa"] = float(

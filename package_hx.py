@@ -265,8 +265,14 @@ def _fit(name, value, limit, kind, mark="[S]", note=""):
 
 def stack(info: dict, spec, combustor: dict | None = None,
           turbine: dict | None = None,
-          compressor: dict | None = None) -> dict:
+          compressor: dict | None = None,
+          outlets: dict | None = None) -> dict:
     """Place everything in one frame and measure the fits.
+
+    `outlets` carries the RATED outlet temperatures of the exchanger
+    (`t_cold_out`, `t_hot_out`, in K) when the caller has them; with them
+    the continuity list also compares the air the recuperator delivers
+    against the air the combustor was designed for.
 
     Returns the `phyhx-package-1` document plus two private keys the
     geometry layer consumes: `z_front_m` (where the exchanger's front
@@ -481,6 +487,8 @@ def stack(info: dict, spec, combustor: dict | None = None,
              spec.m_dot_cold, cb["air_mdot"], "kg/s")
         link("pressure: recuperator cold inlet -> combustor air",
              spec.p_cold_in, cb["air_P0"], "Pa")
+        link("temperature: recuperator cold outlet -> combustor air",
+             (outlets or {}).get("t_cold_out"), cb["air_T0"], "K")
     if ct is not None:
         link("mass flow: turbine -> recuperator hot side", ct["mdot"],
              spec.m_dot_hot, "kg/s")
@@ -544,8 +552,9 @@ def builder(combustor=None, turbine=None, compressor=None):
     """A closure for `geometry_hx.build_contract(package=...)`: the
     geometry layer calls it on the SNAPPED core, so the stack in the
     contract is the stack of the core that is actually emitted."""
-    def build(info, spec):
-        return stack(info, spec, combustor, turbine, compressor)
+    def build(info, spec, outlets=None):
+        return stack(info, spec, combustor, turbine, compressor,
+                     outlets=outlets)
     return {"build": build}
 
 
@@ -850,6 +859,22 @@ def selftest() -> int:
     chk(f"K12 {len(doc['not_resolved'])} things are declared NOT "
         "resolved, the duct losses first",
         any("pressure loss" in s for s in doc["not_resolved"]))
+
+    # K13 - the air the recuperator DELIVERS is compared with the air
+    # the combustor was designed for, once the rating is known.
+    t3 = cb["air_T0"]
+    near = stack(info, spec, cb, ct, cc,
+                 outlets={"t_cold_out": t3 * 1.02})["stack"]["continuity"]
+    far = stack(info, spec, cb, ct, cc,
+                outlets={"t_cold_out": t3 * 0.80})["stack"]["continuity"]
+    name = "temperature: recuperator cold outlet -> combustor air"
+    pick = [next((c for c in lst if c["link"] == name), None)
+            for lst in (doc["continuity"], near, far)]
+    chk(f"K13 with the rated outlet the list gains '{name}': 2 % off is "
+        "silent, 20 % off is a notice, and without a rating the link is "
+        "absent rather than invented",
+        pick[0] is None and pick[1] is not None
+        and not pick[1]["notice"] and pick[2]["notice"])
 
     ok = sum(1 for _, c in checks if c)
     for name, good in checks:

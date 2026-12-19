@@ -2630,6 +2630,36 @@ def test_the_wrap_does_not_touch_the_physics():
     assert len(ds.constraints(fam, a, spec)) == len(names)
 
 
+def test_the_cold_outlet_is_the_hot_end_of_a_counterflow_core():
+    """The march indexes its segments from the HOT inlet, so the cold
+    stream leaves a counterflow core at segment 0. Reading the last
+    segment returns the temperature one segment after the cold inlet -
+    which is what the annular ports published, and what the standalone
+    port document added to the inlet temperature - so both are pinned to
+    the rating here."""
+    import annular_hx as axm
+    import design_space_hx as ds
+    import geometry_hx as geo
+    import phyhx_cli as cli
+    fam, th, spec = axm.reference_case()
+    rec = ds.evaluate(fam, th, spec)
+    segs = rec["segments"]
+    t_co, t_ho = segs[0].t_cold_out, segs[-1].t_hot_out
+    assert t_co > segs[-1].t_cold_out > spec.t_cold_in
+    assert cli._t_out_cold(rec, spec) == t_co
+    assert cli._t_out_hot(rec, spec) == t_ho
+    doc = cli._standalone_ports(rec, spec, "recuperator")
+    assert doc["ports"]["cold_out"]["T0_K"] == t_co
+    assert doc["ports"]["hot_out"]["T0_K"] == t_ho
+    # the outlet is the one the effectiveness describes, to the 1 % the
+    # property variation along the core allows
+    eps = (t_co - spec.t_cold_in) / (spec.t_hot_in - spec.t_cold_in)
+    assert abs(eps - rec["effectiveness"]) < 0.01, eps
+    ports = geo.build_contract(fam, th, spec)["interfaces"]["annular_ports"]
+    assert abs(ports["cold_out"]["T0_K"] - t_co) < 2.0
+    assert ports["cold_out"]["T0_K"] > ports["hot_out"]["T0_K"]
+
+
 def test_the_annulus_is_the_ninth_number_not_a_tenth():
     """--annulus stands in --envelope's slot. Both at once is two
     definitions of one number and is refused; an annulus on a machine
